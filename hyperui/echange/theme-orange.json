@@ -1,0 +1,17 @@
+{
+  "_comment": "Override de theme pour l'ECRAN D'ECHANGE UNIQUEMENT : le panneau passe du feuillage vert a l'ORANGE terre cuite, pour que la fenetre d'echange se reconnaisse d'un coup d'oeil. Ne reteinte que les ROLES du panneau (panel/surface/well/labels neutres) — l'or (CTA), l'azur, le vert income et le rouge danger restent ceux du theme commun. A passer a CHAQUE regeneration : node .claude/skills/hyperui/scripts/build.mjs hyperui/echange --theme hyperui/echange/theme-orange.json — sans le flag, l'ecran retombe en vert. Les memes valeurs sont recopiees en constantes dans EchangeController.client.lua (CREUX, BORD_RANGEE, DOUX, MUET) : changer l'une sans l'autre desaccorde les etats repeints en Lua.",
+  "colors": {
+    "panelTop": [246, 178, 98],
+    "panel": [228, 142, 64],
+    "panelDeep": [176, 96, 36],
+    "surface": [232, 152, 74],
+    "surfaceEdge": [146, 78, 28],
+    "surfaceHi": [246, 172, 96],
+    "well": [112, 60, 22],
+    "btnNeutral": [196, 116, 50],
+    "btnNeutralDeep": [156, 86, 32],
+    "labelSoft": [252, 236, 214],
+    "labelMuted": [234, 198, 158],
+    "shadow": [60, 30, 8]
+  }
+}

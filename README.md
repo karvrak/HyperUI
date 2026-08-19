@@ -29,6 +29,11 @@ hyperui/        ← organisation type d'un projet + les écrans de référence
   settings/              écran Paramètres (le plus simple)
   quotidien/             grille de récompenses + carte vedette + responsive portrait
   playtime/              grille + barre de progression + paliers verrouillés
+  sac/                   inventaire à onglets : vignette 3D pleine carte, voiles sombres
+  echange/               trade joueur↔joueur : 3 vues, identité ORANGE (theme override),
+                         barre d'actions sur une rangée en paysage
+  renaissance/           rebirth : identité ROSE, comparatif en bandeau d'une ligne
+                         sur mobile (variants portrait + tablet)
 
 assets/ui/      ← doublures locales des textures (studs, halo) pour la maquette,
                    avec leurs générateurs
@@ -75,7 +80,16 @@ contrôleur embarqué (`controller` du ui.json).
    au tap, cartes de récompense avec halo débordant clippé en CanvasGroup.
 
 Les tokens du thème sont des **rôles** (`panel`, `surface`, `well`, `label`) :
-la DA a changé trois fois de teinte sans retoucher un seul `ui.json`.
+la DA a changé trois fois de teinte sans retoucher un seul `ui.json`. Un écran
+peut prendre une **identité de couleur** (échange orange, renaissance rose) par
+un theme override local (`--theme <écran>/theme-x.json`) qui ne reteinte que
+les rôles du panneau — les accents (or, azur, income, danger) restent communs.
+
+Et depuis les reviews du 19/08 : scrollbars invisibles (`barThickness: 0`),
+icônes de pack ≥ 30 px, vignettes 3D pleine carte (pas de bulle), `clip` interdit
+sous un texte contouré, contenus de démo `previewOnly: true` (la maquette les
+montre, `build.lua` les saute), et le mobile se traite en `portrait` **et**
+`tablet` — un téléphone en paysage (896×414) tombe dans le breakpoint `tablet`.
 
 ## Notes
 

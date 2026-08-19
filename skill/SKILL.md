@@ -87,12 +87,21 @@ Corriger toute erreur de validation et traiter les avertissements.
 
 ### 3. Auto-verifier avant de montrer
 
-Screenshot headless de la preview (surtout **Phone portrait**), a comparer avec
-la source. Commande et parametres d'URL (`?device=…&inset=1`) dans
-`design-system.md` § screenshot. Lire le screenshot et s'auto-critiquer :
-hierarchie visuelle, alignements, contrastes, **croix/boutons hors ecran sur
-mobile**, debordements. Ajuster le JSON et regenerer — 2 a 3 passes avant de
+Screenshot headless de la preview sur **desktop, Phone portrait ET Phone
+paysage** (896×414 tombe dans le breakpoint `tablet`, pas `phone` — voir
+design-system § responsive), a comparer avec la source. Commande et parametres
+d'URL (`?device=…&inset=1`) dans `design-system.md` § screenshot. Lire le
+screenshot et s'auto-critiquer : hierarchie visuelle, alignements, contrastes,
+**croix/boutons hors ecran sur mobile**, debordements, **contours de texte
+tranches par un clip**, **vide inutile en bas de fenetre**, **info vitale sous
+le pli en paysage**. Ajuster le JSON et regenerer — 2 a 3 passes avant de
 montrer.
+
+Les gabarits `visible: false` (cartes, lignes de liste) rendent la preview nue :
+pour juger, poser des **contenus de demo `previewOnly: true`** directement dans
+le ui.json (voir ui-schema § champs image) — ils s'affichent dans la maquette,
+et `build.lua` les saute entierement, rien ne part dans Studio. Imiter
+fidelement ce que le controleur produira (couleurs calculees comprises).
 
 ### 4. Valider avec l'utilisateur
 

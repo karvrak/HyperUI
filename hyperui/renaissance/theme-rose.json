@@ -1,0 +1,17 @@
+{
+  "_comment": "Override de theme pour l'ECRAN DE RENAISSANCE UNIQUEMENT : le panneau passe du feuillage vert au ROSE, pour que la fenetre de renaissance se reconnaisse d'un coup d'oeil (comme l'echange est orange). Ne reteinte que les ROLES du panneau (panel/surface/well/labels neutres) — l'or (CTA), l'azur, le vert income et le rouge danger restent ceux du theme commun. A passer a CHAQUE regeneration : node .claude/skills/hyperui/scripts/build.mjs hyperui/renaissance --theme hyperui/renaissance/theme-rose.json — sans le flag, l'ecran retombe en vert. Les memes valeurs sont recopiees en constantes dans RenaissanceController.client.lua (CREUX, MUET, DOUX) : changer l'une sans l'autre desaccorde les etats repeints en Lua.",
+  "colors": {
+    "panelTop": [246, 158, 196],
+    "panel": [230, 120, 168],
+    "panelDeep": [180, 72, 122],
+    "surface": [234, 130, 176],
+    "surfaceEdge": [150, 62, 106],
+    "surfaceHi": [246, 152, 192],
+    "well": [116, 44, 82],
+    "btnNeutral": [198, 96, 146],
+    "btnNeutralDeep": [158, 68, 112],
+    "labelSoft": [252, 224, 238],
+    "labelMuted": [234, 178, 206],
+    "shadow": [64, 18, 40]
+  }
+}

@@ -123,10 +123,16 @@ immediatement.
 "imageTransparency": 0,
 "slice": [12, 12, 12, 12],       // 9-slice : ImageRectOffset/center (haut,droite,bas,gauche) si scaleType=slice
 "tileSize": [0, 56, 0, 56],      // TileSize (UDim2) si scaleType=tile
-"previewImage": "../../assets/ui/tuile-studs.png"
+"previewImage": "../../assets/ui/tuile-studs.png",
                                  // DOUBLURE LOCALE pour la maquette : seul le viewer la lit
                                  // (un rbxassetid ne s'affiche pas en HTML). Chemin relatif au
                                  // dossier de l'ecran. build.lua l'ignore totalement.
+"previewOnly": true              // le noeud (et ses enfants) n'existe QUE dans la maquette :
+                                 // build.lua le saute. Pour les CONTENUS DE DEMO — cartes d'une
+                                 // grille que le controleur peuple en jeu, rangees d'exemple —
+                                 // sans quoi la maquette d'un inventaire est un panneau vide.
+                                 // Imiter fidelement ce que le controleur produit (couleurs
+                                 // calculees comprises : exception assumee aux tokens).
 ```
 
 Dans la preview, une image sans URL affichable **et sans `previewImage`** est
@@ -139,9 +145,13 @@ rendue comme un placeholder (cadre pointille avec le nom).
   "direction": "y",              // x | y | xy
   "canvas": [0, 0, 0, 600],      // CanvasSize UDim2 (souvent auto : voir ci-dessous)
   "auto": "y",                   // AutomaticCanvasSize : none | x | y | xy
-  "barThickness": 6
+  "barThickness": 0              // 0 = PAS de barre (le scroll molette/doigt reste actif)
 }
 ```
+
+**`barThickness: 0` est le defaut de la DA** : la barre grise sur un panneau
+colore a ete refusee en review (19/08). N'afficher une barre fine (5-6) que si
+la longueur de la liste est une information utile.
 
 ## Layouts (UIListLayout / UIGridLayout)
 

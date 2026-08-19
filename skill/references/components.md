@@ -25,7 +25,15 @@ ui.json.
    d'encre sombre (`$goldInk`) ni de Gotham fin sans contour : illisible sur le
    degrade. Sur un noeud REMPLI (bouton, onglet), `stroke` devient un Border —
    le contour du texte passe par un TextLabel enfant `Txt` en `fill: none`.
-   **Luckiest Guy n'a pas de minuscules** : ecrire ces textes en MAJUSCULES.
+   **Luckiest Guy n'a pas de minuscules** : ecrire ces textes en MAJUSCULES —
+   y compris ceux que le CONTROLEUR ecrit au runtime. Toute etiquette courte
+   (legende de carte, chiffre de pastille « +1 » / « 2/4 », onglet, bandeau)
+   est en Luckiest Guy : Gotham sur un de ces elements a ete refuse deux fois
+   en review (19/08). L'alerte non plus ne passe pas par la couleur : un texte
+   rouge nu est interdit — blanc + contour, et une icone ALERTE du pack
+   (`Misc/Exclaim`) de chaque cote du texte si l'avertissement doit peser.
+   Les teintes de rarete/mutation posees en texte sur une carte s'ECLAIRCISSENT
+   vers le blanc (jamais assombries : c'etait la regle de l'ancienne DA papier).
    Les sous-textes d'explication (hints de reglage) sont **retires** de la base
    pour l'instant — on trouvera une autre forme si le besoin revient.
 3. **REGLE_DEGRADE** — tout noeud qui porte un `gradient` a `fill: "$white"`.
@@ -41,6 +49,27 @@ ui.json.
    `rbxassetid://6927295847` (matiere du panneau) et halo « UIKitBurst »
    `rbxassetid://125970712929671` (rayons derriere une recompense). Chacune a
    une doublure locale passee par `previewImage` pour que la maquette la montre.
+7. **Un libelle compose reste sur UNE ligne** (« PASSER  [robux]  199 ») : un
+   list horizontal centre dans le bouton, jamais un empilement — l'empile a ete
+   refuse en review.
+8. **`clip: true` UNIQUEMENT si un visuel doit deborder et etre coupe** (halo
+   Burst, vignette pleine carte). Jamais sur une carte dont un texte contourne
+   touche le bord : le clip TRANCHE le contour Luckiest Guy (qui depasse de
+   3-4 px de sa boite) — legendes decapitees constatees en review. Donner a
+   tout texte contourne au moins 14-16 px de marge avec le haut de sa carte.
+9. **Scrollbars invisibles** : `barThickness: 0` par defaut — molette, drag et
+   doigt continuent de scroller. La barre grise sur un panneau colore a ete
+   refusee en review ; n'afficher une barre fine (5-6) que si la longueur de la
+   liste est une information (inventaires tres longs).
+10. **Icones genereuses** : une icone du pack dans une pastille, un chip ou un
+   bouton fait AU MOINS 30 px (24 px illisible en jeu, refuse en review) ; le
+   logo Robux d'un bouton d'achat ~38 px. L'icone d'une JAUGE se pose HORS de
+   la barre (a gauche, ~48 px) et la barre commence apres elle.
+11. **La vignette 3D remplit sa carte.** Pas de bulle ronde cerclee autour d'un
+   modele (« boite vide », refuse en review) : le cadre `Bubble`/`View` est
+   invisible et PLEINE CARTE, le modele se pose sur le degrade de la carte, et
+   un voile sombre en fondu (noir, transparence 1 → 0.45) assoit les textes du
+   bas. References : `hyperui/sac`, `hyperui/echange`.
 
 ---
 

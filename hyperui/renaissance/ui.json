@@ -1,0 +1,406 @@
+{
+  "name": "RenaissanceGUI",
+  "ignoreGuiInset": false,
+  "resetOnSpawn": false,
+  "displayOrder": 100,
+  "enabled": false,
+  "controller": "RenaissanceController.client.lua",
+  "controllerName": "RenaissanceController",
+  "_note": "RENAISSANCE — DA « Verdure & rivière » en OVERRIDE ROSE : régénérer avec node .claude/skills/hyperui/scripts/build.mjs hyperui/renaissance --theme hyperui/renaissance/theme-rose.json (sans le flag l'écran retombe en vert ; voir theme-rose.json). Refonte 19/08, remplace la version marbre : titre débordant + croix nue + studs, onglets pills sur le panneau, plus de Header ni de Rim. Deux pages : RITUEL (avant→après, bandeau de déblocage, avertissement, jauge d'argent, RENAÎTRE + PASSER) et AUTEL (arbre de talents, payé en jetons). Les onglets et la pastille d'état partagent la MÊME rangée (tabs à gauche, pill à droite) hors portrait — c'est ce qui rend le contenu visible sans scroll sur desktop ; en portrait la pastille redescend sous les onglets par variants. Scrollbars masquées (barThickness 0, molette/doigt actifs). TOUTES les icônes viennent du pack (flèche Arrows.Right, chips Stars.Star / Menus.Teleport, jauge Cash.CashPile, logo Arrows.Rebirth, PASSER Misc.Bobux2) — pictogrammes d'état pré-chargés, l'exception assumée. Contrats contrôleur (noms stables) : Window > Titre, Close, Tabs > TabRituel, TabAutel > JetonsBadge > Nb ; PageRituel > StatusPill > Text, Body > Compare > CardBefore/CardAfter (> Accent, Cap, Val, Chips > ChipTokens/ChipFarms > Icon,Text), UnlockBar > Text, Warn, MoneyGauge > Track > Fill, Icon, Text, Actions > RebirthBtn, SkipBtn (> Text, PrixRow > Prix) ; PageAutel > TokenPill > Text, Talents > TalentTemplate (> Accent, Icone, Nom, Line, Ranks, BuyBtn), Actions > ResetBtn ; Toast > Text. Le contrôleur REPEINT pastille/boutons/bandeau (blanc × dégradé, jamais la couleur dans le fond) : ne jamais retirer un UIGradient d'un élément repeint.",
+  "root": {
+    "type": "Frame", "name": "Root", "size": [1, 0, 1, 0], "fill": "none",
+    "children": [
+
+      { "type": "TextButton", "name": "Scrim", "size": [1, 0, 1, 0], "text": "",
+        "fill": "none", "zindex": 1, "autoButtonColor": false,
+        "_note": "Voile invisible : ne teinte rien, porte seulement le tap-to-close que le contrôleur branche." },
+
+      { "type": "Frame", "name": "Window", "size": [0.74, 0, 0.9, 0],
+        "maxSize": [880, 600], "minSize": [420, 360],
+        "position": [0.5, 0, 0.53, 0], "anchor": [0.5, 0.5], "zindex": 2, "active": true,
+        "fill": "$white", "corner": "$xl",
+        "gradient": { "colors": ["$panelTop", "$panelDeep"], "rotation": 45 },
+        "stroke": { "color": "$panelEdge", "thickness": "$heavy", "transparency": 0 },
+        "variants": { "portrait": { "size": [1, -44, 0, 448], "position": [0.5, 0, 0.5, 0] } },
+        "_note": "Hauteur FIXE en portrait (448) et non en scale : depuis que le comparatif tient sur un bandeau d'une ligne, une fenêtre à 92 % de l'écran laissait un grand vide entre la jauge et les boutons.",
+        "children": [
+
+          { "type": "ImageLabel", "name": "Studs", "size": [1, 0, 1, 0], "fill": "none",
+            "corner": "$xl", "zindex": 0, "image": "rbxassetid://6927295847",
+            "scaleType": "tile", "tileSize": [0, 56, 0, 56], "imageTransparency": 0.86,
+            "previewImage": "../../assets/ui/tuile-studs.png" },
+
+          { "type": "TextLabel", "name": "Titre", "size": [1, -130, 0, 44], "position": [0, 24, 0, 14],
+            "anchor": [0, 1], "fill": "none", "text": "RENAISSANCE", "font": "$display",
+            "textColor": "$white", "textScaled": true, "textAlign": "left", "textVAlign": "center",
+            "zindex": 6, "stroke": { "color": "$panelEdge", "thickness": "$chunky", "transparency": 0 } },
+
+          { "type": "ImageButton", "name": "Close", "size": [0, 54, 0, 54],
+            "position": [1, -12, 0, 6], "anchor": [0.5, 0.5], "fill": "none", "image": "",
+            "zindex": 6,
+            "children": [
+              { "type": "ImageLabel", "name": "Ico", "size": [1, 0, 1, 0],
+                "position": [0.5, 0, 0.5, 0], "anchor": [0.5, 0.5], "fill": "none",
+                "image": "rbxassetid://17368208554", "scaleType": "fit", "zindex": 2,
+                "previewImage": "../../assets/simulator-icon-pack/Misc/Deny.png" }
+            ],
+            "_note": "Croix nue centrée sur le coin (recette croixNue) : 54×54 = zone tactile. Window ne doit JAMAIS clipper (titre, croix et badge de l'onglet AUTEL débordent)." },
+
+          { "type": "Frame", "name": "Tabs", "size": [0, 300, 0, 40], "position": [0, 24, 0, 46],
+            "fill": "none",
+            "layout": { "type": "list", "direction": "horizontal", "padding": "$xs", "align": "left", "vAlign": "center" },
+            "variants": { "portrait": { "size": [1, -48, 0, 40] } },
+            "children": [
+              { "type": "TextButton", "name": "TabRituel", "size": [0.48, 0, 1, 0], "order": 1,
+                "fill": "$white", "corner": "$pill", "text": "RITUEL", "font": "$black",
+                "textColor": "$goldInk", "textSize": 16,
+                "gradient": { "colors": ["$goldBright", "$goldDeep"], "rotation": 90 },
+                "stroke": { "color": "$panelEdge", "thickness": "$thin", "transparency": 0 } },
+              { "type": "TextButton", "name": "TabAutel", "size": [0.48, 0, 1, 0], "order": 2,
+                "fill": "$white", "corner": "$pill", "text": "AUTEL", "font": "$black",
+                "textColor": "$labelMuted", "textSize": 16,
+                "gradient": { "colors": ["$well", "$well"], "rotation": 90 },
+                "stroke": { "color": "$panelEdge", "thickness": "$thin", "transparency": 0 },
+                "children": [
+                  { "type": "Frame", "name": "JetonsBadge", "size": [0, 56, 0, 22], "position": [1, 10, 0, -10], "anchor": [1, 0],
+                    "fill": "$white", "corner": "$pill", "zindex": 5,
+                    "gradient": { "colors": ["$goldBright", "$goldDeep"], "rotation": 90 },
+                    "stroke": { "color": "$goldStroke", "thickness": "$thin", "transparency": 0 },
+                    "children": [
+                      { "type": "ImageLabel", "name": "Etoile", "size": [0, 15, 0, 15], "position": [0, 6, 0.5, 0], "anchor": [0, 0.5],
+                        "fill": "none", "image": "rbxassetid://17368097932", "scaleType": "fit",
+                        "previewImage": "../../assets/simulator-icon-pack/Stars/Star.png" },
+                      { "type": "TextLabel", "name": "Nb", "size": [1, -25, 1, 0], "position": [0, 23, 0, 0], "fill": "none",
+                        "text": "0", "font": "$bold", "textColor": "$goldInk", "textSize": 13,
+                        "textWrapped": false, "textAlign": "center", "textVAlign": "center" }
+                    ],
+                    "_note": "Le badge ⭐ qui apprend au joueur qu'une monnaie se dépense derrière cet onglet. Le contrôleur n'écrit que Nb.Text." }
+                ] }
+            ] },
+
+          { "type": "Frame", "name": "PageRituel", "size": [1, -48, 1, -62], "position": [0.5, 0, 0, 46],
+            "anchor": [0.5, 0], "fill": "none",
+            "children": [
+
+              { "type": "Frame", "name": "StatusPill", "size": [1, -316, 0, 40], "position": [1, 0, 0, 0], "anchor": [1, 0],
+                "fill": "$white", "corner": "$pill",
+                "gradient": { "colors": ["$goldBright", "$goldDeep"], "rotation": 90 },
+                "stroke": { "color": "$goldStroke", "thickness": "$thin", "transparency": 0 },
+                "variants": { "portrait": { "size": [1, 0, 0, 36], "position": [1, 0, 0, 48] } },
+                "_note": "Même rangée que les onglets (à droite) hors portrait ; en portrait elle redescend dessous. Le contrôleur la repeint (or = prêt, well = pas encore, rouge = mains vides).",
+                "children": [
+                  { "type": "TextLabel", "name": "Text", "size": [1, -20, 1, 0], "position": [0.5, 0, 0.5, 0], "anchor": [0.5, 0.5],
+                    "fill": "none", "text": "PRÊT À RENAÎTRE !", "font": "$black", "textColor": "$goldInk",
+                    "textSize": 16, "textWrapped": false, "textTruncate": true, "textVAlign": "center" }
+                ] },
+
+              { "type": "ScrollingFrame", "name": "Body", "size": [1, 0, 1, -118], "position": [0, 0, 0, 50],
+                "fill": "none", "scroll": { "direction": "y", "auto": "y", "barThickness": 0 },
+                "layout": { "type": "list", "direction": "vertical", "padding": 14, "align": "center", "vAlign": "top" },
+                "variants": {
+                  "portrait": { "size": [1, 0, 1, -162], "position": [0, 0, 0, 94], "layout": { "padding": 8 } },
+                  "tablet": { "size": [1, 0, 1, -114], "position": [0, 0, 0, 48], "layout": { "padding": 8 } }
+                },
+                "_note": "Le comparatif est dimensionné pour que le contenu REMPLISSE le corps sur desktop (210 + 14 de pas) : plus de bande vide entre la jauge et les boutons (retour proprio du 19/08). En tablet (téléphone paysage compris) le pas se resserre à 8 pour que bandeau + Débloque + alerte + jauge tiennent sans scroller dans 414 px de haut.",
+                "children": [
+
+                  { "type": "Frame", "name": "Compare", "size": [1, -6, 0, 210], "order": 1, "fill": "none",
+                    "variants": { "portrait": { "visible": false, "size": [1, -6, 0, 0] }, "tablet": { "visible": false, "size": [1, -6, 0, 0] } },
+                    "_note": "Les GROSSES cartes ne vivent qu'en desktop : en portrait ET en tablet (le téléphone en paysage, 896×414, tombe dans ce breakpoint) elles cèdent la place au bandeau CompareMini juste en dessous — il n'y a pas la hauteur pour elles, et le texte débordant y était coupé. PAS de clip:true sur les cartes : le contour Luckiest Guy des légendes déborde de sa boîte, le clip le tranchait net (retour proprio, 2e passe du 19/08).",
+                    "children": [
+
+                      { "type": "Frame", "name": "CardBefore", "size": [0.47, 0, 1, 0],
+                        "fill": "$white", "corner": "$md",
+                        "gradient": { "colors": ["$panelTop", "$panel"], "rotation": 45 },
+                        "stroke": { "color": "$panelEdge", "thickness": "$regular", "transparency": 0 },
+                        "children": [
+                          { "type": "TextLabel", "name": "Cap", "size": [1, -24, 0, 24], "position": [0.5, 0, 0, 16], "anchor": [0.5, 0], "fill": "none",
+                            "text": "RENAISSANCE 0", "font": "$display", "textColor": "$white", "textSize": 17,
+                            "textWrapped": false, "textTruncate": true, "textAlign": "center", "textVAlign": "center",
+                            "stroke": { "color": "$panelEdge", "thickness": "$regular", "transparency": 0 } },
+                          { "type": "TextLabel", "name": "Val", "size": [1, -24, 0, 76], "position": [0.5, 0, 0, 40], "anchor": [0.5, 0], "fill": "none",
+                            "text": "×1", "font": "$display", "textColor": "$white", "textSize": 54,
+                            "textWrapped": false, "textAlign": "center", "textVAlign": "center",
+                            "stroke": { "color": "$panelEdge", "thickness": "$heavy", "transparency": 0 } },
+                          { "type": "Frame", "name": "Chips", "size": [1, -20, 0, 42], "position": [0.5, 0, 1, -14], "anchor": [0.5, 1],
+                            "fill": "none",
+                            "variants": { "portrait": { "size": [1, -16, 0, 60], "layout": { "direction": "vertical" } } },
+                            "layout": { "type": "list", "direction": "horizontal", "padding": "$xs", "align": "center", "vAlign": "center" },
+                            "children": [
+                              { "type": "Frame", "name": "ChipTokens", "size": [0.48, -3, 1, 0], "order": 1, "fill": "$white", "corner": "$sm",
+                                "variants": { "portrait": { "size": [1, 0, 0, 28] } },
+                                "gradient": { "colors": ["$goldBright", "$goldDeep"], "rotation": 90 },
+                                "stroke": { "color": "$goldStroke", "thickness": "$hair", "transparency": 0 },
+                                "children": [
+                                  { "type": "ImageLabel", "name": "Icon", "size": [0, 30, 0, 30], "position": [0, 8, 0.5, 0], "anchor": [0, 0.5], "fill": "none",
+                                    "image": "rbxassetid://17368097932", "scaleType": "fit",
+                                    "previewImage": "../../assets/simulator-icon-pack/Stars/Star.png" },
+                                  { "type": "TextLabel", "name": "Text", "size": [1, -44, 1, 0], "position": [0, 40, 0, 0], "fill": "none",
+                                    "text": "0", "font": "$black", "textColor": "$white", "textSize": 17,
+                                    "textWrapped": false, "textTruncate": true, "textAlign": "center", "textVAlign": "center",
+                                    "stroke": { "color": "$panelEdge", "thickness": "$thin", "transparency": 0 } }
+                                ] },
+                              { "type": "Frame", "name": "ChipFarms", "size": [0.48, -3, 1, 0], "order": 3, "fill": "$white", "corner": "$sm",
+                                "variants": { "portrait": { "size": [1, 0, 0, 28] } },
+                                "gradient": { "colors": ["$income", "$incomeDeep"], "rotation": 90 },
+                                "stroke": { "color": "$panelEdge", "thickness": "$hair", "transparency": 0 },
+                                "children": [
+                                  { "type": "ImageLabel", "name": "Icon", "size": [0, 30, 0, 30], "position": [0, 8, 0.5, 0], "anchor": [0, 0.5], "fill": "none",
+                                    "image": "rbxassetid://17368164592", "scaleType": "fit",
+                                    "previewImage": "../../assets/simulator-icon-pack/Menus/Teleport.png" },
+                                  { "type": "TextLabel", "name": "Text", "size": [1, -38, 1, 0], "position": [0, 34, 0, 0], "fill": "none",
+                                    "text": "1/4", "font": "$black", "textColor": "$white", "textSize": 16,
+                                    "textWrapped": false, "textTruncate": true, "textAlign": "center", "textVAlign": "center",
+                                    "stroke": { "color": "$panelEdge", "thickness": "$thin", "transparency": 0 } }
+                                ] }
+                            ] }
+                        ] },
+
+                      { "type": "ImageLabel", "name": "Arrow", "size": [0, 54, 0, 54], "position": [0.5, 0, 0.5, 0], "anchor": [0.5, 0.5],
+                        "fill": "none", "zindex": 3, "image": "rbxassetid://15403015683", "scaleType": "fit",
+                        "previewImage": "../../assets/simulator-icon-pack/Arrows/Right.png" },
+
+                      { "type": "Frame", "name": "CardAfter", "size": [0.47, 0, 1, 0], "position": [1, 0, 0, 0], "anchor": [1, 0],
+                        "fill": "$white", "corner": "$md",
+                        "gradient": { "colors": ["$panelTop", "$panel"], "rotation": 45 },
+                        "stroke": { "color": "$panelEdge", "thickness": "$regular", "transparency": 0 },
+                        "_note": "Même contour NOIR que la carte d'avant (retour proprio : le liséré or lisait comme une « barre jaune »). C'est l'or de la légende et des chips qui dit déjà que c'est la carte gagnante — pas le cadre. Plus de bande Accent en haut non plus, sur aucune des deux cartes.",
+                        "children": [
+                          { "type": "TextLabel", "name": "Cap", "size": [1, -24, 0, 24], "position": [0.5, 0, 0, 16], "anchor": [0.5, 0], "fill": "none",
+                            "text": "RENAISSANCE 1", "font": "$display", "textColor": "$white", "textSize": 17,
+                            "textWrapped": false, "textTruncate": true, "textAlign": "center", "textVAlign": "center",
+                            "stroke": { "color": "$panelEdge", "thickness": "$regular", "transparency": 0 } },
+                          { "type": "TextLabel", "name": "Val", "size": [1, -24, 0, 76], "position": [0.5, 0, 0, 40], "anchor": [0.5, 0], "fill": "none",
+                            "text": "×1,5", "font": "$display", "textColor": "$white", "textSize": 54,
+                            "textWrapped": false, "textAlign": "center", "textVAlign": "center",
+                            "stroke": { "color": "$panelEdge", "thickness": "$heavy", "transparency": 0 } },
+                          { "type": "Frame", "name": "Chips", "size": [1, -20, 0, 42], "position": [0.5, 0, 1, -14], "anchor": [0.5, 1],
+                            "fill": "none",
+                            "variants": { "portrait": { "size": [1, -16, 0, 60], "layout": { "direction": "vertical" } } },
+                            "layout": { "type": "list", "direction": "horizontal", "padding": "$xs", "align": "center", "vAlign": "center" },
+                            "children": [
+                              { "type": "Frame", "name": "ChipTokens", "size": [0.48, -3, 1, 0], "order": 1, "fill": "$white", "corner": "$sm",
+                                "variants": { "portrait": { "size": [1, 0, 0, 28] } },
+                                "gradient": { "colors": ["$goldBright", "$goldDeep"], "rotation": 90 },
+                                "stroke": { "color": "$goldStroke", "thickness": "$hair", "transparency": 0 },
+                                "children": [
+                                  { "type": "ImageLabel", "name": "Icon", "size": [0, 30, 0, 30], "position": [0, 8, 0.5, 0], "anchor": [0, 0.5], "fill": "none",
+                                    "image": "rbxassetid://17368097932", "scaleType": "fit",
+                                    "previewImage": "../../assets/simulator-icon-pack/Stars/Star.png" },
+                                  { "type": "TextLabel", "name": "Text", "size": [1, -44, 1, 0], "position": [0, 40, 0, 0], "fill": "none",
+                                    "text": "+1", "font": "$black", "textColor": "$white", "textSize": 17,
+                                    "textWrapped": false, "textTruncate": true, "textAlign": "center", "textVAlign": "center",
+                                    "stroke": { "color": "$panelEdge", "thickness": "$thin", "transparency": 0 } }
+                                ] },
+                              { "type": "Frame", "name": "ChipFarms", "size": [0.48, -3, 1, 0], "order": 3, "fill": "$white", "corner": "$sm",
+                                "variants": { "portrait": { "size": [1, 0, 0, 28] } },
+                                "gradient": { "colors": ["$income", "$incomeDeep"], "rotation": 90 },
+                                "stroke": { "color": "$panelEdge", "thickness": "$hair", "transparency": 0 },
+                                "children": [
+                                  { "type": "ImageLabel", "name": "Icon", "size": [0, 30, 0, 30], "position": [0, 8, 0.5, 0], "anchor": [0, 0.5], "fill": "none",
+                                    "image": "rbxassetid://17368164592", "scaleType": "fit",
+                                    "previewImage": "../../assets/simulator-icon-pack/Menus/Teleport.png" },
+                                  { "type": "TextLabel", "name": "Text", "size": [1, -38, 1, 0], "position": [0, 34, 0, 0], "fill": "none",
+                                    "text": "2/4", "font": "$black", "textColor": "$white", "textSize": 16,
+                                    "textWrapped": false, "textTruncate": true, "textAlign": "center", "textVAlign": "center",
+                                    "stroke": { "color": "$panelEdge", "thickness": "$thin", "transparency": 0 } }
+                                ] }
+                            ] }
+                        ] }
+                    ] },
+
+                  { "type": "Frame", "name": "CompareMini", "size": [1, -6, 0, 48], "order": 2, "fill": "none", "visible": false,
+                    "variants": { "portrait": { "visible": true }, "tablet": { "visible": true } },
+                    "_note": "Le comparatif MOBILE : un seul bandeau d'une ligne par carte (« R0 ×1 ⭐0 🏠1/4 » → « R1 ×1,5 ⭐+1 🏠2/4 »), la flèche au milieu. Remplace les grosses cartes en portrait et en tablet (téléphone paysage compris). Le contrôleur écrit MiniAvant.Text / MiniApres.Text.",
+                    "children": [
+                      { "type": "TextLabel", "name": "MiniAvant", "size": [0.5, -22, 1, 0], "fill": "$white", "corner": "$md",
+                        "gradient": { "colors": ["$panelTop", "$panel"], "rotation": 45 },
+                        "stroke": { "color": "$panelEdge", "thickness": "$regular", "transparency": 0 },
+                        "text": "R0  ×1  ⭐0  🏠1/4", "font": "$display", "textColor": "$white", "textSize": 15,
+                        "textWrapped": false, "textTruncate": true, "textAlign": "center", "textVAlign": "center",
+                        "textStroke": { "color": "$panelEdge", "transparency": 0 } },
+                      { "type": "ImageLabel", "name": "Fleche", "size": [0, 26, 0, 26], "position": [0.5, 0, 0.5, 0], "anchor": [0.5, 0.5],
+                        "fill": "none", "zindex": 3, "image": "rbxassetid://15403015683", "scaleType": "fit",
+                        "previewImage": "../../assets/simulator-icon-pack/Arrows/Right.png" },
+                      { "type": "TextLabel", "name": "MiniApres", "size": [0.5, -22, 1, 0], "position": [1, 0, 0, 0], "anchor": [1, 0],
+                        "fill": "$white", "corner": "$md",
+                        "gradient": { "colors": ["$panelTop", "$panel"], "rotation": 45 },
+                        "stroke": { "color": "$panelEdge", "thickness": "$regular", "transparency": 0 },
+                        "text": "R1  ×1,5  ⭐+1  🏠2/4", "font": "$display", "textColor": "$white", "textSize": 15,
+                        "textWrapped": false, "textTruncate": true, "textAlign": "center", "textVAlign": "center",
+                        "textStroke": { "color": "$panelEdge", "transparency": 0 } }
+                    ] },
+
+                  { "type": "Frame", "name": "UnlockBar", "size": [1, -6, 0, 40], "order": 3, "fill": "$white", "corner": "$md",
+                    "gradient": { "colors": ["$goldBright", "$goldDeep"], "rotation": 90 },
+                    "stroke": { "color": "$goldStroke", "thickness": "$thin", "transparency": 0 },
+                    "children": [
+                      { "type": "TextLabel", "name": "Text", "size": [1, -24, 1, 0], "position": [0.5, 0, 0.5, 0], "anchor": [0.5, 0.5], "fill": "none",
+                        "text": "DÉBLOQUE : LA ZONE DE FARM DU VOLCAN", "font": "$display", "textColor": "$goldInk",
+                        "textSize": 16, "textWrapped": false, "textTruncate": true, "textAlign": "center", "textVAlign": "center",
+                        "_note": "Police maison (Luckiest Guy, donc MAJUSCULES — le contrôleur écrit en majuscules aussi), encre or sur bandeau or comme le bouton primaire." }
+                    ] },
+
+                  { "type": "Frame", "name": "Warn", "size": [1, -6, 0, 34], "order": 4, "fill": "none",
+                    "_note": "Blanc + contour noir, JAMAIS de texte rouge sur le panneau (retour proprio du 19/08), et une icône ALERTE du pack de chaque côté du texte. En portrait les icônes se cachent (le texte passe sur deux lignes).",
+                    "children": [
+                      { "type": "ImageLabel", "name": "IcoG", "size": [0, 30, 0, 30], "position": [0.5, -272, 0.5, 0], "anchor": [1, 0.5],
+                        "fill": "none", "image": "rbxassetid://15402956142", "scaleType": "fit",
+                        "previewImage": "../../assets/simulator-icon-pack/Misc/Exclaim.png",
+                        "variants": { "portrait": { "visible": false } } },
+                      { "type": "TextLabel", "name": "Text", "size": [0, 520, 1, 0], "position": [0.5, 0, 0.5, 0], "anchor": [0.5, 0.5],
+                        "fill": "none", "text": "Ton argent, tes monstres posés et tes caisses repartent à zéro !",
+                        "font": "$bold", "textColor": "$white", "textSize": 15, "textWrapped": true,
+                        "textAlign": "center", "textVAlign": "center",
+                        "stroke": { "color": "$panelEdge", "thickness": "$thin", "transparency": 0 },
+                        "variants": { "portrait": { "size": [1, -12, 1, 0] } } },
+                      { "type": "ImageLabel", "name": "IcoD", "size": [0, 30, 0, 30], "position": [0.5, 272, 0.5, 0], "anchor": [0, 0.5],
+                        "fill": "none", "image": "rbxassetid://15402956142", "scaleType": "fit",
+                        "previewImage": "../../assets/simulator-icon-pack/Misc/Exclaim.png",
+                        "variants": { "portrait": { "visible": false } } }
+                    ] },
+
+                  { "type": "Frame", "name": "MoneyGauge", "size": [1, -6, 0, 48], "order": 5, "fill": "none",
+                    "_note": "Le logo de l'argent est HORS de la barre, en gros à gauche, et la barre commence après lui (retour proprio du 19/08).",
+                    "children": [
+                      { "type": "ImageLabel", "name": "Icon", "size": [0, 48, 0, 48], "position": [0, 0, 0.5, 0], "anchor": [0, 0.5],
+                        "fill": "none", "image": "rbxassetid://15402864619", "scaleType": "fit", "zindex": 6,
+                        "previewImage": "../../assets/simulator-icon-pack/Cash/CashPile.png" },
+                      { "type": "Frame", "name": "Track", "size": [1, -58, 1, -6], "position": [0, 58, 0.5, 0], "anchor": [0, 0.5],
+                        "fill": "$well", "corner": "$pill", "clip": true,
+                        "stroke": { "color": "$panelEdge", "thickness": "$regular", "transparency": 0 },
+                        "children": [
+                          { "type": "Frame", "name": "Fill", "size": [0.62, 0, 1, 0], "fill": "$white", "corner": "$pill",
+                            "gradient": { "colors": ["$goldBright", "$goldDeep"], "rotation": 0 } }
+                        ] },
+                      { "type": "TextLabel", "name": "Text", "size": [1, -78, 1, 0], "position": [0, 68, 0.5, 0], "anchor": [0, 0.5],
+                        "fill": "none", "text": "Argent  620 k / 1 M", "font": "$bold", "textColor": "$white",
+                        "textSize": 16, "textWrapped": false, "textTruncate": true, "textAlign": "center", "textVAlign": "center", "zindex": 6,
+                        "stroke": { "color": "$panelEdge", "thickness": "$thin", "transparency": 0 } }
+                    ] }
+                ] },
+
+              { "type": "Frame", "name": "Actions", "size": [1, 0, 0, 56], "position": [0.5, 0, 1, 0], "anchor": [0.5, 1],
+                "fill": "none",
+                "children": [
+                  { "type": "TextButton", "name": "RebirthBtn", "size": [0.62, -6, 1, 0],
+                    "fill": "$white", "corner": "$md", "text": "", "font": "$black", "textColor": "$white", "textSize": 20,
+                    "gradient": { "colors": ["$income", "$incomeDeep"], "rotation": 90 },
+                    "stroke": { "color": "$panelEdge", "thickness": "$regular", "transparency": 0 },
+                    "children": [
+                      { "type": "Frame", "name": "Gloss", "size": [1, 0, 0.5, 0], "fill": "$white", "corner": "$md",
+                        "gradient": { "colors": ["$white", "$white"], "rotation": 90, "transparency": [0.72, 1] } },
+                      { "type": "TextLabel", "name": "Text", "size": [1, -76, 1, 0], "position": [0, 62, 0, 0],
+                        "fill": "none", "text": "RENAÎTRE", "font": "$black", "textColor": "$white", "textSize": 20,
+                        "textWrapped": false, "textTruncate": true, "textAlign": "center", "textVAlign": "center", "zindex": 2,
+                        "stroke": { "color": "$panelEdge", "thickness": "$regular", "transparency": 0 },
+                        "_note": "Le libellé vit dans un TextLabel enfant (fill none) : c'est ce qui donne au mot son CONTOUR de glyphes — un stroke posé sur le TextButton n'entoure que le cadre, jamais les lettres. Le contrôleur écrit Text.Text, plus btn.Text." },
+                      { "type": "Frame", "name": "Logo", "size": [0, 46, 0, 46], "position": [0, 8, 0.5, 0], "anchor": [0, 0.5],
+                        "fill": "$white", "corner": "$pill", "zindex": 3,
+                        "stroke": { "color": "$panelEdge", "thickness": "$thin", "transparency": 0 },
+                        "children": [
+                          { "type": "ImageLabel", "name": "Glyph", "size": [1, -8, 1, -8], "position": [0.5, 0, 0.5, 0], "anchor": [0.5, 0.5],
+                            "fill": "none", "image": "rbxassetid://17368214873", "scaleType": "fit",
+                            "previewImage": "../../assets/simulator-icon-pack/Arrows/Rebirth.png" }
+                        ] }
+                    ] },
+                  { "type": "TextButton", "name": "SkipBtn", "size": [0.38, -6, 1, 0], "position": [1, 0, 0, 0], "anchor": [1, 0],
+                    "fill": "$white", "corner": "$md", "text": "", "autoButtonColor": true,
+                    "gradient": { "colors": ["$azure", "$azureDeep"], "rotation": 90 },
+                    "stroke": { "color": "$panelEdge", "thickness": "$regular", "transparency": 0 },
+                    "children": [
+                      { "type": "Frame", "name": "Gloss", "size": [1, 0, 0.5, 0], "fill": "$white", "corner": "$md",
+                        "gradient": { "colors": ["$white", "$white"], "rotation": 90, "transparency": [0.72, 1] } },
+                      { "type": "Frame", "name": "PrixRow", "size": [1, -12, 1, 0], "position": [0.5, 0, 0.5, 0], "anchor": [0.5, 0.5],
+                        "fill": "none", "zindex": 2,
+                        "layout": { "type": "list", "direction": "horizontal", "padding": "$xs", "align": "center", "vAlign": "center" },
+                        "_note": "TOUT sur une ligne : PASSER, le logo Robux et le prix côte à côte (retour proprio : l'un au-dessus de l'autre, c'était moche). Le contrôleur n'écrit que Prix.Text.",
+                        "children": [
+                          { "type": "TextLabel", "name": "Text", "size": [0, 76, 1, 0], "order": 1, "fill": "none",
+                            "text": "PASSER", "font": "$black", "textColor": "$white", "textSize": 17,
+                            "textWrapped": false, "textAlign": "center", "textVAlign": "center",
+                            "stroke": { "color": "$panelEdge", "thickness": "$thin", "transparency": 0 } },
+                          { "type": "ImageLabel", "name": "RobuxIcon", "size": [0, 38, 0, 38], "order": 2, "fill": "none",
+                            "image": "rbxassetid://17368048685", "scaleType": "fit",
+                            "previewImage": "../../assets/simulator-icon-pack/Misc/Bobux2.png" },
+                          { "type": "TextLabel", "name": "Prix", "size": [0, 48, 1, 0], "order": 3, "fill": "none",
+                            "text": "199", "font": "$black", "textColor": "$white", "textSize": 17,
+                            "textWrapped": false, "textAlign": "left", "textVAlign": "center",
+                            "stroke": { "color": "$panelEdge", "thickness": "$thin", "transparency": 0 } }
+                        ] }
+                    ] }
+                ] }
+            ] },
+
+          { "type": "Frame", "name": "PageAutel", "size": [1, -48, 1, -62], "position": [0.5, 0, 0, 46],
+            "anchor": [0.5, 0], "fill": "none", "visible": false,
+            "children": [
+
+              { "type": "Frame", "name": "TokenPill", "size": [1, -316, 0, 40], "position": [1, 0, 0, 0], "anchor": [1, 0],
+                "fill": "$white", "corner": "$pill",
+                "gradient": { "colors": ["$azure", "$azureDeep"], "rotation": 90 },
+                "stroke": { "color": "$panelEdge", "thickness": "$thin", "transparency": 0 },
+                "variants": { "portrait": { "size": [1, 0, 0, 36], "position": [1, 0, 0, 48] } },
+                "children": [
+                  { "type": "TextLabel", "name": "Text", "size": [1, -20, 1, 0], "position": [0.5, 0, 0.5, 0], "anchor": [0.5, 0.5],
+                    "fill": "none", "text": "⭐ 6 jetons disponibles  ·  14 gagnés en tout  ·  arbre à 72",
+                    "font": "$bold", "textColor": "$white", "textSize": 14, "textWrapped": false, "textTruncate": true, "textVAlign": "center" }
+                ] },
+
+              { "type": "ScrollingFrame", "name": "Talents", "size": [1, 0, 1, -118], "position": [0, 0, 0, 50],
+                "fill": "none", "scroll": { "direction": "y", "auto": "y", "barThickness": 0 },
+                "layout": { "type": "list", "direction": "vertical", "padding": "$xs", "align": "center", "vAlign": "top" },
+                "variants": { "portrait": { "size": [1, 0, 1, -162], "position": [0, 0, 0, 94] } },
+                "children": [
+                  { "type": "Frame", "name": "TalentTemplate", "size": [1, -6, 0, 66], "fill": "$surface", "corner": "$md", "visible": false,
+                    "stroke": { "color": "$surfaceEdge", "thickness": "$thin", "transparency": 0 },
+                    "children": [
+                      { "type": "Frame", "name": "Accent", "size": [0, 6, 1, -16], "position": [0, 10, 0.5, 0], "anchor": [0, 0.5],
+                        "fill": "$azure", "corner": "$pill" },
+                      { "type": "ImageLabel", "name": "Icone", "size": [0, 40, 0, 40], "position": [0, 22, 0.5, 0], "anchor": [0, 0.5],
+                        "fill": "$well", "corner": "$sm", "image": "", "scaleType": "fit",
+                        "stroke": { "color": "$panelEdge", "thickness": "$hair", "transparency": 0 } },
+                      { "type": "TextLabel", "name": "Nom", "size": [0.52, -76, 0, 22], "position": [0, 72, 0, 10], "fill": "none",
+                        "text": "Trèfle", "font": "$bold", "textColor": "$label", "textSize": 16,
+                        "textWrapped": false, "textTruncate": true, "textAlign": "left", "textVAlign": "center" },
+                      { "type": "TextLabel", "name": "Line", "size": [0.66, -76, 0, 20], "position": [0, 72, 0, 34], "fill": "none",
+                        "text": "+3 % de chance de rareté par rang", "font": "$medium", "textColor": "$labelSoft", "textSize": 13,
+                        "textWrapped": false, "textTruncate": true, "textAlign": "left", "textVAlign": "center" },
+                      { "type": "TextLabel", "name": "Ranks", "size": [0, 90, 0, 22], "position": [1, -140, 0, 10], "anchor": [1, 0], "fill": "none",
+                        "text": "rang 0/5", "font": "$bold", "textColor": "$labelMuted", "textSize": 13,
+                        "textWrapped": false, "textAlign": "right", "textVAlign": "center" },
+                      { "type": "TextButton", "name": "BuyBtn", "size": [0, 120, 0, 40], "position": [1, -14, 0.5, 0], "anchor": [1, 0.5],
+                        "fill": "$white", "corner": "$md", "text": "+  2 ⭐", "font": "$bold", "textColor": "$white", "textSize": 15,
+                        "gradient": { "colors": ["$income", "$incomeDeep"], "rotation": 90 },
+                        "stroke": { "color": "$panelEdge", "thickness": "$hair", "transparency": 0 } }
+                    ] }
+                ] },
+
+              { "type": "Frame", "name": "Actions", "size": [1, 0, 0, 56], "position": [0.5, 0, 1, 0], "anchor": [0.5, 1],
+                "fill": "none",
+                "children": [
+                  { "type": "TextButton", "name": "ResetBtn", "size": [1, 0, 1, 0],
+                    "fill": "$white", "corner": "$md", "text": "RÉINITIALISER L'ARBRE (gratuit)", "font": "$black",
+                    "textColor": "$goldInk", "textSize": 16,
+                    "gradient": { "colors": ["$goldBright", "$goldDeep"], "rotation": 90 },
+                    "stroke": { "color": "$goldStroke", "thickness": "$regular", "transparency": 0 },
+                    "children": [
+                      { "type": "Frame", "name": "Gloss", "size": [1, 0, 0.5, 0], "fill": "$white", "corner": "$md",
+                        "gradient": { "colors": ["$white", "$white"], "rotation": 90, "transparency": [0.72, 1] } }
+                    ] }
+                ] }
+            ] },
+
+          { "type": "Frame", "name": "Toast", "size": [0.8, 0, 0, 40], "position": [0.5, 0, 1, -14], "anchor": [0.5, 1],
+            "fill": "$white", "corner": "$pill", "zindex": 20, "visible": false,
+            "gradient": { "colors": ["$income", "$incomeDeep"], "rotation": 90 },
+            "stroke": { "color": "$panelEdge", "thickness": "$regular", "transparency": 0 },
+            "children": [
+              { "type": "TextLabel", "name": "Text", "size": [1, -20, 1, 0], "position": [0.5, 0, 0.5, 0], "anchor": [0.5, 0.5],
+                "fill": "none", "text": "", "font": "$bold", "textColor": "$white", "textSize": 15,
+                "textWrapped": false, "textTruncate": true, "textVAlign": "center" }
+            ] }
+        ] }
+    ]
+  }
+}

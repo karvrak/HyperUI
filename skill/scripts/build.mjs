@@ -219,6 +219,11 @@ function resolveNode(node, ctx, parentHasLayout) {
   // HTML : sans ce champ, une texture de fond ne se juge qu'en jeu — exactement le
   // genre d'ecart qui fait perdre des allers-retours.
   if (node.previewImage) r.previewImage = node.previewImage;
+  // previewOnly : le noeud n'existe QUE dans la maquette (ex. cartes de demo d'une
+  // grille que le controleur peuple en jeu — sans elles, la maquette d'un inventaire
+  // est un panneau vide impossible a juger). build.lua le saute entierement, lui et
+  // ses enfants : rien ne part dans Studio.
+  if (node.previewOnly) r.previewOnly = true;
 
   // avertissements
   const isText = r.text != null, isImg = r.image != null;
@@ -440,7 +445,7 @@ function buildNode(node, parentVar) {
     }
   }
 
-  for (const ch of (node.children || [])) buildNode(ch, v);
+  for (const ch of (node.children || [])) if (!ch.previewOnly) buildNode(ch, v);
   return v;
 }
 
@@ -476,7 +481,7 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 
 buildNode(resolvedRoot, "gui");
 
-let nodeCount = 0; (function count(n){ nodeCount++; (n.children||[]).forEach(count); })(resolvedRoot);
+let nodeCount = 0; (function count(n){ if (n.previewOnly) return; nodeCount++; (n.children||[]).forEach(count); })(resolvedRoot);
 
 if (hasResponsive) {
   const controller = `-- HResController : applique les surcharges responsives (attribut HResV) selon le

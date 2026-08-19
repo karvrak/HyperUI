@@ -19,6 +19,16 @@ tout en sombre), preferer un **theme override** : passer `--theme chemin.json`
 a `build.mjs` (fusionne par-dessus le theme par defaut) plutot que dupliquer les
 valeurs.
 
+C'est aussi comme ca qu'un ecran prend une IDENTITE de couleur voulue par le
+proprio : l'echange est ORANGE (`hyperui/echange/theme-orange.json`), la
+renaissance ROSE (`hyperui/renaissance/theme-rose.json`). L'override ne
+reteinte que les ROLES du panneau (panelTop/panel/panelDeep, surface, well,
+btnNeutral, labels doux) — l'or des CTA, l'azur, le vert income et le rouge
+danger restent les tokens communs. DEUX pieges : (1) regenerer un de ces ecrans
+SANS son flag `--theme` le fait retomber en vert ; (2) les constantes recopiees
+dans son controleur (CREUX/MUET/DOUX...) doivent suivre l'override, sinon les
+etats repeints en Lua se desaccordent.
+
 ## 1 bis. Typographie et composition (le « look » maison)
 
 - **Luckiest Guy** (`$display`, `$black`) est la police signature : titres,
@@ -86,11 +96,23 @@ d'appareil** :
 - Phone paysage 896x414
 - Phone portrait 414x896
 
-Pour chaque nouvel ecran, verifier dans les 4 (surtout Phone portrait) que :
+**ATTENTION AU BREAKPOINT DU TELEPHONE EN PAYSAGE** : 896×414 a une largeur
+≥ 760, il tombe donc dans `tablet`, PAS dans `phone`. Une adaptation mobile qui
+ne cible que `portrait` laisse le telephone couche avec la mise en page desktop
+dans 414 px de haut — c'est la que ca casse. Les surcharges mobiles se posent
+donc en `portrait` **et** `tablet`.
+
+Pour chaque nouvel ecran, verifier dans les 4 (surtout Phone portrait ET Phone
+paysage) que :
 
 1. la croix / le bouton de fermeture reste **entierement a l'ecran** ;
 2. le contenu ne deborde pas et reste lisible ;
-3. les zones tactiles font au moins ~44 px de cote sur Phone.
+3. les zones tactiles font au moins ~44 px de cote sur Phone ;
+4. **aucune information vitale ne part sous le pli** en paysage (la jauge
+   d'argent de la renaissance etait hors ecran : refuse en review) ;
+5. **pas de vide** : une fenetre plus haute que son contenu se voit
+   immediatement (« ca prend de la place pour rien »). Si le contenu est
+   compact, la hauteur passe en OFFSET fixe, pas en scale.
 
 Recettes pour un panneau robuste sur mobile :
 
@@ -102,6 +124,15 @@ Recettes pour un panneau robuste sur mobile :
   tap — pattern « tap-to-close ». Il ne teinte plus l'ecran dans cette DA.
 - `maxSize`/`minSize` sur le panneau : la taille suit l'ecran en scale mais
   reste bornee en pixels (sept cartes ne tiennent pas dans une hauteur fixe).
+- **Un comparatif ou une paire de grandes cartes ne passe PAS tel quel sur
+  mobile** : prevoir une variante compacte — un bandeau d'UNE ligne par carte
+  (« R0 ×1 ⭐0 🏠1/4 » → fleche → « R1 ×1,5 … »), pose dans le meme parent,
+  `visible: false` par defaut et `visible: true` en `portrait` + `tablet`
+  pendant que les grandes cartes font l'inverse. Le controleur remplit les
+  deux jeux de labels. Reference : `hyperui/renaissance` > CompareMini.
+- **Gagner la hauteur avant d'accepter un scroll** : une barre de boutons
+  empilee passe sur une seule rangee hors portrait (reference :
+  `hyperui/echange` > ViewSession), les paddings se resserrent par variants.
 
 ## 4. Screenshot headless (auto-verification)
 

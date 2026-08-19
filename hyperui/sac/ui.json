@@ -1,0 +1,295 @@
+{
+  "name": "SacGUI",
+  "ignoreGuiInset": false,
+  "resetOnSpawn": false,
+  "displayOrder": 100,
+  "enabled": false,
+  "controller": "SacController.client.lua",
+  "controllerName": "SacController",
+  "_note": "Sac / inventaire. Refonte 19/08 sur la DA « Verdure & rivière » (panneau vert + studs, titre débordant, croix nue), remplace la version marbre. 4 onglets (Monstres / Œufs / Essences / Cristaux) SANS boîte autour (les pilules se posent sur le panneau) et une grille de CardTemplate clonée par le contrôleur. HyperUI ne génère pas de ViewportFrame : le cadre `View` de la carte est le RÉCEPTACLE — le contrôleur y parente son ViewportFrame (ou une ImageLabel pour les essences/cristaux) en Size [1,0,1,0]. La barre du bas (hotbar) reste un HUD à part, hors de cette fenêtre. LA CARTE EST LE MODÈLE : `View` occupe TOUT le cadre et les quatre coins portent le texte par-dessus — niveau en haut à gauche (pastille noire, le nombre seul), nom + sous-titre (mutation, sinon rien) en haut à droite, montant en bas à droite, état « en main » en bas à gauche. Les textes sont CLAIRS et assis sur deux voiles SOMBRES (VoileHaut/VoileBas, fondu noir comme les cartes de l'échange) — plus de voiles blancs ni de texte encre. Le nom est ancré par le BAS et tient sur deux lignes (« Apophis, le Destructeur Céleste »), le sous-titre reste collé sous sa dernière ligne. La rareté n'est pas ÉCRITE : le contrôleur teinte le blanc de la carte (lerp 18 % vers la couleur de rareté, le dégradé vert fait le reste) en plus des DEUX strokes — celui de la carte et sa redite `Lisere` (zindex 10), posée AU-DESSUS du viewport 3D qui déborde jusqu'aux bords. Ne jamais retirer un UIStroke ni un UICorner d'un gabarit. AUCUN EMOJI nulle part : ce qui a un modèle 3D est montré en 3D, le reste porte son icône du pack. Contrats de nommage : Window > Header > Count, Close ; Window > Tabs > TabMonstres/TabOeufs/TabEssences/TabCristaux (> Badge > Text) ; Window > Empty ; Window > Grid > CardTemplate (> View > Emoji, VoileHaut, VoileBas, Lvl, Nom, Sub, Inc, Etat, Lisere).",
+  "root": {
+    "type": "Frame", "name": "Root", "size": [1, 0, 1, 0], "fill": "none",
+    "children": [
+
+      { "type": "TextButton", "name": "Scrim", "size": [1, 0, 1, 0], "text": "",
+        "fill": "none", "zindex": 1, "autoButtonColor": false,
+        "_note": "Voile invisible : ne teinte rien, porte seulement le tap-to-close que le contrôleur branche." },
+
+      { "type": "Frame", "name": "Window", "size": [0.9, 0, 0.86, 0],
+        "maxSize": [1200, 760], "minSize": [420, 340],
+        "position": [0.5, 0, 0.53, 0], "anchor": [0.5, 0.5], "zindex": 2, "active": true,
+        "fill": "$white", "corner": "$xl",
+        "gradient": { "colors": ["$panelTop", "$panelDeep"], "rotation": 45 },
+        "stroke": { "color": "$panelEdge", "thickness": "$heavy", "transparency": 0 },
+        "variants": { "portrait": { "size": [1, -44, 0.88, 0], "position": [0.5, 0, 0.5, 0] } },
+        "children": [
+
+          { "type": "ImageLabel", "name": "Studs", "size": [1, 0, 1, 0], "fill": "none",
+            "corner": "$xl", "zindex": 0, "image": "rbxassetid://6927295847",
+            "scaleType": "tile", "tileSize": [0, 56, 0, 56], "imageTransparency": 0.86,
+            "previewImage": "../../assets/ui/tuile-studs.png" },
+
+          { "type": "TextLabel", "name": "Titre", "size": [1, -240, 0, 44], "position": [0, 24, 0, 14],
+            "anchor": [0, 1], "fill": "none", "text": "INVENTAIRE", "font": "$display",
+            "textColor": "$white", "textScaled": true, "textAlign": "left", "textVAlign": "center",
+            "zindex": 6, "stroke": { "color": "$panelEdge", "thickness": "$chunky", "transparency": 0 },
+            "variants": { "portrait": { "size": [1, -120, 0, 38] } } },
+
+          { "type": "Frame", "name": "Header", "size": [1, 0, 0, 46], "fill": "none",
+            "children": [
+              { "type": "TextLabel", "name": "Count", "size": [0, 150, 0, 26], "position": [1, -64, 0, 8],
+                "anchor": [1, 0], "fill": "none", "text": "0 objet(s)", "font": "$display",
+                "textColor": "$white", "textSize": 17, "textWrapped": false,
+                "textAlign": "right", "textVAlign": "center", "zindex": 6,
+                "stroke": { "color": "$panelEdge", "thickness": "$regular", "transparency": 0 },
+                "variants": { "portrait": { "visible": false } } },
+              { "type": "ImageButton", "name": "Close", "size": [0, 54, 0, 54],
+                "position": [1, -12, 0, 6], "anchor": [0.5, 0.5], "fill": "none", "image": "",
+                "zindex": 6,
+                "children": [
+                  { "type": "ImageLabel", "name": "Ico", "size": [1, 0, 1, 0],
+                    "position": [0.5, 0, 0.5, 0], "anchor": [0.5, 0.5], "fill": "none",
+                    "image": "rbxassetid://17368208554", "scaleType": "fit", "zindex": 2,
+                    "previewImage": "../../assets/simulator-icon-pack/Misc/Deny.png" }
+                ],
+                "_note": "Croix nue centrée sur le coin (recette croixNue) : 54×54 = zone tactile. Window ne doit JAMAIS clipper." }
+            ] },
+
+          { "type": "Frame", "name": "Tabs", "size": [1, -48, 0, 40], "position": [0.5, 0, 0, 46], "anchor": [0.5, 0],
+            "fill": "none",
+            "layout": { "type": "list", "direction": "horizontal", "padding": "$xs", "align": "left", "vAlign": "center" },
+            "_note": "Pas de boîte autour des onglets (deux niveaux de fond max) : quatre pilules posées sur le panneau. Le contrôleur repeint le UIGradient (or = actif, well = éteint) et le TextColor3 — chaque onglet garde son fond BLANC (REGLE_DEGRADE).",
+            "children": [
+              { "type": "TextButton", "name": "TabMonstres", "size": [0.25, -5, 1, 0], "order": 1,
+                "fill": "$white", "corner": "$pill", "text": "Monstres", "font": "$bold",
+                "textColor": "$goldInk", "textSize": 13, "textWrapped": false, "textTruncate": true,
+                "gradient": { "colors": ["$goldBright", "$goldDeep"], "rotation": 90 },
+                "stroke": { "color": "$panelEdge", "thickness": "$thin", "transparency": 0 },
+                "children": [
+                  { "type": "Frame", "name": "Badge", "size": [0, 22, 0, 22], "position": [1, -2, 0, -4], "anchor": [1, 0],
+                    "fill": "$panelEdge", "corner": "$pill", "visible": false, "zindex": 3,
+                    "children": [
+                      { "type": "TextLabel", "name": "Text", "size": [1, 0, 1, 0], "fill": "none", "text": "0",
+                        "font": "$bold", "textColor": "$goldBright", "textSize": 12, "textVAlign": "center" }
+                    ] }
+                ] },
+              { "type": "TextButton", "name": "TabOeufs", "size": [0.25, -5, 1, 0], "order": 2,
+                "fill": "$white", "corner": "$pill", "text": "Œufs", "font": "$bold",
+                "textColor": "$labelMuted", "textSize": 13, "textWrapped": false, "textTruncate": true,
+                "gradient": { "colors": ["$well", "$well"], "rotation": 90 },
+                "stroke": { "color": "$panelEdge", "thickness": "$thin", "transparency": 0 },
+                "children": [
+                  { "type": "Frame", "name": "Badge", "size": [0, 22, 0, 22], "position": [1, -2, 0, -4], "anchor": [1, 0],
+                    "fill": "$panelEdge", "corner": "$pill", "visible": false, "zindex": 3,
+                    "children": [
+                      { "type": "TextLabel", "name": "Text", "size": [1, 0, 1, 0], "fill": "none", "text": "0",
+                        "font": "$bold", "textColor": "$goldBright", "textSize": 12, "textVAlign": "center" }
+                    ] }
+                ] },
+              { "type": "TextButton", "name": "TabEssences", "size": [0.25, -5, 1, 0], "order": 3,
+                "fill": "$white", "corner": "$pill", "text": "Essences", "font": "$bold",
+                "textColor": "$labelMuted", "textSize": 13, "textWrapped": false, "textTruncate": true,
+                "gradient": { "colors": ["$well", "$well"], "rotation": 90 },
+                "stroke": { "color": "$panelEdge", "thickness": "$thin", "transparency": 0 },
+                "children": [
+                  { "type": "Frame", "name": "Badge", "size": [0, 22, 0, 22], "position": [1, -2, 0, -4], "anchor": [1, 0],
+                    "fill": "$panelEdge", "corner": "$pill", "visible": false, "zindex": 3,
+                    "children": [
+                      { "type": "TextLabel", "name": "Text", "size": [1, 0, 1, 0], "fill": "none", "text": "0",
+                        "font": "$bold", "textColor": "$goldBright", "textSize": 12, "textVAlign": "center" }
+                    ] }
+                ] },
+              { "type": "TextButton", "name": "TabCristaux", "size": [0.25, -5, 1, 0], "order": 4,
+                "fill": "$white", "corner": "$pill", "text": "Cristaux", "font": "$bold",
+                "textColor": "$labelMuted", "textSize": 13, "textWrapped": false, "textTruncate": true,
+                "gradient": { "colors": ["$well", "$well"], "rotation": 90 },
+                "stroke": { "color": "$panelEdge", "thickness": "$thin", "transparency": 0 },
+                "children": [
+                  { "type": "Frame", "name": "Badge", "size": [0, 22, 0, 22], "position": [1, -2, 0, -4], "anchor": [1, 0],
+                    "fill": "$panelEdge", "corner": "$pill", "visible": false, "zindex": 3,
+                    "children": [
+                      { "type": "TextLabel", "name": "Text", "size": [1, 0, 1, 0], "fill": "none", "text": "0",
+                        "font": "$bold", "textColor": "$goldBright", "textSize": 12, "textVAlign": "center" }
+                    ] }
+                ] }
+            ] },
+
+          { "type": "TextLabel", "name": "Empty", "size": [1, -140, 0, 60], "position": [0.5, 0, 0.5, 24], "anchor": [0.5, 0.5],
+            "fill": "none", "text": "Aucun monstre dans ton équipe.\nPrends-en un sur une dalle de ta base.",
+            "font": "$bold", "textColor": "$labelSoft", "textSize": 16, "textWrapped": true, "textVAlign": "center", "zindex": 3,
+            "visible": false,
+            "_note": "Invisible par défaut (le contrôleur l'allume quand l'onglet est vide) : sinon il se superpose aux cartes de démo de la maquette." },
+
+          { "type": "ScrollingFrame", "name": "Grid", "size": [1, -48, 1, -158], "position": [0.5, 0, 0, 96], "anchor": [0.5, 0],
+            "fill": "none", "padding": [4, 4, 4, 4], "scroll": { "direction": "y", "auto": "y", "barThickness": 6 },
+            "layout": { "type": "grid", "cell": [0, 152, 0, 182], "gap": [0, 12, 0, 12], "align": "left", "fillDir": "horizontal" },
+            "variants": {
+              "portrait": { "layout": { "cell": [0, 142, 0, 172], "gap": [0, 10, 0, 10] } }
+            },
+            "children": [
+              { "type": "TextButton", "name": "CardTemplate", "size": [0, 152, 0, 182],
+                "text": "", "visible": false, "clip": true, "autoButtonColor": false,
+                "fill": "$white", "corner": "$md",
+                "gradient": { "colors": ["$panelTop", "$panel"], "rotation": 45 },
+                "stroke": { "color": "$rarCommon", "thickness": "$regular", "transparency": 0 },
+                "children": [
+                  { "type": "Frame", "name": "View", "size": [1, 0, 1, 0], "position": [0, 0, 0, 0],
+                    "fill": "none", "zindex": 1,
+                    "children": [
+                      { "type": "TextLabel", "name": "Emoji", "size": [0.7, 0, 0.7, 0], "position": [0.5, 0, 0.5, 0], "anchor": [0.5, 0.5],
+                        "fill": "none", "text": "", "font": "$bold", "textColor": "$labelSoft", "textSize": 40, "textVAlign": "center" }
+                    ] },
+                  { "type": "Frame", "name": "VoileHaut", "size": [1, 0, 0, 62], "position": [0, 0, 0, 0], "zindex": 2,
+                    "fill": "$white", "corner": "$md",
+                    "gradient": { "colors": ["$black", "$black"], "rotation": 90, "transparency": [0.5, 1] },
+                    "_note": "Le voile qui assoit les textes du haut sur la vignette : fondu vers le sombre en haut de carte, même recette que l'échange. Le stroke de la carte est redit par Lisere au-dessus, plus besoin d'inset." },
+                  { "type": "Frame", "name": "VoileBas", "size": [1, 0, 0, 54], "position": [0, 0, 1, 0], "anchor": [0, 1], "zindex": 2,
+                    "fill": "$white", "corner": "$md",
+                    "gradient": { "colors": ["$black", "$black"], "rotation": 90, "transparency": [1, 0.5] } },
+                  { "type": "TextLabel", "name": "Lvl", "size": [0, 38, 0, 24], "position": [0, 8, 0, 8],
+                    "fill": "$panelEdge", "corner": "$pill", "zindex": 4,
+                    "text": "1", "font": "$bold", "textColor": "$white", "textSize": 14,
+                    "textWrapped": false, "textVAlign": "center" },
+                  { "type": "TextLabel", "name": "Nom", "size": [1, -58, 0, 36], "position": [1, -9, 0, 45], "anchor": [1, 1],
+                    "fill": "none", "zindex": 4,
+                    "text": "Monstre", "font": "$bold", "textColor": "$label", "textSize": 14,
+                    "textWrapped": true, "textTruncate": true, "textAlign": "right", "textVAlign": "bottom" },
+                  { "type": "TextLabel", "name": "Sub", "size": [1, -58, 0, 15], "position": [1, -9, 0, 46], "anchor": [1, 0],
+                    "fill": "none", "zindex": 4,
+                    "text": "Doré ×2", "font": "$bold", "textColor": "$goldBright", "textSize": 12,
+                    "textWrapped": false, "textTruncate": true, "textAlign": "right", "textVAlign": "center" },
+                  { "type": "TextLabel", "name": "Inc", "size": [1, -28, 0, 22], "position": [1, -9, 1, -8], "anchor": [1, 1],
+                    "fill": "none", "zindex": 4,
+                    "text": "25K", "font": "$black", "textColor": "$income", "textSize": 17,
+                    "textWrapped": false, "textTruncate": true, "textAlign": "right", "textVAlign": "center" },
+                  { "type": "TextLabel", "name": "Etat", "size": [0, 70, 0, 20], "position": [0, 8, 1, -8], "anchor": [0, 1],
+                    "fill": "$gold", "corner": "$pill", "visible": false, "zindex": 4,
+                    "text": "EN MAIN", "font": "$bold", "textColor": "$textOnGold", "textSize": 11,
+                    "textWrapped": false, "textVAlign": "center" },
+                  { "type": "Frame", "name": "Lisere", "size": [1, 0, 1, 0], "fill": "none", "zindex": 10,
+                    "corner": "$md", "stroke": { "color": "$rarCommon", "thickness": "$regular", "transparency": 0 } }
+                ] },
+
+              { "type": "TextButton", "name": "DemoMonstre", "size": [0, 152, 0, 182], "text": "", "order": 1,
+                "previewOnly": true, "clip": true, "autoButtonColor": false,
+                "fill": [252, 243, 226], "corner": "$md",
+                "gradient": { "colors": ["$panelTop", "$panel"], "rotation": 45 },
+                "stroke": { "color": "$gold", "thickness": "$regular", "transparency": 0 },
+                "_note": "DEMO maquette (previewOnly) : monstre Rare EN MAIN, tel que le contrôleur peint la carte (blanc teinté vers l'or « en main », vignette 3D pleine carte — ici la doublure du pack).",
+                "children": [
+                  { "type": "ImageLabel", "name": "DemoVue", "size": [0.82, 0, 0.82, 0], "position": [0.5, 0, 0.5, 0], "anchor": [0.5, 0.5],
+                    "fill": "none", "image": "", "scaleType": "fit", "zindex": 1,
+                    "previewImage": "../../assets/simulator-icon-pack/Menus/Pets.png" },
+                  { "type": "Frame", "name": "VoileHaut", "size": [1, 0, 0, 62], "zindex": 2, "fill": "$white", "corner": "$md",
+                    "gradient": { "colors": ["$black", "$black"], "rotation": 90, "transparency": [0.5, 1] } },
+                  { "type": "Frame", "name": "VoileBas", "size": [1, 0, 0, 54], "position": [0, 0, 1, 0], "anchor": [0, 1], "zindex": 2,
+                    "fill": "$white", "corner": "$md",
+                    "gradient": { "colors": ["$black", "$black"], "rotation": 90, "transparency": [1, 0.5] } },
+                  { "type": "TextLabel", "name": "Lvl", "size": [0, 38, 0, 24], "position": [0, 8, 0, 8],
+                    "fill": "$panelEdge", "corner": "$pill", "zindex": 4, "text": "12", "font": "$bold",
+                    "textColor": "$white", "textSize": 14, "textWrapped": false, "textVAlign": "center" },
+                  { "type": "TextLabel", "name": "Nom", "size": [1, -58, 0, 36], "position": [1, -9, 0, 45], "anchor": [1, 1],
+                    "fill": "none", "zindex": 4, "text": "Fenrir", "font": "$bold", "textColor": "$label", "textSize": 14,
+                    "textWrapped": true, "textTruncate": true, "textAlign": "right", "textVAlign": "bottom" },
+                  { "type": "TextLabel", "name": "Sub", "size": [1, -58, 0, 15], "position": [1, -9, 0, 46], "anchor": [1, 0],
+                    "fill": "none", "zindex": 4, "text": "Doré ×2", "font": "$bold", "textColor": [242, 196, 98], "textSize": 12,
+                    "textWrapped": false, "textTruncate": true, "textAlign": "right", "textVAlign": "center" },
+                  { "type": "TextLabel", "name": "Inc", "size": [1, -28, 0, 22], "position": [1, -9, 1, -8], "anchor": [1, 1],
+                    "fill": "none", "zindex": 4, "text": "25K", "font": "$black", "textColor": "$income", "textSize": 17,
+                    "textWrapped": false, "textTruncate": true, "textAlign": "right", "textVAlign": "center" },
+                  { "type": "TextLabel", "name": "Etat", "size": [0, 70, 0, 20], "position": [0, 8, 1, -8], "anchor": [0, 1],
+                    "fill": "$gold", "corner": "$pill", "zindex": 4, "text": "EN MAIN", "font": "$bold",
+                    "textColor": "$textOnGold", "textSize": 11, "textWrapped": false, "textVAlign": "center" },
+                  { "type": "Frame", "name": "Lisere", "size": [1, 0, 1, 0], "fill": "none", "zindex": 10,
+                    "corner": "$md", "stroke": { "color": "$gold", "thickness": "$regular", "transparency": 0 } }
+                ] },
+
+              { "type": "TextButton", "name": "DemoLegendaire", "size": [0, 152, 0, 182], "text": "", "order": 2,
+                "previewOnly": true, "clip": true, "autoButtonColor": false,
+                "fill": [252, 241, 219], "corner": "$md",
+                "gradient": { "colors": ["$panelTop", "$panel"], "rotation": 45 },
+                "stroke": { "color": "$rarLegendary", "thickness": "$regular", "transparency": 0 },
+                "_note": "DEMO maquette (previewOnly) : Légendaire au nom le plus long du bestiaire — le nom ancré par le bas doit tenir sur deux lignes.",
+                "children": [
+                  { "type": "ImageLabel", "name": "DemoVue", "size": [0.82, 0, 0.82, 0], "position": [0.5, 0, 0.5, 0], "anchor": [0.5, 0.5],
+                    "fill": "none", "image": "", "scaleType": "fit", "zindex": 1,
+                    "previewImage": "../../assets/simulator-icon-pack/Menus/CubePets.png" },
+                  { "type": "Frame", "name": "VoileHaut", "size": [1, 0, 0, 62], "zindex": 2, "fill": "$white", "corner": "$md",
+                    "gradient": { "colors": ["$black", "$black"], "rotation": 90, "transparency": [0.5, 1] } },
+                  { "type": "Frame", "name": "VoileBas", "size": [1, 0, 0, 54], "position": [0, 0, 1, 0], "anchor": [0, 1], "zindex": 2,
+                    "fill": "$white", "corner": "$md",
+                    "gradient": { "colors": ["$black", "$black"], "rotation": 90, "transparency": [1, 0.5] } },
+                  { "type": "TextLabel", "name": "Lvl", "size": [0, 38, 0, 24], "position": [0, 8, 0, 8],
+                    "fill": "$panelEdge", "corner": "$pill", "zindex": 4, "text": "4", "font": "$bold",
+                    "textColor": "$white", "textSize": 14, "textWrapped": false, "textVAlign": "center" },
+                  { "type": "TextLabel", "name": "Nom", "size": [1, -58, 0, 36], "position": [1, -9, 0, 45], "anchor": [1, 1],
+                    "fill": "none", "zindex": 4, "text": "Apophis, le Destructeur Céleste", "font": "$bold",
+                    "textColor": "$label", "textSize": 14,
+                    "textWrapped": true, "textTruncate": true, "textAlign": "right", "textVAlign": "bottom" },
+                  { "type": "TextLabel", "name": "Inc", "size": [1, -28, 0, 22], "position": [1, -9, 1, -8], "anchor": [1, 1],
+                    "fill": "none", "zindex": 4, "text": "1.2M", "font": "$black", "textColor": "$income", "textSize": 17,
+                    "textWrapped": false, "textTruncate": true, "textAlign": "right", "textVAlign": "center" },
+                  { "type": "Frame", "name": "Lisere", "size": [1, 0, 1, 0], "fill": "none", "zindex": 10,
+                    "corner": "$md", "stroke": { "color": "$rarLegendary", "thickness": "$regular", "transparency": 0 } }
+                ] },
+
+              { "type": "TextButton", "name": "DemoOeuf", "size": [0, 152, 0, 182], "text": "", "order": 3,
+                "previewOnly": true, "clip": true, "autoButtonColor": false,
+                "fill": [239, 226, 250], "corner": "$md",
+                "gradient": { "colors": ["$panelTop", "$panel"], "rotation": 45 },
+                "stroke": { "color": "$rarEpic", "thickness": "$regular", "transparency": 0 },
+                "_note": "DEMO maquette (previewOnly) : œuf Épique muté, gelé après une rupture — le gel s'écrit en blanc dans le coin bas-droit.",
+                "children": [
+                  { "type": "ImageLabel", "name": "DemoVue", "size": [0.78, 0, 0.78, 0], "position": [0.5, 0, 0.5, 0], "anchor": [0.5, 0.5],
+                    "fill": "none", "image": "", "scaleType": "fit", "zindex": 1,
+                    "previewImage": "../../assets/simulator-icon-pack/RNG/QuestionBox.png" },
+                  { "type": "Frame", "name": "VoileHaut", "size": [1, 0, 0, 62], "zindex": 2, "fill": "$white", "corner": "$md",
+                    "gradient": { "colors": ["$black", "$black"], "rotation": 90, "transparency": [0.5, 1] } },
+                  { "type": "Frame", "name": "VoileBas", "size": [1, 0, 0, 54], "position": [0, 0, 1, 0], "anchor": [0, 1], "zindex": 2,
+                    "fill": "$white", "corner": "$md",
+                    "gradient": { "colors": ["$black", "$black"], "rotation": 90, "transparency": [1, 0.5] } },
+                  { "type": "TextLabel", "name": "Nom", "size": [1, -58, 0, 36], "position": [1, -9, 0, 45], "anchor": [1, 1],
+                    "fill": "none", "zindex": 4, "text": "Œuf Épique", "font": "$bold", "textColor": "$label", "textSize": 14,
+                    "textWrapped": true, "textTruncate": true, "textAlign": "right", "textVAlign": "bottom" },
+                  { "type": "TextLabel", "name": "Sub", "size": [1, -58, 0, 15], "position": [1, -9, 0, 46], "anchor": [1, 0],
+                    "fill": "none", "zindex": 4, "text": "Plasma ×3", "font": "$bold", "textColor": [240, 172, 231], "textSize": 12,
+                    "textWrapped": false, "textTruncate": true, "textAlign": "right", "textVAlign": "center" },
+                  { "type": "TextLabel", "name": "Inc", "size": [1, -28, 0, 22], "position": [1, -9, 1, -8], "anchor": [1, 1],
+                    "fill": "none", "zindex": 4, "text": "Gelé 4 min", "font": "$black", "textColor": "$label", "textSize": 17,
+                    "textWrapped": false, "textTruncate": true, "textAlign": "right", "textVAlign": "center" },
+                  { "type": "Frame", "name": "Lisere", "size": [1, 0, 1, 0], "fill": "none", "zindex": 10,
+                    "corner": "$md", "stroke": { "color": "$rarEpic", "thickness": "$regular", "transparency": 0 } }
+                ] },
+
+              { "type": "TextButton", "name": "DemoEssence", "size": [0, 152, 0, 182], "text": "", "order": 4,
+                "previewOnly": true, "clip": true, "autoButtonColor": false,
+                "fill": [250, 226, 247], "corner": "$md",
+                "gradient": { "colors": ["$panelTop", "$panel"], "rotation": 45 },
+                "stroke": { "color": "$mutPlasma", "thickness": "$regular", "transparency": 0 },
+                "_note": "DEMO maquette (previewOnly) : pile d'essences Plasma — la pastille porte le ×N, l'icône du pack tient la vignette.",
+                "children": [
+                  { "type": "ImageLabel", "name": "DemoVue", "size": [0.72, 0, 0.72, 0], "position": [0.5, 0, 0.5, 0], "anchor": [0.5, 0.5],
+                    "fill": "none", "image": "", "scaleType": "fit", "zindex": 1,
+                    "previewImage": "../../assets/simulator-icon-pack/Potions/PurplePotion.png" },
+                  { "type": "Frame", "name": "VoileHaut", "size": [1, 0, 0, 62], "zindex": 2, "fill": "$white", "corner": "$md",
+                    "gradient": { "colors": ["$black", "$black"], "rotation": 90, "transparency": [0.5, 1] } },
+                  { "type": "Frame", "name": "VoileBas", "size": [1, 0, 0, 54], "position": [0, 0, 1, 0], "anchor": [0, 1], "zindex": 2,
+                    "fill": "$white", "corner": "$md",
+                    "gradient": { "colors": ["$black", "$black"], "rotation": 90, "transparency": [1, 0.5] } },
+                  { "type": "TextLabel", "name": "Lvl", "size": [0, 38, 0, 24], "position": [0, 8, 0, 8],
+                    "fill": "$panelEdge", "corner": "$pill", "zindex": 4, "text": "×3", "font": "$bold",
+                    "textColor": "$white", "textSize": 14, "textWrapped": false, "textVAlign": "center" },
+                  { "type": "TextLabel", "name": "Nom", "size": [1, -58, 0, 36], "position": [1, -9, 0, 45], "anchor": [1, 1],
+                    "fill": "none", "zindex": 4, "text": "Essence", "font": "$bold", "textColor": "$label", "textSize": 14,
+                    "textWrapped": true, "textTruncate": true, "textAlign": "right", "textVAlign": "bottom" },
+                  { "type": "TextLabel", "name": "Sub", "size": [1, -58, 0, 15], "position": [1, -9, 0, 46], "anchor": [1, 0],
+                    "fill": "none", "zindex": 4, "text": "Plasma ×3", "font": "$bold", "textColor": [240, 172, 231], "textSize": 12,
+                    "textWrapped": false, "textTruncate": true, "textAlign": "right", "textVAlign": "center" },
+                  { "type": "Frame", "name": "Lisere", "size": [1, 0, 1, 0], "fill": "none", "zindex": 10,
+                    "corner": "$md", "stroke": { "color": "$mutPlasma", "thickness": "$regular", "transparency": 0 } }
+                ] }
+            ] }
+        ] }
+    ]
+  }
+}

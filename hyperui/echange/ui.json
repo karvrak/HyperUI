@@ -1,0 +1,346 @@
+{
+  "name": "EchangeGUI",
+  "ignoreGuiInset": false,
+  "resetOnSpawn": false,
+  "displayOrder": 100,
+  "enabled": false,
+  "controller": "EchangeController.client.lua",
+  "controllerName": "EchangeController",
+  "_note": "ÉCHANGE joueur↔joueur — DA « Verdure & rivière » en OVERRIDE ORANGE : régénérer avec node .claude/skills/hyperui/scripts/build.mjs hyperui/echange --theme hyperui/echange/theme-orange.json (sans le flag l'écran retombe en vert ; voir theme-orange.json). Refonte 19/08, remplace la version marbre. Trois vues DANS le panneau, jamais deux visibles à la fois (le contrôleur bascule ViewList / ViewSession / ViewPicker — le picker CACHE la session, il ne se pose plus par-dessus) ; InvitePopup et Toast vivent hors fenêtre, la ScreenGui reste donc toujours Enabled et c'est Window+Scrim qui s'allument. ViewList : un champ de recherche (well + loupe du pack) et les joueurs du serveur — 6 max par serveur, donc 5 lignes au plus, TOUTES visibles sans scroll ; chaque ligne = avatar rond (le contrôleur pose le headshot), nom, bouton ÉCHANGER or. Contrats de nommage exigés par le contrôleur : Window > Titre, Close ; ViewList > SearchBloc > SearchBox, Players > PlayerTemplate > Avatar,Nom,InviteBtn, Empty ; ViewSession > ColYou/ColThem > Head, Offer (> OfferCardTemplate côté You), Status, AddBtn, ReadyBtn, ConfirmBtn ; ViewPicker > Tabs > TabCreatures,TabEggs,TabEssences, BackBtn, Empty, Stock > StockCardTemplate ; carte : Bubble > Emoji, Nom, Sub, Tag, Count > Text ; InvitePopup > Avatar,Who,Sub,Timer,AcceptBtn,DeclineBtn ; Toast > Text. Le contrôleur REPEINT les strokes des cartes (rareté) et des puits d'offre (or = confirmé, vert = prêt) : ne jamais retirer un UIStroke ni un UICorner d'un gabarit. Les rbxassetid inscrits ici (Deny, Locate) sont l'exception assumée : des pictogrammes d'état pré-chargés, tout le reste passe par Icones côté contrôleur.",
+  "root": {
+    "type": "Frame", "name": "Root", "size": [1, 0, 1, 0], "fill": "none",
+    "children": [
+
+      { "type": "TextButton", "name": "Scrim", "size": [1, 0, 1, 0], "text": "",
+        "fill": "none", "zindex": 1, "autoButtonColor": false,
+        "_note": "Voile invisible : ne teinte rien, porte seulement le tap-to-close que le contrôleur branche." },
+
+      { "type": "Frame", "name": "Window", "size": [0.78, 0, 0.9, 0],
+        "maxSize": [960, 600], "minSize": [420, 340],
+        "position": [0.5, 0, 0.53, 0], "anchor": [0.5, 0.5], "zindex": 2, "active": true,
+        "fill": "$white", "corner": "$xl",
+        "gradient": { "colors": ["$panelTop", "$panelDeep"], "rotation": 45 },
+        "stroke": { "color": "$panelEdge", "thickness": "$heavy", "transparency": 0 },
+        "variants": { "portrait": { "size": [1, -44, 0.88, 0], "position": [0.5, 0, 0.5, 0] } },
+        "children": [
+
+          { "type": "ImageLabel", "name": "Studs", "size": [1, 0, 1, 0], "fill": "none",
+            "corner": "$xl", "zindex": 0, "image": "rbxassetid://6927295847",
+            "scaleType": "tile", "tileSize": [0, 56, 0, 56], "imageTransparency": 0.86,
+            "previewImage": "../../assets/ui/tuile-studs.png" },
+
+          { "type": "TextLabel", "name": "Titre", "size": [1, -130, 0, 44], "position": [0, 24, 0, 14],
+            "anchor": [0, 1], "fill": "none", "text": "ÉCHANGER", "font": "$display",
+            "textColor": "$white", "textScaled": true, "textAlign": "left", "textVAlign": "center",
+            "zindex": 6, "stroke": { "color": "$panelEdge", "thickness": "$chunky", "transparency": 0 } },
+
+          { "type": "ImageButton", "name": "Close", "size": [0, 54, 0, 54],
+            "position": [1, -12, 0, 6], "anchor": [0.5, 0.5], "fill": "none", "image": "",
+            "zindex": 6,
+            "children": [
+              { "type": "ImageLabel", "name": "Ico", "size": [1, 0, 1, 0],
+                "position": [0.5, 0, 0.5, 0], "anchor": [0.5, 0.5], "fill": "none",
+                "image": "rbxassetid://17368208554", "scaleType": "fit", "zindex": 2,
+                "previewImage": "../../assets/simulator-icon-pack/Misc/Deny.png" }
+            ],
+            "_note": "Croix nue centrée sur le coin (recette croixNue) : 54×54 = zone tactile, ne pas retailler sur le dessin. Window ne doit JAMAIS clipper." },
+
+          { "type": "Frame", "name": "ViewList", "size": [1, -48, 1, -62], "position": [0.5, 0, 0, 46],
+            "anchor": [0.5, 0], "fill": "none",
+            "children": [
+
+              { "type": "Frame", "name": "SearchBloc", "size": [1, 0, 0, 44], "fill": "none",
+                "children": [
+                  { "type": "TextBox", "name": "SearchBox", "size": [1, 0, 1, 0],
+                    "fill": "$well", "corner": "$pill", "text": "",
+                    "placeholder": "Chercher un joueur…", "font": "$bold",
+                    "textColor": "$label", "textSize": 15, "textAlign": "left", "textVAlign": "center",
+                    "padding": [0, 16, 0, 46],
+                    "stroke": { "color": "$panelEdge", "thickness": "$regular", "transparency": 0 } },
+                  { "type": "ImageLabel", "name": "Loupe", "size": [0, 22, 0, 22],
+                    "position": [0, 15, 0.5, 0], "anchor": [0, 0.5], "fill": "none",
+                    "image": "rbxassetid://15402908284", "scaleType": "fit", "zindex": 3,
+                    "previewImage": "../../assets/simulator-icon-pack/Misc/Locate.png",
+                    "_note": "La loupe est un FRÈRE de la TextBox, pas un enfant : la UIPadding du champ décale aussi ses enfants (même piège que Icones.prefixe)." }
+                ] },
+
+              { "type": "TextLabel", "name": "Empty", "size": [1, -40, 0, 60], "position": [0.5, 0, 0.5, 0],
+                "anchor": [0.5, 0.5], "fill": "none",
+                "text": "Personne d'autre sur le serveur.\nReviens quand un ami est là !",
+                "font": "$bold", "textColor": "$labelSoft", "textSize": 16, "textWrapped": true,
+                "textVAlign": "center" },
+
+              { "type": "ScrollingFrame", "name": "Players", "size": [1, 0, 1, -56], "position": [0, 0, 0, 56],
+                "fill": "none", "scroll": { "direction": "y", "auto": "y", "barThickness": 0 },
+                "layout": { "type": "list", "direction": "vertical", "padding": "$sm", "align": "center", "vAlign": "top" },
+                "_note": "6 joueurs max par serveur = 5 lignes au plus : tout tient sans scroller, la ScrollingFrame n'est qu'un filet de sécurité (petites hauteurs d'écran).",
+                "children": [
+                  { "type": "TextButton", "name": "PlayerTemplate", "size": [1, -8, 0, 62], "text": "",
+                    "visible": false, "autoButtonColor": false,
+                    "fill": "$surface", "corner": "$md",
+                    "stroke": { "color": "$surfaceEdge", "thickness": "$thin", "transparency": 0 },
+                    "children": [
+                      { "type": "ImageLabel", "name": "Avatar", "size": [0, 46, 0, 46],
+                        "position": [0, 10, 0.5, 0], "anchor": [0, 0.5],
+                        "fill": "$well", "corner": "$pill", "image": "", "scaleType": "fit",
+                        "stroke": { "color": "$panelEdge", "thickness": "$regular", "transparency": 0 } },
+                      { "type": "TextLabel", "name": "Nom", "size": [1, -232, 1, 0], "position": [0, 68, 0, 0],
+                        "fill": "none", "text": "Joueur", "font": "$bold", "textColor": "$label", "textSize": 16,
+                        "textWrapped": false, "textTruncate": true, "textAlign": "left", "textVAlign": "center" },
+                      { "type": "TextButton", "name": "InviteBtn", "size": [0, 142, 0, 42],
+                        "position": [1, -10, 0.5, 0], "anchor": [1, 0.5],
+                        "fill": "$white", "corner": "$md", "text": "ÉCHANGER", "font": "$black",
+                        "textColor": "$goldInk", "textSize": 15,
+                        "gradient": { "colors": ["$goldBright", "$goldDeep"], "rotation": 90 },
+                        "stroke": { "color": "$goldStroke", "thickness": "$regular", "transparency": 0 },
+                        "children": [
+                          { "type": "Frame", "name": "Gloss", "size": [1, 0, 0.5, 0], "fill": "$white",
+                            "corner": "$md",
+                            "gradient": { "colors": ["$white", "$white"], "rotation": 90, "transparency": [0.72, 1] } }
+                        ] }
+                    ] }
+                ] }
+            ] },
+
+          { "type": "Frame", "name": "ViewSession", "size": [1, -48, 1, -62], "position": [0.5, 0, 0, 46],
+            "anchor": [0.5, 0], "fill": "none", "visible": false,
+            "children": [
+
+              { "type": "Frame", "name": "ColYou", "size": [0.5, -6, 1, -80], "fill": "none",
+                "variants": { "portrait": { "size": [0.5, -6, 1, -140] } },
+                "children": [
+                  { "type": "TextLabel", "name": "Head", "size": [1, -4, 0, 26], "position": [0, 2, 0, 0],
+                    "fill": "none", "text": "TON OFFRE", "font": "$display", "textColor": "$white", "textSize": 16,
+                    "textWrapped": false, "textTruncate": true, "textAlign": "left", "textVAlign": "center",
+                    "stroke": { "color": "$panelEdge", "thickness": "$regular", "transparency": 0 },
+                    "_note": "26 px de haut et 2 px de marge à gauche : à 24 px, le contour des lettres Luckiest Guy était rogné en haut et sur le bord (constaté sur la maquette du 19/08)." },
+                  { "type": "ScrollingFrame", "name": "Offer", "size": [1, 0, 1, -28], "position": [0, 0, 0, 28],
+                    "fill": "$well", "corner": "$md", "padding": [6, 6, 6, 6],
+                    "scroll": { "direction": "y", "auto": "y", "barThickness": 0 },
+                    "stroke": { "color": "$income", "thickness": "$regular", "transparency": 0 },
+                    "layout": { "type": "grid", "cell": [0, 112, 0, 128], "gap": [0, 8, 0, 8], "align": "left", "fillDir": "horizontal" },
+                    "children": [
+                      { "type": "TextButton", "name": "OfferCardTemplate", "size": [0, 112, 0, 128],
+                        "text": "", "visible": false, "clip": true,
+                        "fill": "$white", "corner": "$md",
+                        "gradient": { "colors": ["$panelTop", "$panel"], "rotation": 45 },
+                        "stroke": { "color": "$rarCommon", "thickness": "$regular", "transparency": 0 },
+                        "children": [
+                          { "type": "Frame", "name": "Bubble", "size": [1, 0, 1, 0], "fill": "none", "zindex": 1,
+                            "children": [
+                              { "type": "TextLabel", "name": "Emoji", "size": [0.56, 0, 0.56, 0],
+                                "position": [0.5, 0, 0.36, 0], "anchor": [0.5, 0.5], "fill": "none",
+                                "text": "", "font": "$bold", "textColor": "$labelSoft", "textSize": 26,
+                                "textVAlign": "center" }
+                            ],
+                            "_note": "PAS une bulle : le cadre de la vignette 3D, PLEINE CARTE et sans fond ni liséré, comme le View du sac — le modèle se pose directement sur le dégradé de la carte. L'ancien rond sombre cerclé de noir lisait comme une boîte vide." },
+                          { "type": "Frame", "name": "VoileBas", "size": [1, 0, 0, 54], "position": [0, 0, 1, 0],
+                            "anchor": [0, 1], "fill": "$white", "corner": "$md", "zindex": 2,
+                            "gradient": { "colors": ["$black", "$black"], "rotation": 90, "transparency": [1, 0.45] },
+                            "_note": "Le voile qui assoit les textes sur la vignette (même recette que VoileBas du sac) : fondu vers le sombre en bas de carte." },
+                          { "type": "TextLabel", "name": "Nom", "size": [1, -10, 0, 15], "position": [0.5, 0, 1, -36],
+                            "anchor": [0.5, 1], "fill": "none", "text": "Monstre", "font": "$bold",
+                            "textColor": "$label", "textSize": 12, "zindex": 4,
+                            "textWrapped": false, "textTruncate": true, "textVAlign": "center" },
+                          { "type": "TextLabel", "name": "Sub", "size": [1, -10, 0, 13], "position": [0.5, 0, 1, -22],
+                            "anchor": [0.5, 1], "fill": "none", "text": "", "font": "$bold",
+                            "textColor": "$labelSoft", "textSize": 11, "zindex": 4,
+                            "textWrapped": false, "textTruncate": true, "textVAlign": "center" },
+                          { "type": "TextLabel", "name": "Tag", "size": [1, -10, 0, 13], "position": [0.5, 0, 1, -7],
+                            "anchor": [0.5, 1], "fill": "none", "text": "", "font": "$bold",
+                            "textColor": "$labelSoft", "textSize": 11, "zindex": 4,
+                            "textWrapped": false, "textTruncate": true, "textVAlign": "center" },
+                          { "type": "Frame", "name": "Count", "size": [0, 34, 0, 18], "position": [1, -6, 0, 6],
+                            "anchor": [1, 0], "fill": "$panelEdge", "corner": "$pill", "visible": false, "zindex": 4,
+                            "children": [
+                              { "type": "TextLabel", "name": "Text", "size": [1, 0, 1, 0], "fill": "none",
+                                "text": "x1", "font": "$bold", "textColor": "$goldBright", "textSize": 11,
+                                "textVAlign": "center" }
+                            ] }
+                        ],
+                        "_note": "LA carte d'objet de l'échange (offres et picker) : gabarit unique, cloné par le contrôleur qui repeint le stroke (rareté), teinte légèrement le fond, et pose la vignette 3D pleine carte dans Bubble (repli = icône du pack). Sub = mutation, Tag = état (gel d'un œuf / valeur d'un monstre), Count = pastille Nv/×N." }
+                    ] }
+                ] },
+
+              { "type": "Frame", "name": "ColThem", "size": [0.5, -6, 1, -80], "position": [1, 0, 0, 0],
+                "anchor": [1, 0], "fill": "none",
+                "variants": { "portrait": { "size": [0.5, -6, 1, -140] } },
+                "children": [
+                  { "type": "TextLabel", "name": "Head", "size": [1, -4, 0, 26], "position": [0, 2, 0, 0],
+                    "fill": "none", "text": "SON OFFRE", "font": "$display", "textColor": "$white", "textSize": 16,
+                    "textWrapped": false, "textTruncate": true, "textAlign": "left", "textVAlign": "center",
+                    "stroke": { "color": "$panelEdge", "thickness": "$regular", "transparency": 0 } },
+                  { "type": "ScrollingFrame", "name": "Offer", "size": [1, 0, 1, -28], "position": [0, 0, 0, 28],
+                    "fill": "$well", "corner": "$md", "padding": [6, 6, 6, 6],
+                    "scroll": { "direction": "y", "auto": "y", "barThickness": 0 },
+                    "stroke": { "color": "$panelEdge", "thickness": "$regular", "transparency": 0 },
+                    "layout": { "type": "grid", "cell": [0, 112, 0, 128], "gap": [0, 8, 0, 8], "align": "left", "fillDir": "horizontal" } }
+                ] },
+
+              { "type": "TextLabel", "name": "Status", "size": [1, 0, 0, 16], "position": [0, 0, 1, -56],
+                "anchor": [0, 1], "fill": "none", "text": "Compose ton offre, puis clique PRÊT.",
+                "font": "$bold", "textColor": "$labelSoft", "textSize": 14,
+                "textWrapped": false, "textTruncate": true, "textAlign": "left", "textVAlign": "center",
+                "variants": { "portrait": { "position": [0, 0, 1, -112], "size": [1, 0, 0, 20] } },
+                "_note": "Barre du bas sur UNE rangée (ajouter/prêt/confirmer côte à côte) hors portrait : c'est ce qui libère assez de hauteur pour qu'une rangée de cartes tienne sans scroller en téléphone paysage. En portrait, l'empilement d'origine revient par variants." },
+
+              { "type": "TextButton", "name": "AddBtn", "size": [0.36, -6, 0, 46], "position": [0, 0, 1, 0],
+                "anchor": [0, 1], "fill": "$white", "corner": "$md",
+                "text": "+  AJOUTER UN OBJET", "font": "$black", "textColor": "$white", "textSize": 14,
+                "textTruncate": true,
+                "gradient": { "colors": ["$azure", "$azureDeep"], "rotation": 90 },
+                "stroke": { "color": "$panelEdge", "thickness": "$regular", "transparency": 0 },
+                "variants": { "portrait": { "size": [1, 0, 0, 42], "position": [0, 0, 1, -62] } },
+                "children": [
+                  { "type": "Frame", "name": "Gloss", "size": [1, 0, 0.5, 0], "fill": "$white", "corner": "$md",
+                    "gradient": { "colors": ["$white", "$white"], "rotation": 90, "transparency": [0.72, 1] } }
+                ] },
+
+              { "type": "TextButton", "name": "ReadyBtn", "size": [0.31, -6, 0, 46], "position": [0.38, 0, 1, 0],
+                "anchor": [0, 1], "fill": "$white", "corner": "$md",
+                "text": "PRÊT", "font": "$black", "textColor": "$goldInk", "textSize": 17,
+                "gradient": { "colors": ["$goldBright", "$goldDeep"], "rotation": 90 },
+                "stroke": { "color": "$goldStroke", "thickness": "$regular", "transparency": 0 },
+                "variants": { "portrait": { "size": [0.5, -6, 0, 50], "position": [0, 0, 1, 0] } },
+                "children": [
+                  { "type": "Frame", "name": "Gloss", "size": [1, 0, 0.5, 0], "fill": "$white", "corner": "$md",
+                    "gradient": { "colors": ["$white", "$white"], "rotation": 90, "transparency": [0.72, 1] } }
+                ] },
+
+              { "type": "TextButton", "name": "ConfirmBtn", "size": [0.31, -6, 0, 46], "position": [1, 0, 1, 0],
+                "anchor": [1, 1], "fill": "$white", "corner": "$md",
+                "text": "CONFIRMER", "font": "$black", "textColor": "$white", "textSize": 17,
+                "gradient": { "colors": ["$income", "$incomeDeep"], "rotation": 90 },
+                "stroke": { "color": "$panelEdge", "thickness": "$regular", "transparency": 0 },
+                "variants": { "portrait": { "size": [0.5, -6, 0, 50] } },
+                "children": [
+                  { "type": "Frame", "name": "Gloss", "size": [1, 0, 0.5, 0], "fill": "$white", "corner": "$md",
+                    "gradient": { "colors": ["$white", "$white"], "rotation": 90, "transparency": [0.72, 1] } }
+                ] }
+            ] },
+
+          { "type": "Frame", "name": "ViewPicker", "size": [1, -48, 1, -62], "position": [0.5, 0, 0, 46],
+            "anchor": [0.5, 0], "fill": "none", "visible": false,
+            "_note": "Le picker REMPLACE la session à l'écran (le contrôleur cache ViewSession en l'ouvrant) : ses cartes se posent directement sur le panneau, pas de boîte dans la boîte.",
+            "children": [
+              { "type": "Frame", "name": "Tabs", "size": [1, -142, 0, 40], "fill": "none",
+                "layout": { "type": "list", "direction": "horizontal", "padding": "$xs", "align": "left", "vAlign": "center" },
+                "children": [
+                  { "type": "TextButton", "name": "TabCreatures", "size": [0.31, 0, 1, 0], "order": 1,
+                    "fill": "$white", "corner": "$pill", "text": "Monstres", "font": "$bold",
+                    "textColor": "$goldInk", "textSize": 13, "textWrapped": false, "textTruncate": true,
+                    "gradient": { "colors": ["$goldBright", "$goldDeep"], "rotation": 90 },
+                    "stroke": { "color": "$panelEdge", "thickness": "$thin", "transparency": 0 } },
+                  { "type": "TextButton", "name": "TabEggs", "size": [0.31, 0, 1, 0], "order": 2,
+                    "fill": "$white", "corner": "$pill", "text": "Œufs", "font": "$bold",
+                    "textColor": "$labelMuted", "textSize": 13, "textWrapped": false, "textTruncate": true,
+                    "gradient": { "colors": ["$well", "$well"], "rotation": 90 },
+                    "stroke": { "color": "$panelEdge", "thickness": "$thin", "transparency": 0 } },
+                  { "type": "TextButton", "name": "TabEssences", "size": [0.31, 0, 1, 0], "order": 3,
+                    "fill": "$white", "corner": "$pill", "text": "Essences", "font": "$bold",
+                    "textColor": "$labelMuted", "textSize": 13, "textWrapped": false, "textTruncate": true,
+                    "gradient": { "colors": ["$well", "$well"], "rotation": 90 },
+                    "stroke": { "color": "$panelEdge", "thickness": "$thin", "transparency": 0 } }
+                ] },
+
+              { "type": "TextButton", "name": "BackBtn", "size": [0, 130, 0, 40], "position": [1, 0, 0, 0],
+                "anchor": [1, 0], "fill": "$white", "corner": "$pill",
+                "text": "RETOUR", "font": "$black", "textColor": "$label", "textSize": 14,
+                "gradient": { "colors": ["$btnNeutral", "$btnNeutralDeep"], "rotation": 90 },
+                "stroke": { "color": "$panelEdge", "thickness": "$regular", "transparency": 0 } },
+
+              { "type": "TextLabel", "name": "Empty", "size": [1, -40, 0, 40], "position": [0.5, 0, 0.5, 0],
+                "anchor": [0.5, 0.5], "fill": "none", "text": "Aucun monstre libre à échanger.",
+                "font": "$bold", "textColor": "$labelSoft", "textSize": 15, "textWrapped": true,
+                "textVAlign": "center" },
+
+              { "type": "ScrollingFrame", "name": "Stock", "size": [1, 0, 1, -52], "position": [0, 0, 0, 52],
+                "fill": "none", "scroll": { "direction": "y", "auto": "y", "barThickness": 0 },
+                "layout": { "type": "grid", "cell": [0, 112, 0, 128], "gap": [0, 10, 0, 10], "align": "left", "fillDir": "horizontal" },
+                "children": [
+                  { "type": "TextButton", "name": "StockCardTemplate", "size": [0, 112, 0, 128],
+                    "text": "", "visible": false, "clip": true,
+                    "fill": "$white", "corner": "$md",
+                    "gradient": { "colors": ["$panelTop", "$panel"], "rotation": 45 },
+                    "stroke": { "color": "$rarCommon", "thickness": "$regular", "transparency": 0 },
+                    "children": [
+                      { "type": "Frame", "name": "Bubble", "size": [1, 0, 1, 0], "fill": "none", "zindex": 1,
+                        "children": [
+                          { "type": "TextLabel", "name": "Emoji", "size": [0.56, 0, 0.56, 0],
+                            "position": [0.5, 0, 0.36, 0], "anchor": [0.5, 0.5], "fill": "none",
+                            "text": "", "font": "$bold", "textColor": "$labelSoft", "textSize": 26,
+                            "textVAlign": "center" }
+                        ] },
+                      { "type": "Frame", "name": "VoileBas", "size": [1, 0, 0, 54], "position": [0, 0, 1, 0],
+                        "anchor": [0, 1], "fill": "$white", "corner": "$md", "zindex": 2,
+                        "gradient": { "colors": ["$black", "$black"], "rotation": 90, "transparency": [1, 0.45] } },
+                      { "type": "TextLabel", "name": "Nom", "size": [1, -10, 0, 15], "position": [0.5, 0, 1, -36],
+                        "anchor": [0.5, 1], "fill": "none", "text": "Œuf", "font": "$bold",
+                        "textColor": "$label", "textSize": 12, "zindex": 4,
+                        "textWrapped": false, "textTruncate": true, "textVAlign": "center" },
+                      { "type": "TextLabel", "name": "Sub", "size": [1, -10, 0, 13], "position": [0.5, 0, 1, -22],
+                        "anchor": [0.5, 1], "fill": "none", "text": "", "font": "$bold",
+                        "textColor": "$labelSoft", "textSize": 11, "zindex": 4,
+                        "textWrapped": false, "textTruncate": true, "textVAlign": "center" },
+                      { "type": "TextLabel", "name": "Tag", "size": [1, -10, 0, 13], "position": [0.5, 0, 1, -7],
+                        "anchor": [0.5, 1], "fill": "none", "text": "", "font": "$bold",
+                        "textColor": "$labelSoft", "textSize": 11, "zindex": 4,
+                        "textWrapped": false, "textTruncate": true, "textVAlign": "center" },
+                      { "type": "Frame", "name": "Count", "size": [0, 34, 0, 18], "position": [1, -6, 0, 6],
+                        "anchor": [1, 0], "fill": "$panelEdge", "corner": "$pill", "visible": false, "zindex": 4,
+                        "children": [
+                          { "type": "TextLabel", "name": "Text", "size": [1, 0, 1, 0], "fill": "none",
+                            "text": "x1", "font": "$bold", "textColor": "$goldBright", "textSize": 11,
+                            "textVAlign": "center" }
+                        ] }
+                    ] }
+                ] }
+            ] }
+        ] },
+
+      { "type": "Frame", "name": "InvitePopup", "size": [0, 400, 0, 150], "position": [0.5, 0, 0, 24],
+        "anchor": [0.5, 0], "zindex": 30, "visible": false, "active": true,
+        "fill": "$white", "corner": "$lg",
+        "gradient": { "colors": ["$panelTop", "$panelDeep"], "rotation": 45 },
+        "stroke": { "color": "$panelEdge", "thickness": "$heavy", "transparency": 0 },
+        "variants": { "portrait": { "size": [1, -24, 0, 150] } },
+        "children": [
+          { "type": "ImageLabel", "name": "Avatar", "size": [0, 52, 0, 52], "position": [0, 14, 0, 14],
+            "fill": "$well", "corner": "$pill", "image": "", "scaleType": "fit",
+            "stroke": { "color": "$panelEdge", "thickness": "$regular", "transparency": 0 } },
+          { "type": "TextLabel", "name": "Who", "size": [1, -150, 0, 26], "position": [0, 78, 0, 16],
+            "fill": "none", "text": "JOUEUR", "font": "$display", "textColor": "$white", "textSize": 19,
+            "textWrapped": false, "textTruncate": true, "textAlign": "left", "textVAlign": "center",
+            "stroke": { "color": "$panelEdge", "thickness": "$regular", "transparency": 0 } },
+          { "type": "TextLabel", "name": "Sub", "size": [1, -150, 0, 18], "position": [0, 78, 0, 44],
+            "fill": "none", "text": "veut échanger avec toi", "font": "$bold", "textColor": "$labelSoft",
+            "textSize": 13, "textWrapped": false, "textAlign": "left", "textVAlign": "center" },
+          { "type": "TextLabel", "name": "Timer", "size": [0, 56, 0, 26], "position": [1, -14, 0, 16],
+            "anchor": [1, 0], "fill": "none", "text": "20s", "font": "$display", "textColor": "$goldBright",
+            "textSize": 17, "textAlign": "right", "textVAlign": "center",
+            "stroke": { "color": "$panelEdge", "thickness": "$thin", "transparency": 0 } },
+          { "type": "TextButton", "name": "AcceptBtn", "size": [0.5, -20, 0, 46], "position": [0, 14, 1, -12],
+            "anchor": [0, 1], "fill": "$white", "corner": "$md",
+            "text": "ACCEPTER", "font": "$black", "textColor": "$white", "textSize": 16,
+            "gradient": { "colors": ["$income", "$incomeDeep"], "rotation": 90 },
+            "stroke": { "color": "$panelEdge", "thickness": "$regular", "transparency": 0 } },
+          { "type": "TextButton", "name": "DeclineBtn", "size": [0.5, -20, 0, 46], "position": [1, -14, 1, -12],
+            "anchor": [1, 1], "fill": "$white", "corner": "$md",
+            "text": "REFUSER", "font": "$black", "textColor": "$white", "textSize": 16,
+            "gradient": { "colors": ["$danger", "$dangerDeep"], "rotation": 90 },
+            "stroke": { "color": "$dangerStroke", "thickness": "$regular", "transparency": 0 } }
+        ] },
+
+      { "type": "Frame", "name": "Toast", "size": [0, 460, 0, 44], "position": [0.5, 0, 0, 190],
+        "anchor": [0.5, 0], "zindex": 40, "visible": false,
+        "fill": "$panelDeep", "corner": "$pill",
+        "stroke": { "color": "$panelEdge", "thickness": "$regular", "transparency": 0 },
+        "variants": { "portrait": { "size": [1, -32, 0, 44] } },
+        "children": [
+          { "type": "TextLabel", "name": "Text", "size": [1, -24, 1, 0], "position": [0.5, 0, 0.5, 0],
+            "anchor": [0.5, 0.5], "fill": "none", "text": "", "font": "$bold", "textColor": "$white",
+            "textSize": 15, "textWrapped": false, "textTruncate": true, "textVAlign": "center" }
+        ] }
+    ]
+  }
+}
