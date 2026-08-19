@@ -228,6 +228,10 @@ function styleNode(node, el, parentLayout) {
     const d = node.scroll.direction || "y";
     el.style.overflowX = (d === "x" || d === "xy") ? "auto" : "hidden";
     el.style.overflowY = (d === "y" || d === "xy") ? "auto" : "hidden";
+    // comme Roblox : barThickness 0 = pas de barre (le scroll reste actif) ;
+    // sinon une barre fine et sombre, pas la barre grise du navigateur.
+    if (node.scroll.barThickness === 0) el.style.scrollbarWidth = "none";
+    else { el.style.scrollbarWidth = "thin"; el.style.scrollbarColor = "rgba(0,0,0,.45) transparent"; }
   }
 
   // layout parent
@@ -275,9 +279,12 @@ function styleNode(node, el, parentLayout) {
       `0.5px ${rgba(node.textStroke.color || [0,0,0], node.textStroke.transparency)}`;
     const span = document.createElement("span");
     span.style.pointerEvents = "none";
-    if (node.text != null) {
+    // comme Roblox : un TextBox au Text vide montre son PlaceholderText
+    if (node.text != null && node.text !== "") {
       if (node.richText) span.innerHTML = node.text; else span.textContent = node.text;
-    } else { span.textContent = node.placeholder; span.style.opacity = .5; }
+    } else if (node.placeholder != null) {
+      span.textContent = node.placeholder; span.style.opacity = .5;
+    } else { span.textContent = node.text || ""; }
     if (node.textTruncate) {
       el.style.overflow = "hidden";
       span.style.whiteSpace = "nowrap"; span.style.overflow = "hidden";
