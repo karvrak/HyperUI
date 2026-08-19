@@ -1,0 +1,432 @@
+{
+  "_comment": "DA 'VERDURE & RIVIERE' — base commune de TOUTES les interfaces. Panneau en degrade de FEUILLAGE (panelTop -> panelDeep, diagonale) cercle d'un contour NOIR (panelEdge), texture de studs par-dessus, titre blanc a gros contour qui DEBORDE du cadre, accents froids et chauds sur fond vert : AZUR (musique, eau), BRAISE (effets), TEAL (echange), OR (boutons primaires, onglet actif, etat a reclamer). Texte clair : label / labelSoft / labelMuted ; texte sombre sur or : goldInk. Rangees et cartes : surface + surfaceEdge ; creux (piste de curseur, fond de scroll, champ de saisie) : well. Referencer dans ui.json avec '$nom'. LES NOMS SONT DES ROLES, PAS DES COULEURS (panel, surface, well, label) : c'est ce qui a permis de passer du marbre blanc au bois puis au vert sans retoucher un seul ui.json.",
+  "_migration": "Le bloc LEGACY plus bas est l'ancienne DA 'temple nautique' (marbre blanc). Les ecrans pas encore migres s'en servent encore : NE PAS supprimer ces tokens avant que les 17 ecrans soient passes en Bois & riviere. Un ecran migre n'utilise plus paper/paperSoft/paperEdge/marbleTop/marbleBot/ink/inkSoft/inkMuted/glass. Les noms du panneau sont des ROLES et pas des couleurs (panel, surface, well, label) : reteinter la DA une troisieme fois ne demandera pas de retoucher un seul ui.json.",
+  "_recettes": {
+    "panneau": "fill $white + gradient [$panelTop,$panelDeep] rotation 45 (diagonale haut-gauche -> bas-droite ; voir REGLE_DEGRADE pour le fond blanc) + corner $xl + stroke $panelEdge/$heavy. DEUX arrets et pas trois : sur un panneau plus large que haut, trois arrets concentraient tout le passage clair->fonce dans la moitie gauche et le reste restait uniforme. Ni ombre ni lisere interieur 'Rim' : le contour noir suffit.",
+    "titreDebordant": "LE style maison d'un titre de fenetre : TextLabel enfant de Window, anchor [0,1], position [0,24,0,14] — il depasse au-dessus du bord haut. font $display, textColor $white, textScaled true (jamais de taille fixe : le mot mord sur la croix en telephone portrait), stroke $panelEdge/$chunky, zindex 6. Window ne doit JAMAIS avoir clip:true.",
+    "croixNue": "ImageButton 54x54 SANS fond (fill none, pas de corner ni stroke), enfant du Header transparent, anchor [0.5,0.5], position [1,-12,0,6] — le pictogramme Deny seul, centre a 12 px dans le coin haut-droit. Le bouton garde 54x54 : c'est la zone tactile, pas le dessin. C'est ce qu'imposent les trois ecrans de reference (settings, quotidien, playtime) ; l'ancien carre rouge 'croixDebordante' est abandonne.",
+    "pisteAudio": "SANS cadre : titre (font $display, $white, stroke $panelEdge/$regular) et pourcentage sur une ligne, puis un ImageButton 'MuteBtn' 52x52 (corner $md, fill $white + gradient) et une piste pill de 18. AZUR pour la musique, BRAISE pour les effets : deux couleurs froide/chaude qui ressortent du bois, la ou l'or s'y noyait. Le mute pose le volume a 0 et rend le volume d'avant — pas de cle 'muet' separee.",
+    "rangee": "fill $surface + corner $md + stroke $surfaceEdge/$thin. Titre en $label, sous-titre en $labelSoft.",
+    "titreDeSection": "font $black, textSize $micro, textColor $goldInk — de l'encre sombre sur le bois. En clair il se perdrait dans le degrade.",
+    "boutonPrimaire": "fill $white + gradient [$goldBright,$goldDeep] + textColor $goldInk + stroke $goldStroke/$regular.",
+    "boutonSecondaire": "fill $white + gradient [$btnNeutral,$btnNeutralDeep] + textColor $label + stroke $panelEdge/$regular.",
+    "interrupteurOn": "fill $white + gradient [$tealBright,$tealDeep] + stroke $panelEdge/$regular, Knob blanc a droite ; OFF : fill $well (sans gradient) + stroke $surfaceEdge, Knob $labelMuted a gauche.",
+    "enTete": "Bandeau OR interne — VARIANTE, plus le defaut : Frame fill $gold + gradient [$goldBright,$goldDeep] rotation 90 + stroke $goldStroke/$regular + corner $lg, titre font $display textColor $goldInk. A garder seulement quand le titre doit rester DANS le cadre (ecran charge en onglets ou en compteurs) ; sinon utiliser titreDebordant.",
+    "REGLE_DEGRADE": "Un noeud qui porte un `gradient` doit avoir `fill: \"$white\"`. ROBLOX MULTIPLIE le UIGradient par le BackgroundColor3 (rendu = fond x arret / 255), il ne le remplace pas. Un panneau `fill $panel` (170,122,78) sous un gradient tan (198,150,102) sortait a (132,72,31) en jeu — brun-orange sature, degrade ecrase — alors que la maquette montrait le tan authentique. Avec un fond blanc, les arrets rendent exactement ce qui est ecrit. La preview reproduit desormais la multiplication, elle ne peut plus mentir sur ce point.",
+    "REGLE_OMBRE": "PAS d'ombre douce. Le `shadow` du schema pose un ImageLabel 9-slice : sur un fond 3D clair il ne lit pas comme une ombre mais comme un bloc gris autour du cadre, et sur un petit element (Knob de curseur, 28 px) comme une tache. Ce qui detache un element ici, c'est le CONTOUR NOIR ($panelEdge) et le degrade — pas une ombre. Constate en jeu le 19/08, retire des deux ecrans migres."
+  },
+  "colors": {
+    "scrim": [
+      10,
+      16,
+      26
+    ],
+    "panelTop": [
+      124,
+      180,
+      100
+    ],
+    "panel": [
+      88,
+      148,
+      76
+    ],
+    "panelDeep": [
+      54,
+      102,
+      52
+    ],
+    "panelEdge": [
+      0,
+      0,
+      0
+    ],
+    "surface": [
+      92,
+      148,
+      80
+    ],
+    "surfaceEdge": [
+      46,
+      88,
+      46
+    ],
+    "surfaceHi": [
+      110,
+      166,
+      94
+    ],
+    "well": [
+      44,
+      84,
+      44
+    ],
+    "btnNeutral": [
+      70,
+      122,
+      62
+    ],
+    "btnNeutralDeep": [
+      48,
+      90,
+      48
+    ],
+    "label": [
+      255,
+      255,
+      252
+    ],
+    "labelSoft": [
+      226,
+      240,
+      220
+    ],
+    "labelMuted": [
+      176,
+      200,
+      170
+    ],
+    "gold": [
+      240,
+      190,
+      92
+    ],
+    "goldBright": [
+      255,
+      216,
+      130
+    ],
+    "goldDeep": [
+      212,
+      150,
+      54
+    ],
+    "goldStroke": [
+      140,
+      88,
+      24
+    ],
+    "goldInk": [
+      66,
+      38,
+      12
+    ],
+    "goldSocle": [
+      122,
+      76,
+      18
+    ],
+    "ember": [
+      246,
+      146,
+      58
+    ],
+    "emberBright": [
+      255,
+      182,
+      96
+    ],
+    "emberDeep": [
+      206,
+      96,
+      24
+    ],
+    "teal": [
+      72,
+      199,
+      196
+    ],
+    "tealBright": [
+      124,
+      228,
+      223
+    ],
+    "tealDeep": [
+      26,
+      132,
+      134
+    ],
+    "tealStroke": [
+      15,
+      95,
+      99
+    ],
+    "azure": [
+      86,
+      170,
+      242
+    ],
+    "azureBright": [
+      138,
+      200,
+      255
+    ],
+    "azureDeep": [
+      36,
+      108,
+      190
+    ],
+    "income": [
+      52,
+      190,
+      130
+    ],
+    "incomeDeep": [
+      30,
+      150,
+      100
+    ],
+    "danger": [
+      236,
+      112,
+      102
+    ],
+    "dangerDeep": [
+      200,
+      60,
+      56
+    ],
+    "dangerStroke": [
+      124,
+      30,
+      28
+    ],
+    "discord": [
+      88,
+      101,
+      242
+    ],
+    "discordDeep": [
+      71,
+      82,
+      196
+    ],
+    "discordStroke": [
+      60,
+      69,
+      165
+    ],
+    "shadow": [
+      12,
+      34,
+      14
+    ],
+    "white": [
+      255,
+      255,
+      255
+    ],
+    "black": [
+      0,
+      0,
+      0
+    ],
+    "textOnGold": [
+      66,
+      38,
+      12
+    ],
+    "paper": [
+      255,
+      255,
+      255
+    ],
+    "paperSoft": [
+      244,
+      247,
+      251
+    ],
+    "paperEdge": [
+      223,
+      230,
+      240
+    ],
+    "marbleTop": [
+      255,
+      255,
+      255
+    ],
+    "marbleBot": [
+      234,
+      240,
+      248
+    ],
+    "glass": [
+      255,
+      255,
+      255
+    ],
+    "ink": [
+      30,
+      41,
+      59
+    ],
+    "inkSoft": [
+      71,
+      85,
+      105
+    ],
+    "inkMuted": [
+      148,
+      163,
+      184
+    ],
+    "rarCommon": [
+      128,
+      141,
+      160
+    ],
+    "rarRare": [
+      64,
+      150,
+      236
+    ],
+    "rarEpic": [
+      168,
+      96,
+      226
+    ],
+    "rarEpicSoft": [
+      245,
+      237,
+      254
+    ],
+    "rarEpicDeep": [
+      116,
+      52,
+      182
+    ],
+    "rarLegendary": [
+      240,
+      178,
+      54
+    ],
+    "rarMythic": [
+      232,
+      84,
+      132
+    ],
+    "rarDivine": [
+      40,
+      194,
+      186
+    ],
+    "rarSecret": [
+      90,
+      98,
+      116
+    ],
+    "rarDivinePlus": [
+      110,
+      92,
+      230
+    ],
+    "rarPirate": [
+      64,
+      190,
+      104
+    ],
+    "rarOG": [
+      230,
+      78,
+      78
+    ],
+    "rarCeleste": [
+      140,
+      190,
+      240
+    ],
+    "mutGolden": [
+      240,
+      186,
+      70
+    ],
+    "mutDiamond": [
+      96,
+      206,
+      240
+    ],
+    "mutPlasma": [
+      226,
+      96,
+      210
+    ],
+    "mutBlizzard": [
+      158,
+      190,
+      240
+    ],
+    "mutMolten": [
+      244,
+      130,
+      60
+    ],
+    "mutRadioactive": [
+      150,
+      214,
+      74
+    ],
+    "mutShadow": [
+      112,
+      120,
+      138
+    ],
+    "mutElectric": [
+      120,
+      200,
+      244
+    ],
+    "mutRainbow": [
+      236,
+      120,
+      140
+    ],
+    "mutAstral": [
+      150,
+      130,
+      236
+    ]
+  },
+  "fonts": {
+    "regular": "GothamMedium",
+    "medium": "GothamMedium",
+    "bold": "GothamBold",
+    "black": "LuckiestGuy",
+    "display": "LuckiestGuy"
+  },
+  "radius": {
+    "none": 0,
+    "sm": 8,
+    "md": 14,
+    "lg": 20,
+    "xl": 28,
+    "pill": 1000
+  },
+  "spacing": {
+    "xs": 6,
+    "sm": 10,
+    "md": 16,
+    "lg": 24,
+    "xl": 40
+  },
+  "stroke": {
+    "hair": 1,
+    "thin": 1.5,
+    "regular": 2,
+    "heavy": 3,
+    "chunky": 5
+  },
+  "text": {
+    "micro": 12,
+    "caption": 14,
+    "body": 18,
+    "title": 26,
+    "heading": 34,
+    "display": 46
+  },
+  "_textures": {
+    "studs": "rbxassetid://6927295847 — « Roblox Studs Texture ». ImageLabel enfant du panneau, scaleType tile, tileSize [0,56,0,56], imageTransparency 0.86, corner = celui du panneau, ZIndex 0. C'est la matiere du fond : elle ne colore rien, elle grave. Relevee dans Lucky Train (190 usages) ; l'ancien bouche-trou rbxassetid://10509831729 etait un ColorMap de MaterialVariant, pense pour de la 3D.",
+    "halo": "rbxassetid://125970712929671 — « UIKitBurst », le halo de rayons derriere une recompense. ImageLabel, scaleType fit, imageTransparency 0.46, size [1.4,0,1.4,0], position [0.5,0,0.55,0] anchor [0.5,0.5], ZIndex 1. Il DOIT deborder de sa carte et la carte DOIT avoir clip:true : c'est le debord coupe net qui fait le volume. Ne pas le refabriquer en rectangles tournes — un rectangle ne s'affine pas vers l'exterieur, ca fait roue de velo.",
+    "doublures": "Les deux ont une doublure LOCALE pour la maquette (assets/ui/gen-tuile-studs.mjs et assets/ui/gen-burst-rayons.mjs), passee par le champ `previewImage` que seul le viewer lit : un rbxassetid ne s'affiche pas en HTML, et une maquette qui ne montre pas la texture ne sert a rien."
+  }
+}

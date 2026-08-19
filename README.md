@@ -1,0 +1,87 @@
+# HyperUI
+
+**Interface Roblox → maquette HTML → ScreenGui.** Un skill [Claude Code](https://claude.com/claude-code)
+pour concevoir des interfaces Roblox au style cartoon des gros simulateurs :
+un `ui.json` (arbre d'instances GUI) est la **source de vérité**, un
+`preview.html` autonome sert de maquette à valider dans le navigateur
+(viewport Roblox simulé, sélecteur d'appareil desktop/tablette/téléphone,
+inspecteur au clic), et un `build.lua` généré depuis le même JSON construit la
+ScreenGui dans Studio. **Ce que la maquette montre est ce que Studio construit.**
+
+| Paramètres | Bonus quotidien | Temps de jeu |
+| --- | --- | --- |
+| ![settings](hyperui/settings/shot-desktop.png) | ![quotidien](hyperui/quotidien/shot-desktop.png) | ![playtime](hyperui/playtime/shot-desktop.png) |
+
+## Contenu du dépôt
+
+```
+skill/          ← le skill Claude Code : à copier dans .claude/skills/hyperui/
+  SKILL.md         workflow complet (cadrer → composer → vérifier → valider → construire)
+  theme.json       design tokens partagés (rôles : panel/surface/well/label) + recettes de la DA
+  references/      ui-schema.md (schéma JSON), design-system.md (mapping Roblox↔CSS,
+                   responsive), components.md (templates + règles du style)
+  scripts/         build.mjs : ui.json → preview.html + build.lua (validation incluse)
+  templates/       viewer.html : la maquette (polices Luckiest Guy / Fredoka One embarquées)
+
+hyperui/        ← organisation type d'un projet + les écrans de référence
+  _outils/serve-ui.mjs   sert hyperui/ en HTTP : installer un écran dans Studio en 1 ligne
+  _base/                 la planche de référence des composants (à copier-coller)
+  settings/              écran Paramètres (le plus simple)
+  quotidien/             grille de récompenses + carte vedette + responsive portrait
+  playtime/              grille + barre de progression + paliers verrouillés
+
+assets/ui/      ← doublures locales des textures (studs, halo) pour la maquette,
+                   avec leurs générateurs
+```
+
+## Installation
+
+1. Copier `skill/` dans `.claude/skills/hyperui/` de votre projet.
+2. Copier `hyperui/_outils/` (et, pour démarrer, `hyperui/_base/`) dans un
+   dossier `hyperui/` à la racine du projet.
+3. Node ≥ 18. Aucune dépendance npm.
+
+## Utilisation
+
+```powershell
+# générer la maquette + le script Studio d'un écran
+node .claude/skills/hyperui/scripts/build.mjs hyperui/settings
+
+# servir hyperui/ pour installer dans Studio sans copier-coller
+node hyperui/_outils/serve-ui.mjs
+```
+
+Puis dans la barre de commande de Studio (HttpEnabled + loadstring requis) :
+
+```lua
+loadstring(game:GetService("HttpService"):GetAsync("http://127.0.0.1:8766/settings/build.lua"))()
+```
+
+Le script est idempotent (remplace la ScreenGui du même nom). Il ne génère que
+la **présentation** ; le câblage (clics, remotes, icônes) vit dans le
+contrôleur embarqué (`controller` du ui.json).
+
+## La DA « Verdure & rivière » en cinq règles
+
+1. **Un seul panneau par écran**, dégradé diagonal sur fond blanc + texture de
+   studs + contour noir épais. Deux niveaux de fond maximum : pas de boîtes
+   dans des boîtes.
+2. **Texte blanc en Luckiest Guy, toujours contouré** (UIStroke contextuel),
+   jamais posé sur un fond dédié. Les titres **débordent** du panneau.
+3. **RÈGLE_DÉGRADÉ** : tout nœud avec `gradient` a `fill "$white"` — Roblox
+   multiplie le dégradé par le fond. La maquette reproduit cette multiplication.
+4. **RÈGLE_OMBRE** : pas d'ombre douce ; c'est le contour noir qui détache.
+5. **Croix nue** (pictogramme seul à 12 px du coin), scrim invisible qui ferme
+   au tap, cartes de récompense avec halo débordant clippé en CanvasGroup.
+
+Les tokens du thème sont des **rôles** (`panel`, `surface`, `well`, `label`) :
+la DA a changé trois fois de teinte sans retoucher un seul `ui.json`.
+
+## Notes
+
+- Les `previewImage` des icônes (`assets/simulator-icon-pack/…`) pointent vers
+  un pack d'icônes **non redistribué** ici : dans les maquettes des exemples,
+  ces pictogrammes n'apparaissent pas (en jeu ils sont posés par le contrôleur).
+  Les textures maison (studs, halo) sont fournies avec leurs générateurs.
+- Les polices Luckiest Guy et Fredoka One (licence OFL) sont embarquées en
+  base64 dans `viewer.html` : la maquette est fidèle hors-ligne.

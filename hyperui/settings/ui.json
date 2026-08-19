@@ -1,0 +1,979 @@
+{
+  "name": "SettingsGUI",
+  "ignoreGuiInset": false,
+  "resetOnSpawn": false,
+  "displayOrder": 100,
+  "enabled": false,
+  "controller": "SettingsController.client.lua",
+  "controllerName": "SettingsController",
+  "_note": "PARAMÈTRES — DA « Verdure & rivière » (modèle de base : hyperui/_base). Le titre et la croix DÉBORDENT du panneau : ce sont des enfants de Window (donc ils suivent la fenêtre sur tous les appareils) posés en coordonnées négatives, et Window ne clippe pas. Ne jamais mettre `clip: true` sur Window, ils disparaîtraient. La croix est volontairement rentrée à -20 px du bord droit : à -6 elle sortait de l'écran en téléphone portrait (fenêtre = largeur d'écran -20). Deux pistes audio SANS cadre : titre + pourcentage sur une ligne, puis bouton mute + piste. Le bouton mute porte Icones.SON_ON / SON_OFF, la croix Icones.REFUSER (Misc/Deny) — les assets ne sont PAS écrits ici, le contrôleur les pose depuis ReplicatedStorage.Icones, qui est leur unique adresse. Musique en AZUR, Effets en BRAISE : deux couleurs qui ressortent du bois, la où l'or s'y noyait — les deux sont des tokens du thème. Les noms de tokens du panneau sont des RÔLES (panel/surface/well/label) et pas des couleurs : reteinter la DA ne demandera pas de retoucher ce fichier. Contrats de nommage exigés par le contrôleur — piste : bloc > Track > Fill,Knob, bloc > Valeur, bloc > MuteBtn ; interrupteur : bloc > Switch > Knob. NE PAS réintroduire : (1) le curseur « Chance » — clé supprimée du GDD v1.4 §3.12, Reglages.DEFS ne la connaît plus ; (2) le bouton « QUITTER LE JEU » — il appelait Kick et déconnectait des joueurs venus juste ouvrir les paramètres ; (3) la section CONFORT & PERFORMANCE (particules, basse qualité, masquer les joueurs) — retirée le 19/08, gérée ailleurs ; (4) les raccourcis CODES / INDEX — retirés le 19/08, ils vivent ailleurs.",
+  "root": {
+    "type": "Frame",
+    "name": "Root",
+    "size": [
+      1,
+      0,
+      1,
+      0
+    ],
+    "fill": "none",
+    "children": [
+      {
+        "type": "TextButton",
+        "name": "Scrim",
+        "size": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "text": "",
+        "fill": "none",
+        "zindex": 1,
+        "autoButtonColor": false,
+        "_note": "Voile INVISIBLE. Il ne teinte plus l'ecran (c'etait moche par-dessus le decor 3D) mais il reste la : un TextButton transparent plein ecran, c'est ce qui donne le tap-to-close que le controleur branche (scrim.MouseButton1Click). Le supprimer, c'est perdre la fermeture au clic dehors."
+      },
+      {
+        "type": "Frame",
+        "name": "Window",
+        "size": [
+          0.44,
+          0,
+          0,
+          334
+        ],
+        "maxSize": [
+          520,
+          334
+        ],
+        "active": true,
+        "position": [
+          0.5,
+          0,
+          0.54,
+          0
+        ],
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "zindex": 2,
+        "fill": "$white",
+        "corner": "$xl",
+        "gradient": {
+          "colors": [
+            "$panelTop",
+            "$panelDeep"
+          ],
+          "rotation": 45
+        },
+        "stroke": {
+          "color": "$panelEdge",
+          "thickness": "$heavy",
+          "transparency": 0
+        },
+        "variants": {
+          "portrait": {
+            "size": [
+              1,
+              -44,
+              0,
+              334
+            ],
+            "position": [
+              0.5,
+              0,
+              0.5,
+              0
+            ]
+          }
+        },
+        "children": [
+          {
+            "type": "ImageLabel",
+            "name": "Studs",
+            "size": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "position": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "fill": "none",
+            "corner": "$xl",
+            "zindex": 0,
+            "image": "rbxassetid://6927295847",
+            "scaleType": "tile",
+            "tileSize": [
+              0,
+              56,
+              0,
+              56
+            ],
+            "previewImage": "../../assets/ui/tuile-studs.png",
+            "_note": "« Roblox Studs Texture » (rbxassetid://6927295847), la vraie texture de studs d'UI — elle remplace le ColorMap de MaterialVariant qui servait de bouche-trou (opaque, gris, et pensé pour de la 3D). Réglages relevés dans Lucky Train : Tile, transparence ~0.88, tuile de 84 px ; ici 56 px, nos panneaux étant plus grands que leurs boutons. ZIndex 0 : strictement derrière le contenu. `previewImage` est une doublure locale, la maquette HTML ne sait pas afficher un rbxassetid.",
+            "imageTransparency": 0.86
+          },
+          {
+            "type": "TextLabel",
+            "name": "Titre",
+            "size": [
+              1,
+              -120,
+              0,
+              46
+            ],
+            "position": [
+              0,
+              24,
+              0,
+              14
+            ],
+            "anchor": [
+              0,
+              1
+            ],
+            "fill": "none",
+            "text": "PARAMÈTRES",
+            "font": "$display",
+            "textColor": "$white",
+            "textScaled": true,
+            "textAlign": "left",
+            "textVAlign": "center",
+            "zindex": 6,
+            "_note": "textScaled, PAS une taille fixe : à 42 px en dur le mot touchait la croix en téléphone portrait (la fenêtre n'y fait plus que 394 px de large). La boîte plafonne à 46 px de haut, donc le titre grossit sur desktop et rétrécit sur mobile sans jamais mordre sur la croix.",
+            "stroke": {
+              "color": "$panelEdge",
+              "thickness": "$chunky",
+              "transparency": 0
+            }
+          },
+          {
+            "type": "ImageButton",
+            "name": "Close",
+            "size": [
+              0,
+              54,
+              0,
+              54
+            ],
+            "position": [
+              1,
+              -12,
+              0,
+              6
+            ],
+            "anchor": [
+              0.5,
+              0.5
+            ],
+            "fill": "none",
+            "image": "",
+            "zindex": 6,
+            "children": [
+              {
+                "type": "ImageLabel",
+                "name": "Ico",
+                "size": [
+                  1,
+                  0,
+                  1,
+                  0
+                ],
+                "position": [
+                  0.5,
+                  0,
+                  0.5,
+                  0
+                ],
+                "anchor": [
+                  0.5,
+                  0.5
+                ],
+                "fill": "none",
+                "image": "rbxassetid://17368208554",
+                "scaleType": "fit",
+                "zindex": 2,
+                "previewImage": "../../assets/simulator-icon-pack/Misc/Deny.png"
+              }
+            ],
+            "_note": "CROIX NUE, CENTREE SUR LE COIN — juste le pictogramme (pack Misc/Deny), sans pastille rouge : le X du pack porte deja sa couleur et son contour noir, la pastille faisait doublon. position [1,-12,0,6] + anchor [0.5,0.5] : le centre du bouton est a 12 px DEDANS du coin haut-droit. Le coin pile (offsets 0,0) le mettait trois quarts dehors et ca partait trop loin ; 12/6 le fait chevaucher le coin sans le quitter. C'est voulu et c'est fragile : Window ne doit JAMAIS avoir clip:true, et la fenetre doit garder de la marge a droite. D'ou la variante portrait a -44 (et non -24) : la croix depasse de 15 px, sans cette marge elle sortait de l'ecran sur telephone. Toucher a l'un sans l'autre casse la fermeture au doigt. ATTENTION : le BOUTON garde ses 54x54 alors que le dessin n'en occupe plus qu'une partie — c'est la zone tactile, elle doit rester au-dessus de ~44 px pour le pouce. Ne pas retailler le bouton sur le dessin."
+          },
+          {
+            "type": "Frame",
+            "name": "Body",
+            "size": [
+              1,
+              -44,
+              1,
+              -64
+            ],
+            "position": [
+              0.5,
+              0,
+              0,
+              44
+            ],
+            "anchor": [
+              0.5,
+              0
+            ],
+            "fill": "none",
+            "children": [
+              {
+                "type": "Frame",
+                "name": "MusiqueBloc",
+                "size": [
+                  1,
+                  0,
+                  0,
+                  86
+                ],
+                "position": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "fill": "none",
+                "children": [
+                  {
+                    "type": "TextLabel",
+                    "name": "Titre",
+                    "size": [
+                      1,
+                      -110,
+                      0,
+                      26
+                    ],
+                    "position": [
+                      0,
+                      2,
+                      0,
+                      0
+                    ],
+                    "fill": "none",
+                    "text": "MUSIQUE",
+                    "font": "$display",
+                    "textColor": "$white",
+                    "textSize": 21,
+                    "textAlign": "left",
+                    "textVAlign": "center",
+                    "stroke": {
+                      "color": "$panelEdge",
+                      "thickness": "$regular",
+                      "transparency": 0
+                    }
+                  },
+                  {
+                    "type": "TextLabel",
+                    "name": "Valeur",
+                    "size": [
+                      0,
+                      100,
+                      0,
+                      26
+                    ],
+                    "position": [
+                      1,
+                      0,
+                      0,
+                      0
+                    ],
+                    "anchor": [
+                      1,
+                      0
+                    ],
+                    "fill": "none",
+                    "text": "100 %",
+                    "font": "$display",
+                    "textColor": "$white",
+                    "textSize": 21,
+                    "textAlign": "right",
+                    "textVAlign": "center",
+                    "stroke": {
+                      "color": "$panelEdge",
+                      "thickness": "$regular",
+                      "transparency": 0
+                    }
+                  },
+                  {
+                    "type": "ImageButton",
+                    "name": "MuteBtn",
+                    "size": [
+                      0,
+                      52,
+                      0,
+                      52
+                    ],
+                    "position": [
+                      0,
+                      0,
+                      0,
+                      34
+                    ],
+                    "fill": "$white",
+                    "corner": "$md",
+                    "image": "",
+                    "gradient": {
+                      "colors": [
+                        "$azure",
+                        "$azureDeep"
+                      ],
+                      "rotation": 90
+                    },
+                    "stroke": {
+                      "color": "$panelEdge",
+                      "thickness": "$regular",
+                      "transparency": 0
+                    },
+                    "children": [
+                      {
+                        "type": "Frame",
+                        "name": "Gloss",
+                        "size": [
+                          1,
+                          0,
+                          0.5,
+                          0
+                        ],
+                        "position": [
+                          0,
+                          0,
+                          0,
+                          0
+                        ],
+                        "fill": "$white",
+                        "corner": "$md",
+                        "gradient": {
+                          "colors": [
+                            "$white",
+                            "$white"
+                          ],
+                          "rotation": 90,
+                          "transparency": [
+                            0.72,
+                            1
+                          ]
+                        }
+                      },
+                      {
+                        "type": "ImageLabel",
+                        "name": "IcoOn",
+                        "size": [
+                          0.62,
+                          0,
+                          0.62,
+                          0
+                        ],
+                        "position": [
+                          0.5,
+                          0,
+                          0.5,
+                          0
+                        ],
+                        "anchor": [
+                          0.5,
+                          0.5
+                        ],
+                        "fill": "none",
+                        "image": "rbxassetid://126420099797067",
+                        "scaleType": "fit",
+                        "zindex": 2,
+                        "previewImage": "../../assets/simulator-icon-pack/Misc/SoundOn.png"
+                      },
+                      {
+                        "type": "ImageLabel",
+                        "name": "IcoOff",
+                        "size": [
+                          0.62,
+                          0,
+                          0.62,
+                          0
+                        ],
+                        "position": [
+                          0.5,
+                          0,
+                          0.5,
+                          0
+                        ],
+                        "anchor": [
+                          0.5,
+                          0.5
+                        ],
+                        "fill": "none",
+                        "image": "rbxassetid://78540890913606",
+                        "scaleType": "fit",
+                        "zindex": 2,
+                        "imageTransparency": 1,
+                        "previewImage": "../../assets/simulator-icon-pack/Misc/SoundOff.png"
+                      }
+                    ],
+                    "_note": "Les DEUX pictogrammes sont poses ici, dans la ScreenGui, et le controleur ne fait que basculer leur `Visible`. Avant, le controleur ecrivait `.Image` sur un seul ImageLabel (Icones.poser) : Roblox devait charger le nouvel asset a chaque clic et on voyait l'icone disparaitre avant que l'autre arrive. Les ids viennent du pack (Icones.SON_ON / SON_OFF = Misc/SoundOn, Misc/SoundOff) — c'est l'exception assumee a la regle « aucun rbxassetid dans un ui.json » : un pictogramme d'ETAT doit etre pre-charge, pas pose au clic."
+                  },
+                  {
+                    "type": "Frame",
+                    "name": "Track",
+                    "size": [
+                      1,
+                      -66,
+                      0,
+                      18
+                    ],
+                    "position": [
+                      0,
+                      66,
+                      0,
+                      60
+                    ],
+                    "anchor": [
+                      0,
+                      0.5
+                    ],
+                    "fill": "$well",
+                    "corner": "$pill",
+                    "stroke": {
+                      "color": "$panelEdge",
+                      "thickness": "$regular",
+                      "transparency": 0
+                    },
+                    "children": [
+                      {
+                        "type": "Frame",
+                        "name": "Fill",
+                        "size": [
+                          1,
+                          0,
+                          1,
+                          0
+                        ],
+                        "position": [
+                          0,
+                          0,
+                          0.5,
+                          0
+                        ],
+                        "anchor": [
+                          0,
+                          0.5
+                        ],
+                        "fill": "$white",
+                        "corner": "$pill",
+                        "gradient": {
+                          "colors": [
+                            "$azure",
+                            "$azureDeep"
+                          ],
+                          "rotation": 90
+                        }
+                      },
+                      {
+                        "type": "Frame",
+                        "name": "Knob",
+                        "size": [
+                          0,
+                          28,
+                          0,
+                          28
+                        ],
+                        "position": [
+                          1,
+                          0,
+                          0.5,
+                          0
+                        ],
+                        "anchor": [
+                          0.5,
+                          0.5
+                        ],
+                        "fill": "$white",
+                        "corner": "$pill",
+                        "stroke": {
+                          "color": "$panelEdge",
+                          "thickness": "$regular",
+                          "transparency": 0
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "Frame",
+                "name": "EffetsBloc",
+                "size": [
+                  1,
+                  0,
+                  0,
+                  86
+                ],
+                "position": [
+                  0,
+                  0,
+                  0,
+                  102
+                ],
+                "fill": "none",
+                "children": [
+                  {
+                    "type": "TextLabel",
+                    "name": "Titre",
+                    "size": [
+                      1,
+                      -110,
+                      0,
+                      26
+                    ],
+                    "position": [
+                      0,
+                      2,
+                      0,
+                      0
+                    ],
+                    "fill": "none",
+                    "text": "EFFETS",
+                    "font": "$display",
+                    "textColor": "$white",
+                    "textSize": 21,
+                    "textAlign": "left",
+                    "textVAlign": "center",
+                    "stroke": {
+                      "color": "$panelEdge",
+                      "thickness": "$regular",
+                      "transparency": 0
+                    }
+                  },
+                  {
+                    "type": "TextLabel",
+                    "name": "Valeur",
+                    "size": [
+                      0,
+                      100,
+                      0,
+                      26
+                    ],
+                    "position": [
+                      1,
+                      0,
+                      0,
+                      0
+                    ],
+                    "anchor": [
+                      1,
+                      0
+                    ],
+                    "fill": "none",
+                    "text": "100 %",
+                    "font": "$display",
+                    "textColor": "$white",
+                    "textSize": 21,
+                    "textAlign": "right",
+                    "textVAlign": "center",
+                    "stroke": {
+                      "color": "$panelEdge",
+                      "thickness": "$regular",
+                      "transparency": 0
+                    }
+                  },
+                  {
+                    "type": "ImageButton",
+                    "name": "MuteBtn",
+                    "size": [
+                      0,
+                      52,
+                      0,
+                      52
+                    ],
+                    "position": [
+                      0,
+                      0,
+                      0,
+                      34
+                    ],
+                    "fill": "$white",
+                    "corner": "$md",
+                    "image": "",
+                    "gradient": {
+                      "colors": [
+                        "$emberBright",
+                        "$emberDeep"
+                      ],
+                      "rotation": 90
+                    },
+                    "stroke": {
+                      "color": "$panelEdge",
+                      "thickness": "$regular",
+                      "transparency": 0
+                    },
+                    "children": [
+                      {
+                        "type": "Frame",
+                        "name": "Gloss",
+                        "size": [
+                          1,
+                          0,
+                          0.5,
+                          0
+                        ],
+                        "position": [
+                          0,
+                          0,
+                          0,
+                          0
+                        ],
+                        "fill": "$white",
+                        "corner": "$md",
+                        "gradient": {
+                          "colors": [
+                            "$white",
+                            "$white"
+                          ],
+                          "rotation": 90,
+                          "transparency": [
+                            0.72,
+                            1
+                          ]
+                        }
+                      },
+                      {
+                        "type": "ImageLabel",
+                        "name": "IcoOn",
+                        "size": [
+                          0.62,
+                          0,
+                          0.62,
+                          0
+                        ],
+                        "position": [
+                          0.5,
+                          0,
+                          0.5,
+                          0
+                        ],
+                        "anchor": [
+                          0.5,
+                          0.5
+                        ],
+                        "fill": "none",
+                        "image": "rbxassetid://126420099797067",
+                        "scaleType": "fit",
+                        "zindex": 2,
+                        "previewImage": "../../assets/simulator-icon-pack/Misc/SoundOn.png"
+                      },
+                      {
+                        "type": "ImageLabel",
+                        "name": "IcoOff",
+                        "size": [
+                          0.62,
+                          0,
+                          0.62,
+                          0
+                        ],
+                        "position": [
+                          0.5,
+                          0,
+                          0.5,
+                          0
+                        ],
+                        "anchor": [
+                          0.5,
+                          0.5
+                        ],
+                        "fill": "none",
+                        "image": "rbxassetid://78540890913606",
+                        "scaleType": "fit",
+                        "zindex": 2,
+                        "imageTransparency": 1,
+                        "previewImage": "../../assets/simulator-icon-pack/Misc/SoundOff.png"
+                      }
+                    ],
+                    "_note": "Les DEUX pictogrammes sont poses ici, dans la ScreenGui, et le controleur ne fait que basculer leur `Visible`. Avant, le controleur ecrivait `.Image` sur un seul ImageLabel (Icones.poser) : Roblox devait charger le nouvel asset a chaque clic et on voyait l'icone disparaitre avant que l'autre arrive. Les ids viennent du pack (Icones.SON_ON / SON_OFF = Misc/SoundOn, Misc/SoundOff) — c'est l'exception assumee a la regle « aucun rbxassetid dans un ui.json » : un pictogramme d'ETAT doit etre pre-charge, pas pose au clic."
+                  },
+                  {
+                    "type": "Frame",
+                    "name": "Track",
+                    "size": [
+                      1,
+                      -66,
+                      0,
+                      18
+                    ],
+                    "position": [
+                      0,
+                      66,
+                      0,
+                      60
+                    ],
+                    "anchor": [
+                      0,
+                      0.5
+                    ],
+                    "fill": "$well",
+                    "corner": "$pill",
+                    "stroke": {
+                      "color": "$panelEdge",
+                      "thickness": "$regular",
+                      "transparency": 0
+                    },
+                    "children": [
+                      {
+                        "type": "Frame",
+                        "name": "Fill",
+                        "size": [
+                          1,
+                          0,
+                          1,
+                          0
+                        ],
+                        "position": [
+                          0,
+                          0,
+                          0.5,
+                          0
+                        ],
+                        "anchor": [
+                          0,
+                          0.5
+                        ],
+                        "fill": "$white",
+                        "corner": "$pill",
+                        "gradient": {
+                          "colors": [
+                            "$emberBright",
+                            "$emberDeep"
+                          ],
+                          "rotation": 90
+                        }
+                      },
+                      {
+                        "type": "Frame",
+                        "name": "Knob",
+                        "size": [
+                          0,
+                          28,
+                          0,
+                          28
+                        ],
+                        "position": [
+                          1,
+                          0,
+                          0.5,
+                          0
+                        ],
+                        "anchor": [
+                          0.5,
+                          0.5
+                        ],
+                        "fill": "$white",
+                        "corner": "$pill",
+                        "stroke": {
+                          "color": "$panelEdge",
+                          "thickness": "$regular",
+                          "transparency": 0
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "Frame",
+                "name": "Sep",
+                "size": [
+                  1,
+                  0,
+                  0,
+                  2
+                ],
+                "position": [
+                  0,
+                  0,
+                  0,
+                  206
+                ],
+                "fill": "$panelEdge",
+                "corner": "$pill",
+                "transparency": 0.55
+              },
+              {
+                "type": "Frame",
+                "name": "EchangesBloc",
+                "size": [
+                  1,
+                  0,
+                  0,
+                  52
+                ],
+                "position": [
+                  0,
+                  0,
+                  0,
+                  218
+                ],
+                "fill": "none",
+                "children": [
+                  {
+                    "type": "ImageButton",
+                    "name": "TradeBtn",
+                    "size": [
+                      0,
+                      52,
+                      0,
+                      52
+                    ],
+                    "position": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "fill": "$white",
+                    "corner": "$md",
+                    "image": "",
+                    "gradient": {
+                      "colors": [
+                        "$tealBright",
+                        "$tealDeep"
+                      ],
+                      "rotation": 90
+                    },
+                    "stroke": {
+                      "color": "$panelEdge",
+                      "thickness": "$regular",
+                      "transparency": 0
+                    },
+                    "children": [
+                      {
+                        "type": "Frame",
+                        "name": "Gloss",
+                        "size": [
+                          1,
+                          0,
+                          0.5,
+                          0
+                        ],
+                        "position": [
+                          0,
+                          0,
+                          0,
+                          0
+                        ],
+                        "fill": "$white",
+                        "corner": "$md",
+                        "gradient": {
+                          "colors": [
+                            "$white",
+                            "$white"
+                          ],
+                          "rotation": 90,
+                          "transparency": [
+                            0.72,
+                            1
+                          ]
+                        }
+                      },
+                      {
+                        "type": "ImageLabel",
+                        "name": "Ico",
+                        "size": [
+                          0.66,
+                          0,
+                          0.66,
+                          0
+                        ],
+                        "position": [
+                          0.5,
+                          0,
+                          0.5,
+                          0
+                        ],
+                        "anchor": [
+                          0.5,
+                          0.5
+                        ],
+                        "fill": "none",
+                        "image": "rbxassetid://15403064919",
+                        "scaleType": "fit",
+                        "zindex": 2,
+                        "previewImage": "../../assets/simulator-icon-pack/Arrows/Trade.png"
+                      },
+                      {
+                        "type": "Frame",
+                        "name": "Barre",
+                        "size": [
+                          0,
+                          56,
+                          0,
+                          7
+                        ],
+                        "position": [
+                          0.5,
+                          0,
+                          0.5,
+                          0
+                        ],
+                        "anchor": [
+                          0.5,
+                          0.5
+                        ],
+                        "rotation": 45,
+                        "fill": "$danger",
+                        "corner": "$pill",
+                        "zindex": 3,
+                        "visible": false,
+                        "stroke": {
+                          "color": "$panelEdge",
+                          "thickness": "$thin",
+                          "transparency": 0
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "type": "TextLabel",
+                    "name": "Titre",
+                    "size": [
+                      1,
+                      -66,
+                      1,
+                      0
+                    ],
+                    "position": [
+                      0,
+                      66,
+                      0,
+                      0
+                    ],
+                    "fill": "none",
+                    "text": "ÉCHANGE",
+                    "font": "$display",
+                    "textColor": "$white",
+                    "textSize": 21,
+                    "textAlign": "left",
+                    "textVAlign": "center",
+                    "stroke": {
+                      "color": "$panelEdge",
+                      "thickness": "$regular",
+                      "transparency": 0
+                    }
+                  }
+                ],
+                "_note": "Le bouton PORTE l'etat, le libelle le nomme : le pictogramme barre seul n'etait pas assez clair au playtest. Plus d'interrupteur — le pictogramme d'echange (pack Arrows/Trade) barre d'un trait rouge quand les invitations sont coupees. Le bouton porte donc l'etat ET l'action, comme les boutons mute juste au-dessus — meme cote, meme colonne, meme grammaire. Contrat avec le controleur : TradeBtn > Ico, TradeBtn > Barre (la barre se montre par `Visible`, elle n'a pas d'image a charger). Le libelle palit avec le pictogramme quand c'est coupe : deux signaux valent mieux qu'un, surtout sur un ecran ou tout le reste est un curseur."
+              }
+            ]
+          }
+        ],
+        "minSize": [
+          300,
+          334
+        ],
+        "_note": "HAUTEUR EN OFFSET, PAS EN SCALE. Elle etait a 0.66 de l'ecran avec un simple plafond : en telephone PAYSAGE (viewport ~926x428, donc ~392 px utiles en hauteur) la fenetre tombait a 259 px pour 266 px de contenu — la rangee d'echange et le bas du curseur Effets sortaient du cadre. Une hauteur fixe de 330 tient sur tous les appareils testes ; la largeur reste en scale, plafonnee a 520 et plancher a 300. Le centre est a 0.54 et non 0.5 pour laisser respirer le titre, qui DEBORDE de 32 px au-dessus du bord haut."
+      }
+    ]
+  }
+}

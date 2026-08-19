@@ -1,0 +1,3191 @@
+{
+  "name": "PlaytimeGUI",
+  "ignoreGuiInset": false,
+  "resetOnSpawn": false,
+  "displayOrder": 100,
+  "enabled": false,
+  "controller": "PlaytimeController.client.lua",
+  "controllerName": "PlaytimeController",
+  "_note": "TEMPS DE JEU — DA « Verdure & rivière », même grammaire que le bonus quotidien (hyperui/quotidien).\n\nCONTRAT AVEC LE CONTRÔLEUR — aucun de ces noms ne doit changer :\n· Root > Scrim (tap-to-close), Root > Window,\n· Window > Header > Close et Header > SessionChip (le temps du jour, réécrit à chaque état),\n· Window > Progress > Track > Fill (la barre : le contrôleur ne touche QUE la taille de Fill),\n· Window > Hint, Window > Board,\n· Board contient Tier1..Tier9 retrouvés en RÉCURSIF — la place est libre, pas les noms,\n· chaque palier est un TextButton portant Well (+ Emoji de repli), Time, Rar, Lock (+ Padlock\n  + Text pour le décompte), un UIStroke et un UICorner. Le contrôleur repeint le stroke\n  (vert = pris, or et 4 px = atteint, noir = pas encore) et crée un voile `Done` en clonant le\n  rayon du UICorner : retirer le UICorner casse ce voile.\n\n`Well` REÇOIT TROIS CHOSES SELON LE PALIER : une vignette 3D d'œuf, une icône d'essence à côté\nde l'œuf, ou une liasse de billets (VignetteOeuf.argent) pour les paliers payés en argent. D'où\nun cadre neutre, sans fond ni bordure : c'est le contenu qui porte le décor.\n\nHALO : rbxassetid://125970712929671 (« UIKitBurst »), Fit, transparence 0.46, taille 1.4, centré\nen 0.5/0.55, enveloppé dans un CanvasGroup au même rayon que la carte — `ClipsDescendants` clippe\nau rectangle et pas à l'arrondi, sans le CanvasGroup le halo ressort aux quatre coins.\n\nCE QUE LA DA IMPOSE : titre débordant (jamais clip:true sur Window), croix nue centrée à 12 px\ndans le coin, studs en ZIndex 0, fill $white sous tout dégradé (REGLE_DEGRADE), aucune ombre\ndouce (REGLE_OMBRE).\n\nLE HINT DU BAS EST INVISIBLE, PAS SUPPRIMÉ (WaitForChild sans timeout côté contrôleur). Il portait\naussi l'accusé de réception d'une récompense : plus de retour écrit après un clic.\n\nRESPONSIVE : hauteur en scale entre plancher et plafond. En PORTRAIT les huit paliers prennent\ntoute la largeur et le jackpot passe en bandeau dessous.",
+  "root": {
+    "type": "Frame",
+    "name": "Root",
+    "size": [
+      1,
+      0,
+      1,
+      0
+    ],
+    "fill": "none",
+    "children": [
+      {
+        "type": "TextButton",
+        "name": "Scrim",
+        "size": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "text": "",
+        "fill": "none",
+        "zindex": 1,
+        "autoButtonColor": false,
+        "_note": "Voile INVISIBLE : il ne teinte plus l'écran, il ne porte que la fermeture au clic dehors."
+      },
+      {
+        "type": "Frame",
+        "name": "Window",
+        "size": [
+          0.74,
+          0,
+          0.9,
+          0
+        ],
+        "maxSize": [
+          920,
+          470
+        ],
+        "minSize": [
+          440,
+          340
+        ],
+        "position": [
+          0.5,
+          0,
+          0.54,
+          0
+        ],
+        "anchor": [
+          0.5,
+          0.5
+        ],
+        "zindex": 2,
+        "active": true,
+        "fill": "$white",
+        "corner": "$xl",
+        "gradient": {
+          "colors": [
+            "$panelTop",
+            "$panelDeep"
+          ],
+          "rotation": 45
+        },
+        "stroke": {
+          "color": "$panelEdge",
+          "thickness": "$heavy",
+          "transparency": 0
+        },
+        "variants": {
+          "portrait": {
+            "size": [
+              1,
+              -44,
+              0.88,
+              0
+            ],
+            "position": [
+              0.5,
+              0,
+              0.5,
+              0
+            ]
+          }
+        },
+        "children": [
+          {
+            "type": "ImageLabel",
+            "name": "Studs",
+            "size": [
+              1,
+              0,
+              1,
+              0
+            ],
+            "position": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "fill": "none",
+            "corner": "$xl",
+            "zindex": 0,
+            "image": "rbxassetid://6927295847",
+            "scaleType": "tile",
+            "tileSize": [
+              0,
+              56,
+              0,
+              56
+            ],
+            "imageTransparency": 0.86,
+            "previewImage": "../../assets/ui/tuile-studs.png",
+            "_note": "« Roblox Studs Texture ». ZIndex 0 : strictement derrière le contenu."
+          },
+          {
+            "type": "TextLabel",
+            "name": "Titre",
+            "size": [
+              1,
+              -190,
+              0,
+              44
+            ],
+            "position": [
+              0,
+              24,
+              0,
+              14
+            ],
+            "anchor": [
+              0,
+              1
+            ],
+            "fill": "none",
+            "text": "TEMPS DE JEU",
+            "font": "$display",
+            "textColor": "$white",
+            "textScaled": true,
+            "textAlign": "left",
+            "textVAlign": "center",
+            "zindex": 6,
+            "stroke": {
+              "color": "$panelEdge",
+              "thickness": "$chunky",
+              "transparency": 0
+            },
+            "variants": {
+              "portrait": {
+                "size": [
+                  1,
+                  -120,
+                  0,
+                  38
+                ]
+              }
+            }
+          },
+          {
+            "type": "Frame",
+            "name": "Header",
+            "size": [
+              1,
+              0,
+              0,
+              46
+            ],
+            "position": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "fill": "none",
+            "_note": "Cadre TRANSPARENT : il n'existe que pour porter les deux noms que le contrôleur attend (Close, SessionChip). Son coin haut-droit est celui de la fenêtre, d'où la croix qui s'y ancre.",
+            "children": [
+              {
+                "type": "TextLabel",
+                "name": "SessionChip",
+                "size": [
+                  0,
+                  260,
+                  0,
+                  24
+                ],
+                "position": [
+                  0,
+                  22,
+                  0,
+                  20
+                ],
+                "anchor": [
+                  0,
+                  0
+                ],
+                "fill": "none",
+                "text": "Aujourd'hui : 5m05",
+                "font": "$bold",
+                "textColor": "$white",
+                "textSize": 15,
+                "textAlign": "left",
+                "textVAlign": "center",
+                "stroke": {
+                  "color": "$panelEdge",
+                  "thickness": "$thin",
+                  "transparency": 0
+                },
+                "variants": {
+                  "portrait": {
+                    "size": [
+                      0,
+                      200,
+                      0,
+                      22
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "ImageButton",
+                "name": "Close",
+                "size": [
+                  0,
+                  54,
+                  0,
+                  54
+                ],
+                "position": [
+                  1,
+                  -12,
+                  0,
+                  6
+                ],
+                "anchor": [
+                  0.5,
+                  0.5
+                ],
+                "fill": "none",
+                "image": "",
+                "zindex": 6,
+                "_note": "CROIX NUE centrée à 12 px dans le coin haut-droit. Le bouton garde 54x54 : c'est la zone tactile, pas le dessin.",
+                "children": [
+                  {
+                    "type": "ImageLabel",
+                    "name": "Ico",
+                    "size": [
+                      1,
+                      0,
+                      1,
+                      0
+                    ],
+                    "position": [
+                      0.5,
+                      0,
+                      0.5,
+                      0
+                    ],
+                    "anchor": [
+                      0.5,
+                      0.5
+                    ],
+                    "fill": "none",
+                    "image": "rbxassetid://17368208554",
+                    "scaleType": "fit",
+                    "zindex": 2,
+                    "previewImage": "../../assets/simulator-icon-pack/Misc/Deny.png"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Frame",
+            "name": "Progress",
+            "size": [
+              1,
+              -40,
+              0,
+              20
+            ],
+            "position": [
+              0.5,
+              0,
+              0,
+              52
+            ],
+            "anchor": [
+              0.5,
+              0
+            ],
+            "fill": "none",
+            "children": [
+              {
+                "type": "Frame",
+                "name": "Track",
+                "size": [
+                  1,
+                  0,
+                  1,
+                  0
+                ],
+                "fill": "$well",
+                "corner": "$pill",
+                "stroke": {
+                  "color": "$panelEdge",
+                  "thickness": "$regular",
+                  "transparency": 0
+                },
+                "children": [
+                  {
+                    "type": "Frame",
+                    "name": "Fill",
+                    "size": [
+                      0.35,
+                      0,
+                      1,
+                      0
+                    ],
+                    "fill": "$white",
+                    "corner": "$pill",
+                    "gradient": {
+                      "colors": [
+                        "$goldBright",
+                        "$goldDeep"
+                      ],
+                      "rotation": 90
+                    },
+                    "children": [
+                      {
+                        "type": "Frame",
+                        "name": "Gloss",
+                        "size": [
+                          1,
+                          -8,
+                          0,
+                          6
+                        ],
+                        "position": [
+                          0.5,
+                          0,
+                          0,
+                          3
+                        ],
+                        "anchor": [
+                          0.5,
+                          0
+                        ],
+                        "fill": "$white",
+                        "corner": "$pill",
+                        "gradient": {
+                          "colors": [
+                            "$white",
+                            "$white"
+                          ],
+                          "rotation": 90,
+                          "transparency": [
+                            0.55,
+                            1
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "Frame",
+            "name": "Board",
+            "size": [
+              1,
+              -40,
+              1,
+              -124
+            ],
+            "position": [
+              0.5,
+              0,
+              0,
+              82
+            ],
+            "anchor": [
+              0.5,
+              0
+            ],
+            "fill": "none",
+            "variants": {
+              "portrait": {
+                "size": [
+                  1,
+                  -32,
+                  1,
+                  -118
+                ]
+              }
+            },
+            "children": [
+              {
+                "type": "Frame",
+                "name": "Tiers",
+                "size": [
+                  0.76,
+                  -10,
+                  1,
+                  0
+                ],
+                "position": [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                "fill": "none",
+                "variants": {
+                  "portrait": {
+                    "size": [
+                      1,
+                      0,
+                      0.68,
+                      -8
+                    ],
+                    "position": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ]
+                  }
+                },
+                "children": [
+                  {
+                    "type": "Frame",
+                    "name": "Row1",
+                    "size": [
+                      1,
+                      0,
+                      0.5,
+                      -5
+                    ],
+                    "position": [
+                      0,
+                      0,
+                      0,
+                      0
+                    ],
+                    "anchor": [
+                      0,
+                      0
+                    ],
+                    "fill": "none",
+                    "layout": {
+                      "type": "list",
+                      "direction": "horizontal",
+                      "padding": "$xs",
+                      "align": "left",
+                      "vAlign": "center"
+                    },
+                    "children": [
+                      {
+                        "type": "TextButton",
+                        "name": "Tier1",
+                        "size": [
+                          0.25,
+                          -5,
+                          1,
+                          0
+                        ],
+                        "text": "",
+                        "fill": "$white",
+                        "corner": "$md",
+                        "clip": true,
+                        "autoButtonColor": false,
+                        "gradient": {
+                          "colors": [
+                            "$panelTop",
+                            "$panel"
+                          ],
+                          "rotation": 45
+                        },
+                        "stroke": {
+                          "color": "$panelEdge",
+                          "thickness": "$regular",
+                          "transparency": 0
+                        },
+                        "children": [
+                          {
+                            "type": "CanvasGroup",
+                            "name": "Fond",
+                            "size": [
+                              1,
+                              0,
+                              1,
+                              0
+                            ],
+                            "position": [
+                              0,
+                              0,
+                              0,
+                              0
+                            ],
+                            "fill": "none",
+                            "corner": "$md",
+                            "zindex": 1,
+                            "children": [
+                              {
+                                "type": "ImageLabel",
+                                "name": "Burst",
+                                "size": [
+                                  1.4,
+                                  0,
+                                  1.4,
+                                  0
+                                ],
+                                "position": [
+                                  0.5,
+                                  0,
+                                  0.55,
+                                  0
+                                ],
+                                "anchor": [
+                                  0.5,
+                                  0.5
+                                ],
+                                "fill": "none",
+                                "image": "rbxassetid://125970712929671",
+                                "scaleType": "fit",
+                                "imageTransparency": 0.46,
+                                "previewImage": "../../assets/ui/burst-rayons.png"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "Frame",
+                            "name": "Gloss",
+                            "size": [
+                              1,
+                              0,
+                              0.5,
+                              0
+                            ],
+                            "position": [
+                              0,
+                              0,
+                              0,
+                              0
+                            ],
+                            "fill": "$white",
+                            "corner": "$md",
+                            "zindex": 1,
+                            "gradient": {
+                              "colors": [
+                                "$white",
+                                "$white"
+                              ],
+                              "rotation": 90,
+                              "transparency": [
+                                0.86,
+                                1
+                              ]
+                            }
+                          },
+                          {
+                            "type": "Frame",
+                            "name": "Well",
+                            "size": [
+                              0.88,
+                              0,
+                              0.56,
+                              0
+                            ],
+                            "position": [
+                              0.5,
+                              0,
+                              0.4,
+                              0
+                            ],
+                            "anchor": [
+                              0.5,
+                              0.5
+                            ],
+                            "fill": "none",
+                            "zindex": 2,
+                            "children": [
+                              {
+                                "type": "TextLabel",
+                                "name": "Emoji",
+                                "size": [
+                                  1,
+                                  0,
+                                  1,
+                                  0
+                                ],
+                                "fill": "none",
+                                "text": "",
+                                "font": "$bold",
+                                "textColor": "$labelSoft",
+                                "textScaled": true,
+                                "textAlign": "center",
+                                "textVAlign": "center"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "TextLabel",
+                            "name": "Time",
+                            "size": [
+                              1,
+                              -8,
+                              0,
+                              20
+                            ],
+                            "position": [
+                              0.5,
+                              0,
+                              1,
+                              -28
+                            ],
+                            "anchor": [
+                              0.5,
+                              1
+                            ],
+                            "fill": "none",
+                            "text": "5 min",
+                            "font": "$display",
+                            "textColor": "$white",
+                            "textSize": 14,
+                            "textScaled": true,
+                            "zindex": 3,
+                            "textAlign": "center",
+                            "textVAlign": "center",
+                            "stroke": {
+                              "color": "$panelEdge",
+                              "thickness": "$thin",
+                              "transparency": 0
+                            }
+                          },
+                          {
+                            "type": "TextLabel",
+                            "name": "Rar",
+                            "size": [
+                              1,
+                              -6,
+                              0,
+                              18
+                            ],
+                            "position": [
+                              0.5,
+                              0,
+                              1,
+                              -6
+                            ],
+                            "anchor": [
+                              0.5,
+                              1
+                            ],
+                            "fill": "none",
+                            "text": "1 k $",
+                            "font": "$bold",
+                            "textColor": "$labelSoft",
+                            "textSize": 12,
+                            "textScaled": true,
+                            "zindex": 3,
+                            "textAlign": "center",
+                            "textVAlign": "center",
+                            "stroke": {
+                              "color": "$panelEdge",
+                              "thickness": "$thin",
+                              "transparency": 0
+                            }
+                          },
+                          {
+                            "type": "Frame",
+                            "name": "Lock",
+                            "size": [
+                              1,
+                              0,
+                              1,
+                              0
+                            ],
+                            "fill": "$black",
+                            "transparency": 0.5,
+                            "corner": "$md",
+                            "zindex": 7,
+                            "children": [
+                              {
+                                "type": "ImageLabel",
+                                "name": "Padlock",
+                                "size": [
+                                  0.34,
+                                  0,
+                                  0.34,
+                                  0
+                                ],
+                                "position": [
+                                  0.5,
+                                  0,
+                                  0.38,
+                                  0
+                                ],
+                                "anchor": [
+                                  0.5,
+                                  0.5
+                                ],
+                                "fill": "none",
+                                "image": "rbxassetid://17368080973",
+                                "scaleType": "fit",
+                                "zindex": 8,
+                                "previewImage": "../../assets/simulator-icon-pack/Misc/LockClosed.png"
+                              },
+                              {
+                                "type": "TextLabel",
+                                "name": "Text",
+                                "size": [
+                                  1,
+                                  -8,
+                                  0,
+                                  20
+                                ],
+                                "position": [
+                                  0.5,
+                                  0,
+                                  0.74,
+                                  0
+                                ],
+                                "anchor": [
+                                  0.5,
+                                  0.5
+                                ],
+                                "fill": "none",
+                                "text": "",
+                                "font": "$display",
+                                "textColor": "$white",
+                                "textSize": 14,
+                                "textScaled": true,
+                                "zindex": 9,
+                                "textAlign": "center",
+                                "textVAlign": "center",
+                                "stroke": {
+                                  "color": "$panelEdge",
+                                  "thickness": "$thin",
+                                  "transparency": 0
+                                }
+                              }
+                            ]
+                          }
+                        ],
+                        "order": 1
+                      },
+                      {
+                        "type": "TextButton",
+                        "name": "Tier2",
+                        "size": [
+                          0.25,
+                          -5,
+                          1,
+                          0
+                        ],
+                        "text": "",
+                        "fill": "$white",
+                        "corner": "$md",
+                        "clip": true,
+                        "autoButtonColor": false,
+                        "gradient": {
+                          "colors": [
+                            "$panelTop",
+                            "$panel"
+                          ],
+                          "rotation": 45
+                        },
+                        "stroke": {
+                          "color": "$panelEdge",
+                          "thickness": "$regular",
+                          "transparency": 0
+                        },
+                        "children": [
+                          {
+                            "type": "CanvasGroup",
+                            "name": "Fond",
+                            "size": [
+                              1,
+                              0,
+                              1,
+                              0
+                            ],
+                            "position": [
+                              0,
+                              0,
+                              0,
+                              0
+                            ],
+                            "fill": "none",
+                            "corner": "$md",
+                            "zindex": 1,
+                            "children": [
+                              {
+                                "type": "ImageLabel",
+                                "name": "Burst",
+                                "size": [
+                                  1.4,
+                                  0,
+                                  1.4,
+                                  0
+                                ],
+                                "position": [
+                                  0.5,
+                                  0,
+                                  0.55,
+                                  0
+                                ],
+                                "anchor": [
+                                  0.5,
+                                  0.5
+                                ],
+                                "fill": "none",
+                                "image": "rbxassetid://125970712929671",
+                                "scaleType": "fit",
+                                "imageTransparency": 0.46,
+                                "previewImage": "../../assets/ui/burst-rayons.png"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "Frame",
+                            "name": "Gloss",
+                            "size": [
+                              1,
+                              0,
+                              0.5,
+                              0
+                            ],
+                            "position": [
+                              0,
+                              0,
+                              0,
+                              0
+                            ],
+                            "fill": "$white",
+                            "corner": "$md",
+                            "zindex": 1,
+                            "gradient": {
+                              "colors": [
+                                "$white",
+                                "$white"
+                              ],
+                              "rotation": 90,
+                              "transparency": [
+                                0.86,
+                                1
+                              ]
+                            }
+                          },
+                          {
+                            "type": "Frame",
+                            "name": "Well",
+                            "size": [
+                              0.88,
+                              0,
+                              0.56,
+                              0
+                            ],
+                            "position": [
+                              0.5,
+                              0,
+                              0.4,
+                              0
+                            ],
+                            "anchor": [
+                              0.5,
+                              0.5
+                            ],
+                            "fill": "none",
+                            "zindex": 2,
+                            "children": [
+                              {
+                                "type": "TextLabel",
+                                "name": "Emoji",
+                                "size": [
+                                  1,
+                                  0,
+                                  1,
+                                  0
+                                ],
+                                "fill": "none",
+                                "text": "",
+                                "font": "$bold",
+                                "textColor": "$labelSoft",
+                                "textScaled": true,
+                                "textAlign": "center",
+                                "textVAlign": "center"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "TextLabel",
+                            "name": "Time",
+                            "size": [
+                              1,
+                              -8,
+                              0,
+                              20
+                            ],
+                            "position": [
+                              0.5,
+                              0,
+                              1,
+                              -28
+                            ],
+                            "anchor": [
+                              0.5,
+                              1
+                            ],
+                            "fill": "none",
+                            "text": "10 min",
+                            "font": "$display",
+                            "textColor": "$white",
+                            "textSize": 14,
+                            "textScaled": true,
+                            "zindex": 3,
+                            "textAlign": "center",
+                            "textVAlign": "center",
+                            "stroke": {
+                              "color": "$panelEdge",
+                              "thickness": "$thin",
+                              "transparency": 0
+                            }
+                          },
+                          {
+                            "type": "TextLabel",
+                            "name": "Rar",
+                            "size": [
+                              1,
+                              -6,
+                              0,
+                              18
+                            ],
+                            "position": [
+                              0.5,
+                              0,
+                              1,
+                              -6
+                            ],
+                            "anchor": [
+                              0.5,
+                              1
+                            ],
+                            "fill": "none",
+                            "text": "2 k $",
+                            "font": "$bold",
+                            "textColor": "$labelSoft",
+                            "textSize": 12,
+                            "textScaled": true,
+                            "zindex": 3,
+                            "textAlign": "center",
+                            "textVAlign": "center",
+                            "stroke": {
+                              "color": "$panelEdge",
+                              "thickness": "$thin",
+                              "transparency": 0
+                            }
+                          },
+                          {
+                            "type": "Frame",
+                            "name": "Lock",
+                            "size": [
+                              1,
+                              0,
+                              1,
+                              0
+                            ],
+                            "fill": "$black",
+                            "transparency": 0.5,
+                            "corner": "$md",
+                            "zindex": 7,
+                            "children": [
+                              {
+                                "type": "ImageLabel",
+                                "name": "Padlock",
+                                "size": [
+                                  0.34,
+                                  0,
+                                  0.34,
+                                  0
+                                ],
+                                "position": [
+                                  0.5,
+                                  0,
+                                  0.38,
+                                  0
+                                ],
+                                "anchor": [
+                                  0.5,
+                                  0.5
+                                ],
+                                "fill": "none",
+                                "image": "rbxassetid://17368080973",
+                                "scaleType": "fit",
+                                "zindex": 8,
+                                "previewImage": "../../assets/simulator-icon-pack/Misc/LockClosed.png"
+                              },
+                              {
+                                "type": "TextLabel",
+                                "name": "Text",
+                                "size": [
+                                  1,
+                                  -8,
+                                  0,
+                                  20
+                                ],
+                                "position": [
+                                  0.5,
+                                  0,
+                                  0.74,
+                                  0
+                                ],
+                                "anchor": [
+                                  0.5,
+                                  0.5
+                                ],
+                                "fill": "none",
+                                "text": "",
+                                "font": "$display",
+                                "textColor": "$white",
+                                "textSize": 14,
+                                "textScaled": true,
+                                "zindex": 9,
+                                "textAlign": "center",
+                                "textVAlign": "center",
+                                "stroke": {
+                                  "color": "$panelEdge",
+                                  "thickness": "$thin",
+                                  "transparency": 0
+                                }
+                              }
+                            ]
+                          }
+                        ],
+                        "order": 2
+                      },
+                      {
+                        "type": "TextButton",
+                        "name": "Tier3",
+                        "size": [
+                          0.25,
+                          -5,
+                          1,
+                          0
+                        ],
+                        "text": "",
+                        "fill": "$white",
+                        "corner": "$md",
+                        "clip": true,
+                        "autoButtonColor": false,
+                        "gradient": {
+                          "colors": [
+                            "$panelTop",
+                            "$panel"
+                          ],
+                          "rotation": 45
+                        },
+                        "stroke": {
+                          "color": "$panelEdge",
+                          "thickness": "$regular",
+                          "transparency": 0
+                        },
+                        "children": [
+                          {
+                            "type": "CanvasGroup",
+                            "name": "Fond",
+                            "size": [
+                              1,
+                              0,
+                              1,
+                              0
+                            ],
+                            "position": [
+                              0,
+                              0,
+                              0,
+                              0
+                            ],
+                            "fill": "none",
+                            "corner": "$md",
+                            "zindex": 1,
+                            "children": [
+                              {
+                                "type": "ImageLabel",
+                                "name": "Burst",
+                                "size": [
+                                  1.4,
+                                  0,
+                                  1.4,
+                                  0
+                                ],
+                                "position": [
+                                  0.5,
+                                  0,
+                                  0.55,
+                                  0
+                                ],
+                                "anchor": [
+                                  0.5,
+                                  0.5
+                                ],
+                                "fill": "none",
+                                "image": "rbxassetid://125970712929671",
+                                "scaleType": "fit",
+                                "imageTransparency": 0.46,
+                                "previewImage": "../../assets/ui/burst-rayons.png"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "Frame",
+                            "name": "Gloss",
+                            "size": [
+                              1,
+                              0,
+                              0.5,
+                              0
+                            ],
+                            "position": [
+                              0,
+                              0,
+                              0,
+                              0
+                            ],
+                            "fill": "$white",
+                            "corner": "$md",
+                            "zindex": 1,
+                            "gradient": {
+                              "colors": [
+                                "$white",
+                                "$white"
+                              ],
+                              "rotation": 90,
+                              "transparency": [
+                                0.86,
+                                1
+                              ]
+                            }
+                          },
+                          {
+                            "type": "Frame",
+                            "name": "Well",
+                            "size": [
+                              0.88,
+                              0,
+                              0.56,
+                              0
+                            ],
+                            "position": [
+                              0.5,
+                              0,
+                              0.4,
+                              0
+                            ],
+                            "anchor": [
+                              0.5,
+                              0.5
+                            ],
+                            "fill": "none",
+                            "zindex": 2,
+                            "children": [
+                              {
+                                "type": "TextLabel",
+                                "name": "Emoji",
+                                "size": [
+                                  1,
+                                  0,
+                                  1,
+                                  0
+                                ],
+                                "fill": "none",
+                                "text": "",
+                                "font": "$bold",
+                                "textColor": "$labelSoft",
+                                "textScaled": true,
+                                "textAlign": "center",
+                                "textVAlign": "center"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "TextLabel",
+                            "name": "Time",
+                            "size": [
+                              1,
+                              -8,
+                              0,
+                              20
+                            ],
+                            "position": [
+                              0.5,
+                              0,
+                              1,
+                              -28
+                            ],
+                            "anchor": [
+                              0.5,
+                              1
+                            ],
+                            "fill": "none",
+                            "text": "15 min",
+                            "font": "$display",
+                            "textColor": "$white",
+                            "textSize": 14,
+                            "textScaled": true,
+                            "zindex": 3,
+                            "textAlign": "center",
+                            "textVAlign": "center",
+                            "stroke": {
+                              "color": "$panelEdge",
+                              "thickness": "$thin",
+                              "transparency": 0
+                            }
+                          },
+                          {
+                            "type": "TextLabel",
+                            "name": "Rar",
+                            "size": [
+                              1,
+                              -6,
+                              0,
+                              18
+                            ],
+                            "position": [
+                              0.5,
+                              0,
+                              1,
+                              -6
+                            ],
+                            "anchor": [
+                              0.5,
+                              1
+                            ],
+                            "fill": "none",
+                            "text": "PEU COMMUN",
+                            "font": "$bold",
+                            "textColor": "$labelSoft",
+                            "textSize": 12,
+                            "textScaled": true,
+                            "zindex": 3,
+                            "textAlign": "center",
+                            "textVAlign": "center",
+                            "stroke": {
+                              "color": "$panelEdge",
+                              "thickness": "$thin",
+                              "transparency": 0
+                            }
+                          },
+                          {
+                            "type": "Frame",
+                            "name": "Lock",
+                            "size": [
+                              1,
+                              0,
+                              1,
+                              0
+                            ],
+                            "fill": "$black",
+                            "transparency": 0.5,
+                            "corner": "$md",
+                            "zindex": 7,
+                            "children": [
+                              {
+                                "type": "ImageLabel",
+                                "name": "Padlock",
+                                "size": [
+                                  0.34,
+                                  0,
+                                  0.34,
+                                  0
+                                ],
+                                "position": [
+                                  0.5,
+                                  0,
+                                  0.38,
+                                  0
+                                ],
+                                "anchor": [
+                                  0.5,
+                                  0.5
+                                ],
+                                "fill": "none",
+                                "image": "rbxassetid://17368080973",
+                                "scaleType": "fit",
+                                "zindex": 8,
+                                "previewImage": "../../assets/simulator-icon-pack/Misc/LockClosed.png"
+                              },
+                              {
+                                "type": "TextLabel",
+                                "name": "Text",
+                                "size": [
+                                  1,
+                                  -8,
+                                  0,
+                                  20
+                                ],
+                                "position": [
+                                  0.5,
+                                  0,
+                                  0.74,
+                                  0
+                                ],
+                                "anchor": [
+                                  0.5,
+                                  0.5
+                                ],
+                                "fill": "none",
+                                "text": "",
+                                "font": "$display",
+                                "textColor": "$white",
+                                "textSize": 14,
+                                "textScaled": true,
+                                "zindex": 9,
+                                "textAlign": "center",
+                                "textVAlign": "center",
+                                "stroke": {
+                                  "color": "$panelEdge",
+                                  "thickness": "$thin",
+                                  "transparency": 0
+                                }
+                              }
+                            ]
+                          }
+                        ],
+                        "order": 3
+                      },
+                      {
+                        "type": "TextButton",
+                        "name": "Tier4",
+                        "size": [
+                          0.25,
+                          -5,
+                          1,
+                          0
+                        ],
+                        "text": "",
+                        "fill": "$white",
+                        "corner": "$md",
+                        "clip": true,
+                        "autoButtonColor": false,
+                        "gradient": {
+                          "colors": [
+                            "$panelTop",
+                            "$panel"
+                          ],
+                          "rotation": 45
+                        },
+                        "stroke": {
+                          "color": "$panelEdge",
+                          "thickness": "$regular",
+                          "transparency": 0
+                        },
+                        "children": [
+                          {
+                            "type": "CanvasGroup",
+                            "name": "Fond",
+                            "size": [
+                              1,
+                              0,
+                              1,
+                              0
+                            ],
+                            "position": [
+                              0,
+                              0,
+                              0,
+                              0
+                            ],
+                            "fill": "none",
+                            "corner": "$md",
+                            "zindex": 1,
+                            "children": [
+                              {
+                                "type": "ImageLabel",
+                                "name": "Burst",
+                                "size": [
+                                  1.4,
+                                  0,
+                                  1.4,
+                                  0
+                                ],
+                                "position": [
+                                  0.5,
+                                  0,
+                                  0.55,
+                                  0
+                                ],
+                                "anchor": [
+                                  0.5,
+                                  0.5
+                                ],
+                                "fill": "none",
+                                "image": "rbxassetid://125970712929671",
+                                "scaleType": "fit",
+                                "imageTransparency": 0.46,
+                                "previewImage": "../../assets/ui/burst-rayons.png"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "Frame",
+                            "name": "Gloss",
+                            "size": [
+                              1,
+                              0,
+                              0.5,
+                              0
+                            ],
+                            "position": [
+                              0,
+                              0,
+                              0,
+                              0
+                            ],
+                            "fill": "$white",
+                            "corner": "$md",
+                            "zindex": 1,
+                            "gradient": {
+                              "colors": [
+                                "$white",
+                                "$white"
+                              ],
+                              "rotation": 90,
+                              "transparency": [
+                                0.86,
+                                1
+                              ]
+                            }
+                          },
+                          {
+                            "type": "Frame",
+                            "name": "Well",
+                            "size": [
+                              0.88,
+                              0,
+                              0.56,
+                              0
+                            ],
+                            "position": [
+                              0.5,
+                              0,
+                              0.4,
+                              0
+                            ],
+                            "anchor": [
+                              0.5,
+                              0.5
+                            ],
+                            "fill": "none",
+                            "zindex": 2,
+                            "children": [
+                              {
+                                "type": "TextLabel",
+                                "name": "Emoji",
+                                "size": [
+                                  1,
+                                  0,
+                                  1,
+                                  0
+                                ],
+                                "fill": "none",
+                                "text": "",
+                                "font": "$bold",
+                                "textColor": "$labelSoft",
+                                "textScaled": true,
+                                "textAlign": "center",
+                                "textVAlign": "center"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "TextLabel",
+                            "name": "Time",
+                            "size": [
+                              1,
+                              -8,
+                              0,
+                              20
+                            ],
+                            "position": [
+                              0.5,
+                              0,
+                              1,
+                              -28
+                            ],
+                            "anchor": [
+                              0.5,
+                              1
+                            ],
+                            "fill": "none",
+                            "text": "20 min",
+                            "font": "$display",
+                            "textColor": "$white",
+                            "textSize": 14,
+                            "textScaled": true,
+                            "zindex": 3,
+                            "textAlign": "center",
+                            "textVAlign": "center",
+                            "stroke": {
+                              "color": "$panelEdge",
+                              "thickness": "$thin",
+                              "transparency": 0
+                            }
+                          },
+                          {
+                            "type": "TextLabel",
+                            "name": "Rar",
+                            "size": [
+                              1,
+                              -6,
+                              0,
+                              18
+                            ],
+                            "position": [
+                              0.5,
+                              0,
+                              1,
+                              -6
+                            ],
+                            "anchor": [
+                              0.5,
+                              1
+                            ],
+                            "fill": "none",
+                            "text": "×3 PEU COMMUN",
+                            "font": "$bold",
+                            "textColor": "$labelSoft",
+                            "textSize": 12,
+                            "textScaled": true,
+                            "zindex": 3,
+                            "textAlign": "center",
+                            "textVAlign": "center",
+                            "stroke": {
+                              "color": "$panelEdge",
+                              "thickness": "$thin",
+                              "transparency": 0
+                            }
+                          },
+                          {
+                            "type": "Frame",
+                            "name": "Lock",
+                            "size": [
+                              1,
+                              0,
+                              1,
+                              0
+                            ],
+                            "fill": "$black",
+                            "transparency": 0.5,
+                            "corner": "$md",
+                            "zindex": 7,
+                            "children": [
+                              {
+                                "type": "ImageLabel",
+                                "name": "Padlock",
+                                "size": [
+                                  0.34,
+                                  0,
+                                  0.34,
+                                  0
+                                ],
+                                "position": [
+                                  0.5,
+                                  0,
+                                  0.38,
+                                  0
+                                ],
+                                "anchor": [
+                                  0.5,
+                                  0.5
+                                ],
+                                "fill": "none",
+                                "image": "rbxassetid://17368080973",
+                                "scaleType": "fit",
+                                "zindex": 8,
+                                "previewImage": "../../assets/simulator-icon-pack/Misc/LockClosed.png"
+                              },
+                              {
+                                "type": "TextLabel",
+                                "name": "Text",
+                                "size": [
+                                  1,
+                                  -8,
+                                  0,
+                                  20
+                                ],
+                                "position": [
+                                  0.5,
+                                  0,
+                                  0.74,
+                                  0
+                                ],
+                                "anchor": [
+                                  0.5,
+                                  0.5
+                                ],
+                                "fill": "none",
+                                "text": "",
+                                "font": "$display",
+                                "textColor": "$white",
+                                "textSize": 14,
+                                "textScaled": true,
+                                "zindex": 9,
+                                "textAlign": "center",
+                                "textVAlign": "center",
+                                "stroke": {
+                                  "color": "$panelEdge",
+                                  "thickness": "$thin",
+                                  "transparency": 0
+                                }
+                              }
+                            ]
+                          }
+                        ],
+                        "order": 4
+                      }
+                    ]
+                  },
+                  {
+                    "type": "Frame",
+                    "name": "Row2",
+                    "size": [
+                      1,
+                      0,
+                      0.5,
+                      -5
+                    ],
+                    "position": [
+                      0,
+                      0,
+                      0.5,
+                      5
+                    ],
+                    "anchor": [
+                      0,
+                      0
+                    ],
+                    "fill": "none",
+                    "layout": {
+                      "type": "list",
+                      "direction": "horizontal",
+                      "padding": "$xs",
+                      "align": "left",
+                      "vAlign": "center"
+                    },
+                    "children": [
+                      {
+                        "type": "TextButton",
+                        "name": "Tier5",
+                        "size": [
+                          0.25,
+                          -5,
+                          1,
+                          0
+                        ],
+                        "text": "",
+                        "fill": "$white",
+                        "corner": "$md",
+                        "clip": true,
+                        "autoButtonColor": false,
+                        "gradient": {
+                          "colors": [
+                            "$panelTop",
+                            "$panel"
+                          ],
+                          "rotation": 45
+                        },
+                        "stroke": {
+                          "color": "$panelEdge",
+                          "thickness": "$regular",
+                          "transparency": 0
+                        },
+                        "children": [
+                          {
+                            "type": "CanvasGroup",
+                            "name": "Fond",
+                            "size": [
+                              1,
+                              0,
+                              1,
+                              0
+                            ],
+                            "position": [
+                              0,
+                              0,
+                              0,
+                              0
+                            ],
+                            "fill": "none",
+                            "corner": "$md",
+                            "zindex": 1,
+                            "children": [
+                              {
+                                "type": "ImageLabel",
+                                "name": "Burst",
+                                "size": [
+                                  1.4,
+                                  0,
+                                  1.4,
+                                  0
+                                ],
+                                "position": [
+                                  0.5,
+                                  0,
+                                  0.55,
+                                  0
+                                ],
+                                "anchor": [
+                                  0.5,
+                                  0.5
+                                ],
+                                "fill": "none",
+                                "image": "rbxassetid://125970712929671",
+                                "scaleType": "fit",
+                                "imageTransparency": 0.46,
+                                "previewImage": "../../assets/ui/burst-rayons.png"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "Frame",
+                            "name": "Gloss",
+                            "size": [
+                              1,
+                              0,
+                              0.5,
+                              0
+                            ],
+                            "position": [
+                              0,
+                              0,
+                              0,
+                              0
+                            ],
+                            "fill": "$white",
+                            "corner": "$md",
+                            "zindex": 1,
+                            "gradient": {
+                              "colors": [
+                                "$white",
+                                "$white"
+                              ],
+                              "rotation": 90,
+                              "transparency": [
+                                0.86,
+                                1
+                              ]
+                            }
+                          },
+                          {
+                            "type": "Frame",
+                            "name": "Well",
+                            "size": [
+                              0.88,
+                              0,
+                              0.56,
+                              0
+                            ],
+                            "position": [
+                              0.5,
+                              0,
+                              0.4,
+                              0
+                            ],
+                            "anchor": [
+                              0.5,
+                              0.5
+                            ],
+                            "fill": "none",
+                            "zindex": 2,
+                            "children": [
+                              {
+                                "type": "TextLabel",
+                                "name": "Emoji",
+                                "size": [
+                                  1,
+                                  0,
+                                  1,
+                                  0
+                                ],
+                                "fill": "none",
+                                "text": "",
+                                "font": "$bold",
+                                "textColor": "$labelSoft",
+                                "textScaled": true,
+                                "textAlign": "center",
+                                "textVAlign": "center"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "TextLabel",
+                            "name": "Time",
+                            "size": [
+                              1,
+                              -8,
+                              0,
+                              20
+                            ],
+                            "position": [
+                              0.5,
+                              0,
+                              1,
+                              -28
+                            ],
+                            "anchor": [
+                              0.5,
+                              1
+                            ],
+                            "fill": "none",
+                            "text": "30 min",
+                            "font": "$display",
+                            "textColor": "$white",
+                            "textSize": 14,
+                            "textScaled": true,
+                            "zindex": 3,
+                            "textAlign": "center",
+                            "textVAlign": "center",
+                            "stroke": {
+                              "color": "$panelEdge",
+                              "thickness": "$thin",
+                              "transparency": 0
+                            }
+                          },
+                          {
+                            "type": "TextLabel",
+                            "name": "Rar",
+                            "size": [
+                              1,
+                              -6,
+                              0,
+                              18
+                            ],
+                            "position": [
+                              0.5,
+                              0,
+                              1,
+                              -6
+                            ],
+                            "anchor": [
+                              0.5,
+                              1
+                            ],
+                            "fill": "none",
+                            "text": "RARE",
+                            "font": "$bold",
+                            "textColor": "$labelSoft",
+                            "textSize": 12,
+                            "textScaled": true,
+                            "zindex": 3,
+                            "textAlign": "center",
+                            "textVAlign": "center",
+                            "stroke": {
+                              "color": "$panelEdge",
+                              "thickness": "$thin",
+                              "transparency": 0
+                            }
+                          },
+                          {
+                            "type": "Frame",
+                            "name": "Lock",
+                            "size": [
+                              1,
+                              0,
+                              1,
+                              0
+                            ],
+                            "fill": "$black",
+                            "transparency": 0.5,
+                            "corner": "$md",
+                            "zindex": 7,
+                            "children": [
+                              {
+                                "type": "ImageLabel",
+                                "name": "Padlock",
+                                "size": [
+                                  0.34,
+                                  0,
+                                  0.34,
+                                  0
+                                ],
+                                "position": [
+                                  0.5,
+                                  0,
+                                  0.38,
+                                  0
+                                ],
+                                "anchor": [
+                                  0.5,
+                                  0.5
+                                ],
+                                "fill": "none",
+                                "image": "rbxassetid://17368080973",
+                                "scaleType": "fit",
+                                "zindex": 8,
+                                "previewImage": "../../assets/simulator-icon-pack/Misc/LockClosed.png"
+                              },
+                              {
+                                "type": "TextLabel",
+                                "name": "Text",
+                                "size": [
+                                  1,
+                                  -8,
+                                  0,
+                                  20
+                                ],
+                                "position": [
+                                  0.5,
+                                  0,
+                                  0.74,
+                                  0
+                                ],
+                                "anchor": [
+                                  0.5,
+                                  0.5
+                                ],
+                                "fill": "none",
+                                "text": "",
+                                "font": "$display",
+                                "textColor": "$white",
+                                "textSize": 14,
+                                "textScaled": true,
+                                "zindex": 9,
+                                "textAlign": "center",
+                                "textVAlign": "center",
+                                "stroke": {
+                                  "color": "$panelEdge",
+                                  "thickness": "$thin",
+                                  "transparency": 0
+                                }
+                              }
+                            ]
+                          }
+                        ],
+                        "order": 1
+                      },
+                      {
+                        "type": "TextButton",
+                        "name": "Tier6",
+                        "size": [
+                          0.25,
+                          -5,
+                          1,
+                          0
+                        ],
+                        "text": "",
+                        "fill": "$white",
+                        "corner": "$md",
+                        "clip": true,
+                        "autoButtonColor": false,
+                        "gradient": {
+                          "colors": [
+                            "$panelTop",
+                            "$panel"
+                          ],
+                          "rotation": 45
+                        },
+                        "stroke": {
+                          "color": "$panelEdge",
+                          "thickness": "$regular",
+                          "transparency": 0
+                        },
+                        "children": [
+                          {
+                            "type": "CanvasGroup",
+                            "name": "Fond",
+                            "size": [
+                              1,
+                              0,
+                              1,
+                              0
+                            ],
+                            "position": [
+                              0,
+                              0,
+                              0,
+                              0
+                            ],
+                            "fill": "none",
+                            "corner": "$md",
+                            "zindex": 1,
+                            "children": [
+                              {
+                                "type": "ImageLabel",
+                                "name": "Burst",
+                                "size": [
+                                  1.4,
+                                  0,
+                                  1.4,
+                                  0
+                                ],
+                                "position": [
+                                  0.5,
+                                  0,
+                                  0.55,
+                                  0
+                                ],
+                                "anchor": [
+                                  0.5,
+                                  0.5
+                                ],
+                                "fill": "none",
+                                "image": "rbxassetid://125970712929671",
+                                "scaleType": "fit",
+                                "imageTransparency": 0.46,
+                                "previewImage": "../../assets/ui/burst-rayons.png"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "Frame",
+                            "name": "Gloss",
+                            "size": [
+                              1,
+                              0,
+                              0.5,
+                              0
+                            ],
+                            "position": [
+                              0,
+                              0,
+                              0,
+                              0
+                            ],
+                            "fill": "$white",
+                            "corner": "$md",
+                            "zindex": 1,
+                            "gradient": {
+                              "colors": [
+                                "$white",
+                                "$white"
+                              ],
+                              "rotation": 90,
+                              "transparency": [
+                                0.86,
+                                1
+                              ]
+                            }
+                          },
+                          {
+                            "type": "Frame",
+                            "name": "Well",
+                            "size": [
+                              0.88,
+                              0,
+                              0.56,
+                              0
+                            ],
+                            "position": [
+                              0.5,
+                              0,
+                              0.4,
+                              0
+                            ],
+                            "anchor": [
+                              0.5,
+                              0.5
+                            ],
+                            "fill": "none",
+                            "zindex": 2,
+                            "children": [
+                              {
+                                "type": "TextLabel",
+                                "name": "Emoji",
+                                "size": [
+                                  1,
+                                  0,
+                                  1,
+                                  0
+                                ],
+                                "fill": "none",
+                                "text": "",
+                                "font": "$bold",
+                                "textColor": "$labelSoft",
+                                "textScaled": true,
+                                "textAlign": "center",
+                                "textVAlign": "center"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "TextLabel",
+                            "name": "Time",
+                            "size": [
+                              1,
+                              -8,
+                              0,
+                              20
+                            ],
+                            "position": [
+                              0.5,
+                              0,
+                              1,
+                              -28
+                            ],
+                            "anchor": [
+                              0.5,
+                              1
+                            ],
+                            "fill": "none",
+                            "text": "45 min",
+                            "font": "$display",
+                            "textColor": "$white",
+                            "textSize": 14,
+                            "textScaled": true,
+                            "zindex": 3,
+                            "textAlign": "center",
+                            "textVAlign": "center",
+                            "stroke": {
+                              "color": "$panelEdge",
+                              "thickness": "$thin",
+                              "transparency": 0
+                            }
+                          },
+                          {
+                            "type": "TextLabel",
+                            "name": "Rar",
+                            "size": [
+                              1,
+                              -6,
+                              0,
+                              18
+                            ],
+                            "position": [
+                              0.5,
+                              0,
+                              1,
+                              -6
+                            ],
+                            "anchor": [
+                              0.5,
+                              1
+                            ],
+                            "fill": "none",
+                            "text": "×2 RARE",
+                            "font": "$bold",
+                            "textColor": "$labelSoft",
+                            "textSize": 12,
+                            "textScaled": true,
+                            "zindex": 3,
+                            "textAlign": "center",
+                            "textVAlign": "center",
+                            "stroke": {
+                              "color": "$panelEdge",
+                              "thickness": "$thin",
+                              "transparency": 0
+                            }
+                          },
+                          {
+                            "type": "Frame",
+                            "name": "Lock",
+                            "size": [
+                              1,
+                              0,
+                              1,
+                              0
+                            ],
+                            "fill": "$black",
+                            "transparency": 0.5,
+                            "corner": "$md",
+                            "zindex": 7,
+                            "children": [
+                              {
+                                "type": "ImageLabel",
+                                "name": "Padlock",
+                                "size": [
+                                  0.34,
+                                  0,
+                                  0.34,
+                                  0
+                                ],
+                                "position": [
+                                  0.5,
+                                  0,
+                                  0.38,
+                                  0
+                                ],
+                                "anchor": [
+                                  0.5,
+                                  0.5
+                                ],
+                                "fill": "none",
+                                "image": "rbxassetid://17368080973",
+                                "scaleType": "fit",
+                                "zindex": 8,
+                                "previewImage": "../../assets/simulator-icon-pack/Misc/LockClosed.png"
+                              },
+                              {
+                                "type": "TextLabel",
+                                "name": "Text",
+                                "size": [
+                                  1,
+                                  -8,
+                                  0,
+                                  20
+                                ],
+                                "position": [
+                                  0.5,
+                                  0,
+                                  0.74,
+                                  0
+                                ],
+                                "anchor": [
+                                  0.5,
+                                  0.5
+                                ],
+                                "fill": "none",
+                                "text": "",
+                                "font": "$display",
+                                "textColor": "$white",
+                                "textSize": 14,
+                                "textScaled": true,
+                                "zindex": 9,
+                                "textAlign": "center",
+                                "textVAlign": "center",
+                                "stroke": {
+                                  "color": "$panelEdge",
+                                  "thickness": "$thin",
+                                  "transparency": 0
+                                }
+                              }
+                            ]
+                          }
+                        ],
+                        "order": 2
+                      },
+                      {
+                        "type": "TextButton",
+                        "name": "Tier7",
+                        "size": [
+                          0.25,
+                          -5,
+                          1,
+                          0
+                        ],
+                        "text": "",
+                        "fill": "$white",
+                        "corner": "$md",
+                        "clip": true,
+                        "autoButtonColor": false,
+                        "gradient": {
+                          "colors": [
+                            "$panelTop",
+                            "$panel"
+                          ],
+                          "rotation": 45
+                        },
+                        "stroke": {
+                          "color": "$panelEdge",
+                          "thickness": "$regular",
+                          "transparency": 0
+                        },
+                        "children": [
+                          {
+                            "type": "CanvasGroup",
+                            "name": "Fond",
+                            "size": [
+                              1,
+                              0,
+                              1,
+                              0
+                            ],
+                            "position": [
+                              0,
+                              0,
+                              0,
+                              0
+                            ],
+                            "fill": "none",
+                            "corner": "$md",
+                            "zindex": 1,
+                            "children": [
+                              {
+                                "type": "ImageLabel",
+                                "name": "Burst",
+                                "size": [
+                                  1.4,
+                                  0,
+                                  1.4,
+                                  0
+                                ],
+                                "position": [
+                                  0.5,
+                                  0,
+                                  0.55,
+                                  0
+                                ],
+                                "anchor": [
+                                  0.5,
+                                  0.5
+                                ],
+                                "fill": "none",
+                                "image": "rbxassetid://125970712929671",
+                                "scaleType": "fit",
+                                "imageTransparency": 0.46,
+                                "previewImage": "../../assets/ui/burst-rayons.png"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "Frame",
+                            "name": "Gloss",
+                            "size": [
+                              1,
+                              0,
+                              0.5,
+                              0
+                            ],
+                            "position": [
+                              0,
+                              0,
+                              0,
+                              0
+                            ],
+                            "fill": "$white",
+                            "corner": "$md",
+                            "zindex": 1,
+                            "gradient": {
+                              "colors": [
+                                "$white",
+                                "$white"
+                              ],
+                              "rotation": 90,
+                              "transparency": [
+                                0.86,
+                                1
+                              ]
+                            }
+                          },
+                          {
+                            "type": "Frame",
+                            "name": "Well",
+                            "size": [
+                              0.88,
+                              0,
+                              0.56,
+                              0
+                            ],
+                            "position": [
+                              0.5,
+                              0,
+                              0.4,
+                              0
+                            ],
+                            "anchor": [
+                              0.5,
+                              0.5
+                            ],
+                            "fill": "none",
+                            "zindex": 2,
+                            "children": [
+                              {
+                                "type": "TextLabel",
+                                "name": "Emoji",
+                                "size": [
+                                  1,
+                                  0,
+                                  1,
+                                  0
+                                ],
+                                "fill": "none",
+                                "text": "",
+                                "font": "$bold",
+                                "textColor": "$labelSoft",
+                                "textScaled": true,
+                                "textAlign": "center",
+                                "textVAlign": "center"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "TextLabel",
+                            "name": "Time",
+                            "size": [
+                              1,
+                              -8,
+                              0,
+                              20
+                            ],
+                            "position": [
+                              0.5,
+                              0,
+                              1,
+                              -28
+                            ],
+                            "anchor": [
+                              0.5,
+                              1
+                            ],
+                            "fill": "none",
+                            "text": "60 min",
+                            "font": "$display",
+                            "textColor": "$white",
+                            "textSize": 14,
+                            "textScaled": true,
+                            "zindex": 3,
+                            "textAlign": "center",
+                            "textVAlign": "center",
+                            "stroke": {
+                              "color": "$panelEdge",
+                              "thickness": "$thin",
+                              "transparency": 0
+                            }
+                          },
+                          {
+                            "type": "TextLabel",
+                            "name": "Rar",
+                            "size": [
+                              1,
+                              -6,
+                              0,
+                              18
+                            ],
+                            "position": [
+                              0.5,
+                              0,
+                              1,
+                              -6
+                            ],
+                            "anchor": [
+                              0.5,
+                              1
+                            ],
+                            "fill": "none",
+                            "text": "ÉPIQUE",
+                            "font": "$bold",
+                            "textColor": "$labelSoft",
+                            "textSize": 12,
+                            "textScaled": true,
+                            "zindex": 3,
+                            "textAlign": "center",
+                            "textVAlign": "center",
+                            "stroke": {
+                              "color": "$panelEdge",
+                              "thickness": "$thin",
+                              "transparency": 0
+                            }
+                          },
+                          {
+                            "type": "Frame",
+                            "name": "Lock",
+                            "size": [
+                              1,
+                              0,
+                              1,
+                              0
+                            ],
+                            "fill": "$black",
+                            "transparency": 0.5,
+                            "corner": "$md",
+                            "zindex": 7,
+                            "children": [
+                              {
+                                "type": "ImageLabel",
+                                "name": "Padlock",
+                                "size": [
+                                  0.34,
+                                  0,
+                                  0.34,
+                                  0
+                                ],
+                                "position": [
+                                  0.5,
+                                  0,
+                                  0.38,
+                                  0
+                                ],
+                                "anchor": [
+                                  0.5,
+                                  0.5
+                                ],
+                                "fill": "none",
+                                "image": "rbxassetid://17368080973",
+                                "scaleType": "fit",
+                                "zindex": 8,
+                                "previewImage": "../../assets/simulator-icon-pack/Misc/LockClosed.png"
+                              },
+                              {
+                                "type": "TextLabel",
+                                "name": "Text",
+                                "size": [
+                                  1,
+                                  -8,
+                                  0,
+                                  20
+                                ],
+                                "position": [
+                                  0.5,
+                                  0,
+                                  0.74,
+                                  0
+                                ],
+                                "anchor": [
+                                  0.5,
+                                  0.5
+                                ],
+                                "fill": "none",
+                                "text": "",
+                                "font": "$display",
+                                "textColor": "$white",
+                                "textSize": 14,
+                                "textScaled": true,
+                                "zindex": 9,
+                                "textAlign": "center",
+                                "textVAlign": "center",
+                                "stroke": {
+                                  "color": "$panelEdge",
+                                  "thickness": "$thin",
+                                  "transparency": 0
+                                }
+                              }
+                            ]
+                          }
+                        ],
+                        "order": 3
+                      },
+                      {
+                        "type": "TextButton",
+                        "name": "Tier8",
+                        "size": [
+                          0.25,
+                          -5,
+                          1,
+                          0
+                        ],
+                        "text": "",
+                        "fill": "$white",
+                        "corner": "$md",
+                        "clip": true,
+                        "autoButtonColor": false,
+                        "gradient": {
+                          "colors": [
+                            "$panelTop",
+                            "$panel"
+                          ],
+                          "rotation": 45
+                        },
+                        "stroke": {
+                          "color": "$panelEdge",
+                          "thickness": "$regular",
+                          "transparency": 0
+                        },
+                        "children": [
+                          {
+                            "type": "CanvasGroup",
+                            "name": "Fond",
+                            "size": [
+                              1,
+                              0,
+                              1,
+                              0
+                            ],
+                            "position": [
+                              0,
+                              0,
+                              0,
+                              0
+                            ],
+                            "fill": "none",
+                            "corner": "$md",
+                            "zindex": 1,
+                            "children": [
+                              {
+                                "type": "ImageLabel",
+                                "name": "Burst",
+                                "size": [
+                                  1.4,
+                                  0,
+                                  1.4,
+                                  0
+                                ],
+                                "position": [
+                                  0.5,
+                                  0,
+                                  0.55,
+                                  0
+                                ],
+                                "anchor": [
+                                  0.5,
+                                  0.5
+                                ],
+                                "fill": "none",
+                                "image": "rbxassetid://125970712929671",
+                                "scaleType": "fit",
+                                "imageTransparency": 0.46,
+                                "previewImage": "../../assets/ui/burst-rayons.png"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "Frame",
+                            "name": "Gloss",
+                            "size": [
+                              1,
+                              0,
+                              0.5,
+                              0
+                            ],
+                            "position": [
+                              0,
+                              0,
+                              0,
+                              0
+                            ],
+                            "fill": "$white",
+                            "corner": "$md",
+                            "zindex": 1,
+                            "gradient": {
+                              "colors": [
+                                "$white",
+                                "$white"
+                              ],
+                              "rotation": 90,
+                              "transparency": [
+                                0.86,
+                                1
+                              ]
+                            }
+                          },
+                          {
+                            "type": "Frame",
+                            "name": "Well",
+                            "size": [
+                              0.88,
+                              0,
+                              0.56,
+                              0
+                            ],
+                            "position": [
+                              0.5,
+                              0,
+                              0.4,
+                              0
+                            ],
+                            "anchor": [
+                              0.5,
+                              0.5
+                            ],
+                            "fill": "none",
+                            "zindex": 2,
+                            "children": [
+                              {
+                                "type": "TextLabel",
+                                "name": "Emoji",
+                                "size": [
+                                  1,
+                                  0,
+                                  1,
+                                  0
+                                ],
+                                "fill": "none",
+                                "text": "",
+                                "font": "$bold",
+                                "textColor": "$labelSoft",
+                                "textScaled": true,
+                                "textAlign": "center",
+                                "textVAlign": "center"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "TextLabel",
+                            "name": "Time",
+                            "size": [
+                              1,
+                              -8,
+                              0,
+                              20
+                            ],
+                            "position": [
+                              0.5,
+                              0,
+                              1,
+                              -28
+                            ],
+                            "anchor": [
+                              0.5,
+                              1
+                            ],
+                            "fill": "none",
+                            "text": "90 min",
+                            "font": "$display",
+                            "textColor": "$white",
+                            "textSize": 14,
+                            "textScaled": true,
+                            "zindex": 3,
+                            "textAlign": "center",
+                            "textVAlign": "center",
+                            "stroke": {
+                              "color": "$panelEdge",
+                              "thickness": "$thin",
+                              "transparency": 0
+                            }
+                          },
+                          {
+                            "type": "TextLabel",
+                            "name": "Rar",
+                            "size": [
+                              1,
+                              -6,
+                              0,
+                              18
+                            ],
+                            "position": [
+                              0.5,
+                              0,
+                              1,
+                              -6
+                            ],
+                            "anchor": [
+                              0.5,
+                              1
+                            ],
+                            "fill": "none",
+                            "text": "×2 ÉPIQUE",
+                            "font": "$bold",
+                            "textColor": "$labelSoft",
+                            "textSize": 12,
+                            "textScaled": true,
+                            "zindex": 3,
+                            "textAlign": "center",
+                            "textVAlign": "center",
+                            "stroke": {
+                              "color": "$panelEdge",
+                              "thickness": "$thin",
+                              "transparency": 0
+                            }
+                          },
+                          {
+                            "type": "Frame",
+                            "name": "Lock",
+                            "size": [
+                              1,
+                              0,
+                              1,
+                              0
+                            ],
+                            "fill": "$black",
+                            "transparency": 0.5,
+                            "corner": "$md",
+                            "zindex": 7,
+                            "children": [
+                              {
+                                "type": "ImageLabel",
+                                "name": "Padlock",
+                                "size": [
+                                  0.34,
+                                  0,
+                                  0.34,
+                                  0
+                                ],
+                                "position": [
+                                  0.5,
+                                  0,
+                                  0.38,
+                                  0
+                                ],
+                                "anchor": [
+                                  0.5,
+                                  0.5
+                                ],
+                                "fill": "none",
+                                "image": "rbxassetid://17368080973",
+                                "scaleType": "fit",
+                                "zindex": 8,
+                                "previewImage": "../../assets/simulator-icon-pack/Misc/LockClosed.png"
+                              },
+                              {
+                                "type": "TextLabel",
+                                "name": "Text",
+                                "size": [
+                                  1,
+                                  -8,
+                                  0,
+                                  20
+                                ],
+                                "position": [
+                                  0.5,
+                                  0,
+                                  0.74,
+                                  0
+                                ],
+                                "anchor": [
+                                  0.5,
+                                  0.5
+                                ],
+                                "fill": "none",
+                                "text": "",
+                                "font": "$display",
+                                "textColor": "$white",
+                                "textSize": 14,
+                                "textScaled": true,
+                                "zindex": 9,
+                                "textAlign": "center",
+                                "textVAlign": "center",
+                                "stroke": {
+                                  "color": "$panelEdge",
+                                  "thickness": "$thin",
+                                  "transparency": 0
+                                }
+                              }
+                            ]
+                          }
+                        ],
+                        "order": 4
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "Frame",
+                "name": "Jackpot",
+                "size": [
+                  0.24,
+                  0,
+                  1,
+                  0
+                ],
+                "position": [
+                  1,
+                  0,
+                  0,
+                  0
+                ],
+                "anchor": [
+                  1,
+                  0
+                ],
+                "fill": "none",
+                "variants": {
+                  "portrait": {
+                    "size": [
+                      1,
+                      0,
+                      0.32,
+                      -8
+                    ],
+                    "position": [
+                      0.5,
+                      0,
+                      1,
+                      0
+                    ],
+                    "anchor": [
+                      0.5,
+                      1
+                    ]
+                  }
+                },
+                "children": [
+                  {
+                    "type": "TextButton",
+                    "name": "Tier9",
+                    "size": [
+                      1,
+                      0,
+                      1,
+                      0
+                    ],
+                    "text": "",
+                    "fill": "$white",
+                    "corner": "$md",
+                    "clip": true,
+                    "autoButtonColor": false,
+                    "gradient": {
+                      "colors": [
+                        "$panelTop",
+                        "$panel"
+                      ],
+                      "rotation": 45
+                    },
+                    "stroke": {
+                      "color": "$panelEdge",
+                      "thickness": "$regular",
+                      "transparency": 0
+                    },
+                    "children": [
+                      {
+                        "type": "CanvasGroup",
+                        "name": "Fond",
+                        "size": [
+                          1,
+                          0,
+                          1,
+                          0
+                        ],
+                        "position": [
+                          0,
+                          0,
+                          0,
+                          0
+                        ],
+                        "fill": "none",
+                        "corner": "$md",
+                        "zindex": 1,
+                        "children": [
+                          {
+                            "type": "ImageLabel",
+                            "name": "Burst",
+                            "size": [
+                              1.75,
+                              0,
+                              1.75,
+                              0
+                            ],
+                            "position": [
+                              0.5,
+                              0,
+                              0.5,
+                              0
+                            ],
+                            "anchor": [
+                              0.5,
+                              0.5
+                            ],
+                            "fill": "none",
+                            "image": "rbxassetid://125970712929671",
+                            "scaleType": "fit",
+                            "imageTransparency": 0.46,
+                            "previewImage": "../../assets/ui/burst-rayons.png"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "Frame",
+                        "name": "Gloss",
+                        "size": [
+                          1,
+                          0,
+                          0.5,
+                          0
+                        ],
+                        "position": [
+                          0,
+                          0,
+                          0,
+                          0
+                        ],
+                        "fill": "$white",
+                        "corner": "$md",
+                        "zindex": 1,
+                        "gradient": {
+                          "colors": [
+                            "$white",
+                            "$white"
+                          ],
+                          "rotation": 90,
+                          "transparency": [
+                            0.86,
+                            1
+                          ]
+                        }
+                      },
+                      {
+                        "type": "Frame",
+                        "name": "Well",
+                        "size": [
+                          0.8,
+                          0,
+                          0.6,
+                          0
+                        ],
+                        "position": [
+                          0.5,
+                          0,
+                          0.44,
+                          0
+                        ],
+                        "anchor": [
+                          0.5,
+                          0.5
+                        ],
+                        "fill": "none",
+                        "zindex": 2,
+                        "children": [
+                          {
+                            "type": "TextLabel",
+                            "name": "Emoji",
+                            "size": [
+                              1,
+                              0,
+                              1,
+                              0
+                            ],
+                            "fill": "none",
+                            "text": "",
+                            "font": "$bold",
+                            "textColor": "$labelSoft",
+                            "textScaled": true,
+                            "textAlign": "center",
+                            "textVAlign": "center"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "TextLabel",
+                        "name": "Time",
+                        "size": [
+                          1,
+                          -8,
+                          0,
+                          20
+                        ],
+                        "position": [
+                          0.5,
+                          0,
+                          1,
+                          -28
+                        ],
+                        "anchor": [
+                          0.5,
+                          1
+                        ],
+                        "fill": "none",
+                        "text": "120 min",
+                        "font": "$display",
+                        "textColor": "$white",
+                        "textSize": 18,
+                        "textScaled": false,
+                        "zindex": 3,
+                        "textAlign": "center",
+                        "textVAlign": "center",
+                        "stroke": {
+                          "color": "$panelEdge",
+                          "thickness": "$thin",
+                          "transparency": 0
+                        }
+                      },
+                      {
+                        "type": "TextLabel",
+                        "name": "Rar",
+                        "size": [
+                          1,
+                          -6,
+                          0,
+                          18
+                        ],
+                        "position": [
+                          0.5,
+                          0,
+                          1,
+                          -6
+                        ],
+                        "anchor": [
+                          0.5,
+                          1
+                        ],
+                        "fill": "none",
+                        "text": "LÉGENDAIRE + ASTRAL",
+                        "font": "$bold",
+                        "textColor": "$labelSoft",
+                        "textSize": 12,
+                        "textScaled": true,
+                        "zindex": 3,
+                        "textAlign": "center",
+                        "textVAlign": "center",
+                        "stroke": {
+                          "color": "$panelEdge",
+                          "thickness": "$thin",
+                          "transparency": 0
+                        }
+                      },
+                      {
+                        "type": "Frame",
+                        "name": "Lock",
+                        "size": [
+                          1,
+                          0,
+                          1,
+                          0
+                        ],
+                        "fill": "$black",
+                        "transparency": 0.5,
+                        "corner": "$md",
+                        "zindex": 7,
+                        "children": [
+                          {
+                            "type": "ImageLabel",
+                            "name": "Padlock",
+                            "size": [
+                              0.34,
+                              0,
+                              0.34,
+                              0
+                            ],
+                            "position": [
+                              0.5,
+                              0,
+                              0.38,
+                              0
+                            ],
+                            "anchor": [
+                              0.5,
+                              0.5
+                            ],
+                            "fill": "none",
+                            "image": "rbxassetid://17368080973",
+                            "scaleType": "fit",
+                            "zindex": 8,
+                            "previewImage": "../../assets/simulator-icon-pack/Misc/LockClosed.png"
+                          },
+                          {
+                            "type": "TextLabel",
+                            "name": "Text",
+                            "size": [
+                              1,
+                              -8,
+                              0,
+                              20
+                            ],
+                            "position": [
+                              0.5,
+                              0,
+                              0.74,
+                              0
+                            ],
+                            "anchor": [
+                              0.5,
+                              0.5
+                            ],
+                            "fill": "none",
+                            "text": "",
+                            "font": "$display",
+                            "textColor": "$white",
+                            "textSize": 14,
+                            "textScaled": true,
+                            "zindex": 9,
+                            "textAlign": "center",
+                            "textVAlign": "center",
+                            "stroke": {
+                              "color": "$panelEdge",
+                              "thickness": "$thin",
+                              "transparency": 0
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "TextLabel",
+            "name": "Hint",
+            "size": [
+              1,
+              -40,
+              0,
+              30
+            ],
+            "position": [
+              0.5,
+              0,
+              1,
+              -12
+            ],
+            "anchor": [
+              0.5,
+              1
+            ],
+            "visible": false,
+            "fill": "none",
+            "text": "Reste en jeu pour débloquer le palier suivant.",
+            "font": "$bold",
+            "textColor": "$labelSoft",
+            "textSize": 14,
+            "textAlign": "center",
+            "textVAlign": "center",
+            "_note": "INVISIBLE et non supprimé : le contrôleur fait `window:WaitForChild(\"Hint\")` SANS timeout — enlever le nœud le laisse en attente infinie et l'écran ne se câble jamais. Retiré de l'affichage le 19/08. CE QU'ON PERD : c'était aussi l'accusé de réception d'une récompense réclamée (« 2 œufs Épique dans ton sac ! »). Le joueur n'a plus de retour écrit sur ce qu'il vient de recevoir."
+          }
+        ]
+      }
+    ]
+  }
+}
