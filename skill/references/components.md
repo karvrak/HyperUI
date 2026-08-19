@@ -15,12 +15,19 @@ ui.json.
    du panneau. **Deux niveaux de fond maximum** entre l'ecran et un element
    (panneau → carte/rangee, c'est tout). Une liste d'objets a droit a ses cartes
    — ce qui est interdit, c'est le cadre autour du groupe de cartes.
-2. **Un texte n'a jamais de fond a lui.** Titre, valeur, etiquette : police
-   `$display`/`$black` (Luckiest Guy), `textColor $white`, `stroke $panelEdge`
-   (`$thin` en petit, `$chunky` en titre). C'est le contour qui detache le texte
-   du decor. **Luckiest Guy n'a pas de minuscules** : ecrire ces textes en
-   MAJUSCULES ; pour un texte mixte lisible (hints), `$bold`/`$medium` (Gotham),
-   petit, sans contour.
+2. **REGLE_TEXTE — tout texte est BLANC et contoure, jamais de fond a lui.**
+   Police `$display` (Luckiest Guy), `textColor $white`, et un `stroke` de la
+   **teinte foncee de ce qu'il recouvre** : `$panelEdge` (noir) pour les titres
+   qui portent l'ecran, `$surfaceEdge` (vert fonce) pour valeurs et titres de
+   section poses sur le panneau, `$goldStroke` sur or, `$btnNeutralStroke` sur
+   vert neutre, `$dangerStroke` sur rouge, `$discordStroke` sur bleu. Epaisseur :
+   `$thin` en petit, `$regular` en courant, `$chunky` en titre. Plus jamais
+   d'encre sombre (`$goldInk`) ni de Gotham fin sans contour : illisible sur le
+   degrade. Sur un noeud REMPLI (bouton, onglet), `stroke` devient un Border —
+   le contour du texte passe par un TextLabel enfant `Txt` en `fill: none`.
+   **Luckiest Guy n'a pas de minuscules** : ecrire ces textes en MAJUSCULES.
+   Les sous-textes d'explication (hints de reglage) sont **retires** de la base
+   pour l'instant — on trouvera une autre forme si le besoin revient.
 3. **REGLE_DEGRADE** — tout noeud qui porte un `gradient` a `fill: "$white"`.
    Roblox multiplie le UIGradient par le fond ; un fond colore sort sombre et
    sature. (Detail dans `theme.json > _recettes.REGLE_DEGRADE`.)
@@ -245,60 +252,81 @@ bloc > `MuteBtn`.
 
 ## Bouton
 
-Fond blanc + degrade de couleur (REGLE_DEGRADE) + contour + texte Luckiest Guy.
-Pas d'ombre. Variantes : or (primaire), `$btnNeutral` (secondaire), `$danger`
-(destructif), `$discord`.
+Fond blanc + degrade de couleur (REGLE_DEGRADE) + contour de **SA teinte
+foncee** (jamais `$panelEdge` : le noir est reserve au panneau). Le texte vit
+dans un TextLabel enfant `Txt` (REGLE_TEXTE : un `stroke` sur le bouton
+lui-meme serait un Border, pas un contour de glyphes) : `$display` 16, blanc,
+contour assorti au bouton. Variantes : or (primaire), `$btnNeutral`
+(secondaire), `$danger` (destructif), `$discord`.
 
 ```json
 { "type": "TextButton", "name": "PrimaryBtn", "size": [0,170,0,44],
-  "fill": "$white", "corner": "$md", "text": "VALIDER", "font": "$black",
-  "textColor": "$goldInk", "textSize": 14,
+  "fill": "$white", "corner": "$md", "text": "",
   "gradient": { "colors": ["$goldBright", "$goldDeep"], "rotation": 90 },
-  "stroke": { "color": "$goldStroke", "thickness": "$regular", "transparency": 0 } }
+  "stroke": { "color": "$goldStroke", "thickness": "$regular", "transparency": 0 },
+  "children": [
+    { "type": "TextLabel", "name": "Txt", "size": [1,-8,1,0], "position": [0.5,0,0.5,0],
+      "anchor": [0.5,0.5], "fill": "none", "text": "VALIDER", "font": "$display",
+      "textColor": "$white", "textSize": 16, "textAlign": "center", "textVAlign": "center",
+      "zindex": 2, "stroke": { "color": "$goldStroke", "thickness": "$regular", "transparency": 0 } }
+  ] }
 ```
 
-(secondaire : gradient `[$btnNeutral,$btnNeutralDeep]`, texte `$label`, stroke
-`$panelEdge` ; danger : gradient `[$danger,$dangerDeep]`, texte `$white`, stroke
-`$dangerStroke`.)
+(secondaire : gradient `[$btnNeutral,$btnNeutralDeep]`, strokes bouton ET texte
+`$btnNeutralStroke` ; danger : gradient `[$danger,$dangerDeep]`, strokes
+`$dangerStroke` ; discord : gradient `[$discord,$discordDeep]`, strokes
+`$discordStroke`.)
 
 ## Onglets
+
+Meme mecanique que les boutons : texte blanc contoure dans un `Txt` enfant,
+contour de l'onglet dans sa teinte ; l'inactif se distingue par son fond en
+creux (`$well`), pas par un texte grise.
 
 ```json
 { "type": "Frame", "name": "Tabs", "size": [1,-32,0,40], "fill": "none",
   "layout": { "type": "list", "direction": "horizontal", "padding": "$xs", "align": "left", "vAlign": "center" },
   "children": [
     { "type": "TextButton", "name": "TabOn", "size": [0,150,1,0], "order": 1,
-      "fill": "$white", "corner": "$pill", "text": "ONGLET ACTIF", "font": "$bold",
-      "textColor": "$goldInk", "textSize": 13,
+      "fill": "$white", "corner": "$pill", "text": "",
       "gradient": { "colors": ["$goldBright", "$goldDeep"], "rotation": 90 },
-      "stroke": { "color": "$goldStroke", "thickness": "$thin", "transparency": 0 } },
+      "stroke": { "color": "$goldStroke", "thickness": "$thin", "transparency": 0 },
+      "children": [
+        { "type": "TextLabel", "name": "Txt", "size": [1,-8,1,0], "position": [0.5,0,0.5,0],
+          "anchor": [0.5,0.5], "fill": "none", "text": "ONGLET ACTIF", "font": "$display",
+          "textColor": "$white", "textSize": 15, "textAlign": "center", "textVAlign": "center",
+          "zindex": 2, "stroke": { "color": "$goldStroke", "thickness": "$thin", "transparency": 0 } }
+      ] },
     { "type": "TextButton", "name": "TabOff", "size": [0,150,1,0], "order": 2,
-      "fill": "$well", "corner": "$pill", "text": "ONGLET INACTIF", "font": "$bold",
-      "textColor": "$labelMuted", "textSize": 13,
-      "stroke": { "color": "$surfaceEdge", "thickness": "$thin", "transparency": 0 } }
+      "fill": "$well", "corner": "$pill", "text": "",
+      "stroke": { "color": "$surfaceEdge", "thickness": "$thin", "transparency": 0 },
+      "children": [
+        { "type": "TextLabel", "name": "Txt", "size": [1,-8,1,0], "position": [0.5,0,0.5,0],
+          "anchor": [0.5,0.5], "fill": "none", "text": "ONGLET INACTIF", "font": "$display",
+          "textColor": "$white", "textSize": 15, "textAlign": "center", "textVAlign": "center",
+          "zindex": 2, "stroke": { "color": "$surfaceEdge", "thickness": "$thin", "transparency": 0 } }
+      ] }
   ] }
 ```
 
-## Rangee sobre (reglage + interrupteur)
+## Ligne de reglage (label + interrupteur, SANS cadre)
 
-Quand l'ecran a beaucoup de reglages homogenes — mais **rien d'autre qu'elle** :
-pas de cadre autour du groupe, pas de puce encadree dedans.
+Les rangees a fond `$surface` sont **abandonnees** (19/08) : un reglage se pose
+a nu sur le panneau, label dans le meme style que MUSIQUE, controle ancre au
+bord droit. Pas de sous-texte d'explication. Le contour du switch ON est
+`$tealStroke` (sa teinte foncee, pas du noir).
 
 ```json
-{ "type": "Frame", "name": "ToggleRow", "size": [1,0,0,52],
-  "fill": "$surface", "corner": "$md",
-  "stroke": { "color": "$surfaceEdge", "thickness": "$thin", "transparency": 0 },
+{ "type": "Frame", "name": "LigneParticules", "size": [1,0,0,34], "fill": "none",
   "children": [
-    { "type": "TextLabel", "name": "Label", "size": [0.6,-16,0,18], "position": [0,16,0,9],
-      "fill": "none", "text": "Particules", "font": "$bold", "textColor": "$label",
-      "textSize": 15, "textAlign": "left", "textVAlign": "center" },
-    { "type": "TextLabel", "name": "Hint", "size": [0.6,-16,0,14], "position": [0,16,0,28],
-      "fill": "none", "text": "Explique le réglage en une ligne.", "font": "$medium",
-      "textColor": "$labelSoft", "textSize": "$micro", "textAlign": "left", "textVAlign": "center" },
-    { "type": "TextButton", "name": "Switch", "size": [0,56,0,28], "position": [1,-16,0.5,0],
+    { "type": "TextLabel", "name": "Label", "size": [1,-80,1,0], "fill": "none",
+      "text": "PARTICULES", "font": "$display", "textColor": "$white", "textSize": 21,
+      "textAlign": "left", "textVAlign": "center",
+      "stroke": { "color": "$panelEdge", "thickness": "$regular", "transparency": 0 } },
+    { "type": "TextButton", "name": "Switch", "size": [0,56,0,28], "position": [1,0,0.5,0],
       "anchor": [1,0.5], "fill": "$white", "corner": "$pill", "text": "",
       "gradient": { "colors": ["$tealBright", "$tealDeep"], "rotation": 90 },
-      "stroke": { "color": "$panelEdge", "thickness": "$regular", "transparency": 0 },
+      "stroke": { "color": "$tealStroke", "thickness": "$thin", "transparency": 0 },
       "children": [
         { "type": "Frame", "name": "Knob", "size": [0,22,0,22], "position": [1,-14,0.5,0],
           "anchor": [0.5,0.5], "fill": "$white", "corner": "$pill" }
@@ -327,8 +355,9 @@ Un Hint que le controleur attend (`WaitForChild`) se met en `visible: false`,
 
 - **Popup modale** = Scrim invisible + Panneau (studs + titre debordant + croix
   nue) + contenu direct + Hint en bas.
-- **Parametres** = Panneau + pistes audio sans cadre + rangees sobres pour le
-  reste. (Reference : `hyperui/settings`.)
+- **Parametres** = Panneau + pistes audio sans cadre + lignes de reglage sans
+  cadre pour le reste. (Reference : `hyperui/settings`, encore sur l'ancienne
+  version a rangees — la base `hyperui/_base` fait foi.)
 - **Recompenses en grille** (quotidien, temps de jeu, passe) = Panneau + Board
   (2 rangees de cartes + carte vedette) + barre de progression si palier
   temporel + Hint. (References : `hyperui/quotidien`, `hyperui/playtime`.)

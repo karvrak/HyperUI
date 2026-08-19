@@ -4,7 +4,7 @@
   "resetOnSpawn": false,
   "displayOrder": 999,
   "enabled": false,
-  "_note": "MODÈLE DE BASE de la DA « Verdure & rivière » — ce n'est PAS un écran de jeu, c'est la planche de référence des composants communs aux 17 interfaces. On y copie/colle les blocs : panneau bois, titre débordant, croix débordante, piste audio sans cadre, onglets, onglets, rangée+curseur, rangée+interrupteur (ON et OFF), les 4 boutons, la carte de créature avec liseré de rareté, le badge de monnaie, les puces de rareté, la barre de progression, le texte d'aide. Toute évolution de la DA se décide ICI d'abord, puis se propage aux écrans. Les recettes (quelle pile de tokens fait un panneau, un bouton…) sont écrites dans `_recettes` de theme.json.",
+  "_note": "MODÈLE DE BASE de la DA « Verdure & rivière » — ce n'est PAS un écran de jeu, c'est la planche de référence des composants communs aux 17 interfaces. On y copie/colle les blocs : panneau bois, titre débordant, croix nue, piste audio, ligne de réglage sans cadre (label + interrupteur), les 4 boutons, la carte de créature avec liseré de rareté, le badge de monnaie, les puces de rareté, la barre de progression. Révision 19/08 : plus AUCUNE rangée à cadre ni sous-texte — tout réglage se pose à nu sur le panneau ; tous les textes sont BLANCS avec un contour de la teinte foncée de leur fond (REGLE_TEXTE de theme.json). Toute évolution de la DA se décide ICI d'abord, puis se propage aux écrans.",
   "root": {
     "type": "Frame",
     "name": "Root",
@@ -235,10 +235,7 @@
                 "order": 1,
                 "fill": "$white",
                 "corner": "$pill",
-                "text": "ONGLET ACTIF",
-                "font": "$bold",
-                "textColor": "$goldInk",
-                "textSize": 13,
+                "text": "",
                 "gradient": {
                   "colors": [
                     "$goldBright",
@@ -250,7 +247,42 @@
                   "color": "$goldStroke",
                   "thickness": "$thin",
                   "transparency": 0
-                }
+                },
+                "children": [
+                  {
+                    "type": "TextLabel",
+                    "name": "Txt",
+                    "size": [
+                      1,
+                      -8,
+                      1,
+                      0
+                    ],
+                    "position": [
+                      0.5,
+                      0,
+                      0.5,
+                      0
+                    ],
+                    "anchor": [
+                      0.5,
+                      0.5
+                    ],
+                    "fill": "none",
+                    "text": "ONGLET ACTIF",
+                    "font": "$display",
+                    "textColor": "$white",
+                    "textSize": 15,
+                    "textAlign": "center",
+                    "textVAlign": "center",
+                    "zindex": 2,
+                    "stroke": {
+                      "color": "$goldStroke",
+                      "thickness": "$thin",
+                      "transparency": 0
+                    }
+                  }
+                ]
               },
               {
                 "type": "TextButton",
@@ -264,15 +296,47 @@
                 "order": 2,
                 "fill": "$well",
                 "corner": "$pill",
-                "text": "ONGLET INACTIF",
-                "font": "$bold",
-                "textColor": "$labelMuted",
-                "textSize": 13,
+                "text": "",
                 "stroke": {
                   "color": "$surfaceEdge",
                   "thickness": "$thin",
                   "transparency": 0
-                }
+                },
+                "children": [
+                  {
+                    "type": "TextLabel",
+                    "name": "Txt",
+                    "size": [
+                      1,
+                      -8,
+                      1,
+                      0
+                    ],
+                    "position": [
+                      0.5,
+                      0,
+                      0.5,
+                      0
+                    ],
+                    "anchor": [
+                      0.5,
+                      0.5
+                    ],
+                    "fill": "none",
+                    "text": "ONGLET INACTIF",
+                    "font": "$display",
+                    "textColor": "$white",
+                    "textSize": 15,
+                    "textAlign": "center",
+                    "textVAlign": "center",
+                    "zindex": 2,
+                    "stroke": {
+                      "color": "$surfaceEdge",
+                      "thickness": "$thin",
+                      "transparency": 0
+                    }
+                  }
+                ]
               }
             ]
           },
@@ -332,12 +396,17 @@
                       20
                     ],
                     "fill": "none",
-                    "text": "PISTE AUDIO (SANS CADRE)",
-                    "font": "$black",
-                    "textColor": "$goldInk",
-                    "textSize": "$micro",
+                    "text": "PISTE AUDIO",
+                    "font": "$display",
+                    "textColor": "$white",
+                    "textSize": 15,
                     "textAlign": "left",
-                    "textVAlign": "center"
+                    "textVAlign": "center",
+                    "stroke": {
+                      "color": "$surfaceEdge",
+                      "thickness": "$regular",
+                      "transparency": 0
+                    }
                   },
                   {
                     "type": "TextLabel",
@@ -389,12 +458,12 @@
                     "fill": "none",
                     "text": "100 %",
                     "font": "$display",
-                    "textColor": "$azure",
+                    "textColor": "$white",
                     "textSize": 21,
                     "textAlign": "right",
                     "textVAlign": "center",
                     "stroke": {
-                      "color": "$panelEdge",
+                      "color": "$surfaceEdge",
                       "thickness": "$regular",
                       "transparency": 0
                     }
@@ -600,12 +669,12 @@
               },
               {
                 "type": "Frame",
-                "name": "SecCurseurs",
+                "name": "SecInterrupteurs",
                 "size": [
                   1,
                   -8,
                   0,
-                  142
+                  104
                 ],
                 "fill": "none",
                 "order": 1,
@@ -620,458 +689,56 @@
                       20
                     ],
                     "fill": "none",
-                    "text": "RANGÉE + CURSEUR",
-                    "font": "$black",
-                    "textColor": "$goldInk",
-                    "textSize": "$micro",
+                    "text": "INTERRUPTEURS (ON / OFF)",
+                    "font": "$display",
+                    "textColor": "$white",
+                    "textSize": 15,
                     "textAlign": "left",
-                    "textVAlign": "center"
+                    "textVAlign": "center",
+                    "stroke": {
+                      "color": "$surfaceEdge",
+                      "thickness": "$regular",
+                      "transparency": 0
+                    }
                   },
                   {
                     "type": "Frame",
-                    "name": "SliderRow",
+                    "name": "LigneParticules",
                     "size": [
                       1,
                       0,
                       0,
-                      52
+                      34
                     ],
                     "position": [
                       0,
                       0,
                       0,
                       28
-                    ],
-                    "fill": "$surface",
-                    "corner": "$md",
-                    "stroke": {
-                      "color": "$surfaceEdge",
-                      "thickness": "$thin",
-                      "transparency": 0
-                    },
-                    "children": [
-                      {
-                        "type": "TextLabel",
-                        "name": "Label",
-                        "size": [
-                          0,
-                          110,
-                          1,
-                          0
-                        ],
-                        "position": [
-                          0,
-                          16,
-                          0,
-                          0
-                        ],
-                        "fill": "none",
-                        "text": "Musique",
-                        "font": "$bold",
-                        "textColor": "$label",
-                        "textSize": 15,
-                        "textAlign": "left",
-                        "textVAlign": "center"
-                      },
-                      {
-                        "type": "Frame",
-                        "name": "Value",
-                        "size": [
-                          0,
-                          52,
-                          1,
-                          0
-                        ],
-                        "position": [
-                          1,
-                          -14,
-                          0.5,
-                          0
-                        ],
-                        "anchor": [
-                          1,
-                          0.5
-                        ],
-                        "fill": "none",
-                        "children": [
-                          {
-                            "type": "TextLabel",
-                            "name": "Text",
-                            "size": [
-                              1,
-                              0,
-                              1,
-                              0
-                            ],
-                            "fill": "none",
-                            "text": "72 %",
-                            "font": "$black",
-                            "textColor": "$teal",
-                            "textSize": 14,
-                            "textAlign": "right",
-                            "textVAlign": "center"
-                          }
-                        ]
-                      },
-                      {
-                        "type": "Frame",
-                        "name": "Track",
-                        "size": [
-                          1,
-                          -206,
-                          0,
-                          10
-                        ],
-                        "position": [
-                          0,
-                          130,
-                          0.5,
-                          0
-                        ],
-                        "anchor": [
-                          0,
-                          0.5
-                        ],
-                        "fill": "$well",
-                        "corner": "$pill",
-                        "stroke": {
-                          "color": "$surfaceEdge",
-                          "thickness": "$hair",
-                          "transparency": 0
-                        },
-                        "children": [
-                          {
-                            "type": "Frame",
-                            "name": "Fill",
-                            "size": [
-                              0.72,
-                              0,
-                              1,
-                              0
-                            ],
-                            "position": [
-                              0,
-                              0,
-                              0.5,
-                              0
-                            ],
-                            "anchor": [
-                              0,
-                              0.5
-                            ],
-                            "fill": "$white",
-                            "corner": "$pill",
-                            "gradient": {
-                              "colors": [
-                                "$tealBright",
-                                "$tealDeep"
-                              ],
-                              "rotation": 0
-                            }
-                          },
-                          {
-                            "type": "Frame",
-                            "name": "Knob",
-                            "size": [
-                              0,
-                              22,
-                              0,
-                              22
-                            ],
-                            "position": [
-                              0.72,
-                              0,
-                              0.5,
-                              0
-                            ],
-                            "anchor": [
-                              0.5,
-                              0.5
-                            ],
-                            "fill": "$white",
-                            "corner": "$pill",
-                            "stroke": {
-                              "color": "$tealStroke",
-                              "thickness": "$regular",
-                              "transparency": 0
-                            }
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "Frame",
-                    "name": "SliderRowMuet",
-                    "size": [
-                      1,
-                      0,
-                      0,
-                      52
-                    ],
-                    "position": [
-                      0,
-                      0,
-                      0,
-                      90
-                    ],
-                    "fill": "$surface",
-                    "corner": "$md",
-                    "stroke": {
-                      "color": "$surfaceEdge",
-                      "thickness": "$thin",
-                      "transparency": 0
-                    },
-                    "children": [
-                      {
-                        "type": "TextLabel",
-                        "name": "Label",
-                        "size": [
-                          0,
-                          110,
-                          1,
-                          0
-                        ],
-                        "position": [
-                          0,
-                          16,
-                          0,
-                          0
-                        ],
-                        "fill": "none",
-                        "text": "Effets",
-                        "font": "$bold",
-                        "textColor": "$label",
-                        "textSize": 15,
-                        "textAlign": "left",
-                        "textVAlign": "center"
-                      },
-                      {
-                        "type": "Frame",
-                        "name": "Value",
-                        "size": [
-                          0,
-                          52,
-                          1,
-                          0
-                        ],
-                        "position": [
-                          1,
-                          -14,
-                          0.5,
-                          0
-                        ],
-                        "anchor": [
-                          1,
-                          0.5
-                        ],
-                        "fill": "none",
-                        "children": [
-                          {
-                            "type": "TextLabel",
-                            "name": "Text",
-                            "size": [
-                              1,
-                              0,
-                              1,
-                              0
-                            ],
-                            "fill": "none",
-                            "text": "0 %",
-                            "font": "$black",
-                            "textColor": "$labelMuted",
-                            "textSize": 14,
-                            "textAlign": "right",
-                            "textVAlign": "center"
-                          }
-                        ]
-                      },
-                      {
-                        "type": "Frame",
-                        "name": "Track",
-                        "size": [
-                          1,
-                          -206,
-                          0,
-                          10
-                        ],
-                        "position": [
-                          0,
-                          130,
-                          0.5,
-                          0
-                        ],
-                        "anchor": [
-                          0,
-                          0.5
-                        ],
-                        "fill": "$well",
-                        "corner": "$pill",
-                        "stroke": {
-                          "color": "$surfaceEdge",
-                          "thickness": "$hair",
-                          "transparency": 0
-                        },
-                        "children": [
-                          {
-                            "type": "Frame",
-                            "name": "Fill",
-                            "size": [
-                              0,
-                              0,
-                              1,
-                              0
-                            ],
-                            "position": [
-                              0,
-                              0,
-                              0.5,
-                              0
-                            ],
-                            "anchor": [
-                              0,
-                              0.5
-                            ],
-                            "fill": "$white",
-                            "corner": "$pill",
-                            "gradient": {
-                              "colors": [
-                                "$tealBright",
-                                "$tealDeep"
-                              ],
-                              "rotation": 0
-                            }
-                          },
-                          {
-                            "type": "Frame",
-                            "name": "Knob",
-                            "size": [
-                              0,
-                              22,
-                              0,
-                              22
-                            ],
-                            "position": [
-                              0,
-                              0,
-                              0.5,
-                              0
-                            ],
-                            "anchor": [
-                              0.5,
-                              0.5
-                            ],
-                            "fill": "$white",
-                            "corner": "$pill",
-                            "stroke": {
-                              "color": "$surfaceEdge",
-                              "thickness": "$regular",
-                              "transparency": 0
-                            }
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "Frame",
-                "name": "SecInterrupteurs",
-                "size": [
-                  1,
-                  -8,
-                  0,
-                  142
-                ],
-                "fill": "none",
-                "order": 2,
-                "children": [
-                  {
-                    "type": "TextLabel",
-                    "name": "SecTitle",
-                    "size": [
-                      1,
-                      0,
-                      0,
-                      20
                     ],
                     "fill": "none",
-                    "text": "RANGÉE + INTERRUPTEUR (ON / OFF)",
-                    "font": "$black",
-                    "textColor": "$goldInk",
-                    "textSize": "$micro",
-                    "textAlign": "left",
-                    "textVAlign": "center"
-                  },
-                  {
-                    "type": "Frame",
-                    "name": "ToggleRowOn",
-                    "size": [
-                      1,
-                      0,
-                      0,
-                      52
-                    ],
-                    "position": [
-                      0,
-                      0,
-                      0,
-                      28
-                    ],
-                    "fill": "$surface",
-                    "corner": "$md",
-                    "stroke": {
-                      "color": "$surfaceEdge",
-                      "thickness": "$thin",
-                      "transparency": 0
-                    },
                     "children": [
                       {
                         "type": "TextLabel",
                         "name": "Label",
                         "size": [
-                          0.6,
-                          -16,
-                          0,
-                          18
-                        ],
-                        "position": [
-                          0,
-                          16,
-                          0,
-                          9
+                          1,
+                          -80,
+                          1,
+                          0
                         ],
                         "fill": "none",
-                        "text": "Particules",
-                        "font": "$bold",
-                        "textColor": "$label",
-                        "textSize": 15,
+                        "text": "PARTICULES",
+                        "font": "$display",
+                        "textColor": "$white",
+                        "textSize": 21,
                         "textAlign": "left",
-                        "textVAlign": "center"
-                      },
-                      {
-                        "type": "TextLabel",
-                        "name": "Hint",
-                        "size": [
-                          0.6,
-                          -16,
-                          0,
-                          14
-                        ],
-                        "position": [
-                          0,
-                          16,
-                          0,
-                          28
-                        ],
-                        "fill": "none",
-                        "text": "Explique le réglage en une ligne.",
-                        "font": "$medium",
-                        "textColor": "$labelSoft",
-                        "textSize": "$micro",
-                        "textAlign": "left",
-                        "textVAlign": "center"
+                        "textVAlign": "center",
+                        "stroke": {
+                          "color": "$panelEdge",
+                          "thickness": "$regular",
+                          "transparency": 0
+                        }
                       },
                       {
                         "type": "TextButton",
@@ -1084,7 +751,7 @@
                         ],
                         "position": [
                           1,
-                          -16,
+                          0,
                           0.5,
                           0
                         ],
@@ -1136,72 +803,42 @@
                   },
                   {
                     "type": "Frame",
-                    "name": "ToggleRowOff",
+                    "name": "LigneBasseQualite",
                     "size": [
                       1,
                       0,
                       0,
-                      52
+                      34
                     ],
                     "position": [
                       0,
                       0,
                       0,
-                      90
+                      70
                     ],
-                    "fill": "$surface",
-                    "corner": "$md",
-                    "stroke": {
-                      "color": "$surfaceEdge",
-                      "thickness": "$thin",
-                      "transparency": 0
-                    },
+                    "fill": "none",
                     "children": [
                       {
                         "type": "TextLabel",
                         "name": "Label",
                         "size": [
-                          0.6,
-                          -16,
-                          0,
-                          18
-                        ],
-                        "position": [
-                          0,
-                          16,
-                          0,
-                          9
+                          1,
+                          -80,
+                          1,
+                          0
                         ],
                         "fill": "none",
-                        "text": "Mode basse qualité",
-                        "font": "$bold",
-                        "textColor": "$label",
-                        "textSize": 15,
+                        "text": "MODE BASSE QUALITÉ",
+                        "font": "$display",
+                        "textColor": "$white",
+                        "textSize": 21,
                         "textAlign": "left",
-                        "textVAlign": "center"
-                      },
-                      {
-                        "type": "TextLabel",
-                        "name": "Hint",
-                        "size": [
-                          0.6,
-                          -16,
-                          0,
-                          14
-                        ],
-                        "position": [
-                          0,
-                          16,
-                          0,
-                          28
-                        ],
-                        "fill": "none",
-                        "text": "État OFF : piste en creux, pastille à gauche.",
-                        "font": "$medium",
-                        "textColor": "$labelSoft",
-                        "textSize": "$micro",
-                        "textAlign": "left",
-                        "textVAlign": "center"
+                        "textVAlign": "center",
+                        "stroke": {
+                          "color": "$panelEdge",
+                          "thickness": "$regular",
+                          "transparency": 0
+                        }
                       },
                       {
                         "type": "TextButton",
@@ -1214,7 +851,7 @@
                         ],
                         "position": [
                           1,
-                          -16,
+                          0,
                           0.5,
                           0
                         ],
@@ -1257,7 +894,8 @@
                       }
                     ]
                   }
-                ]
+                ],
+                "_note": "LIGNE DE RÉGLAGE SANS CADRE — les rangées à fond $surface sont abandonnées (19/08) : le label se pose à nu sur le panneau, dans le même style que MUSIQUE (Luckiest Guy blanc contouré noir), et le switch s'aligne au bord droit comme les pistes. Les sous-textes d'explication sont retirés pour l'instant (on trouvera une autre forme si le besoin revient). Le contour du switch ON est $tealStroke : SA teinte foncée, pas du noir."
               },
               {
                 "type": "Frame",
@@ -1269,7 +907,7 @@
                   76
                 ],
                 "fill": "none",
-                "order": 3,
+                "order": 2,
                 "children": [
                   {
                     "type": "TextLabel",
@@ -1282,11 +920,16 @@
                     ],
                     "fill": "none",
                     "text": "BOUTONS",
-                    "font": "$black",
-                    "textColor": "$goldInk",
-                    "textSize": "$micro",
+                    "font": "$display",
+                    "textColor": "$white",
+                    "textSize": 15,
                     "textAlign": "left",
-                    "textVAlign": "center"
+                    "textVAlign": "center",
+                    "stroke": {
+                      "color": "$surfaceEdge",
+                      "thickness": "$regular",
+                      "transparency": 0
+                    }
                   },
                   {
                     "type": "Frame",
@@ -1324,10 +967,7 @@
                         "order": 1,
                         "fill": "$white",
                         "corner": "$md",
-                        "text": "VALIDER",
-                        "font": "$black",
-                        "textColor": "$goldInk",
-                        "textSize": 14,
+                        "text": "",
                         "gradient": {
                           "colors": [
                             "$goldBright",
@@ -1339,7 +979,42 @@
                           "color": "$goldStroke",
                           "thickness": "$regular",
                           "transparency": 0
-                        }
+                        },
+                        "children": [
+                          {
+                            "type": "TextLabel",
+                            "name": "Txt",
+                            "size": [
+                              1,
+                              -8,
+                              1,
+                              0
+                            ],
+                            "position": [
+                              0.5,
+                              0,
+                              0.5,
+                              0
+                            ],
+                            "anchor": [
+                              0.5,
+                              0.5
+                            ],
+                            "fill": "none",
+                            "text": "VALIDER",
+                            "font": "$display",
+                            "textColor": "$white",
+                            "textSize": 16,
+                            "textAlign": "center",
+                            "textVAlign": "center",
+                            "zindex": 2,
+                            "stroke": {
+                              "color": "$goldStroke",
+                              "thickness": "$regular",
+                              "transparency": 0
+                            }
+                          }
+                        ]
                       },
                       {
                         "type": "TextButton",
@@ -1353,10 +1028,7 @@
                         "order": 2,
                         "fill": "$white",
                         "corner": "$md",
-                        "text": "SECONDAIRE",
-                        "font": "$black",
-                        "textColor": "$label",
-                        "textSize": 14,
+                        "text": "",
                         "gradient": {
                           "colors": [
                             "$btnNeutral",
@@ -1365,10 +1037,45 @@
                           "rotation": 90
                         },
                         "stroke": {
-                          "color": "$panelEdge",
+                          "color": "$btnNeutralStroke",
                           "thickness": "$regular",
                           "transparency": 0
-                        }
+                        },
+                        "children": [
+                          {
+                            "type": "TextLabel",
+                            "name": "Txt",
+                            "size": [
+                              1,
+                              -8,
+                              1,
+                              0
+                            ],
+                            "position": [
+                              0.5,
+                              0,
+                              0.5,
+                              0
+                            ],
+                            "anchor": [
+                              0.5,
+                              0.5
+                            ],
+                            "fill": "none",
+                            "text": "SECONDAIRE",
+                            "font": "$display",
+                            "textColor": "$white",
+                            "textSize": 16,
+                            "textAlign": "center",
+                            "textVAlign": "center",
+                            "zindex": 2,
+                            "stroke": {
+                              "color": "$btnNeutralStroke",
+                              "thickness": "$regular",
+                              "transparency": 0
+                            }
+                          }
+                        ]
                       },
                       {
                         "type": "TextButton",
@@ -1382,10 +1089,7 @@
                         "order": 3,
                         "fill": "$white",
                         "corner": "$md",
-                        "text": "SUPPRIMER",
-                        "font": "$black",
-                        "textColor": "$white",
-                        "textSize": 14,
+                        "text": "",
                         "gradient": {
                           "colors": [
                             "$danger",
@@ -1397,7 +1101,42 @@
                           "color": "$dangerStroke",
                           "thickness": "$regular",
                           "transparency": 0
-                        }
+                        },
+                        "children": [
+                          {
+                            "type": "TextLabel",
+                            "name": "Txt",
+                            "size": [
+                              1,
+                              -8,
+                              1,
+                              0
+                            ],
+                            "position": [
+                              0.5,
+                              0,
+                              0.5,
+                              0
+                            ],
+                            "anchor": [
+                              0.5,
+                              0.5
+                            ],
+                            "fill": "none",
+                            "text": "SUPPRIMER",
+                            "font": "$display",
+                            "textColor": "$white",
+                            "textSize": 16,
+                            "textAlign": "center",
+                            "textVAlign": "center",
+                            "zindex": 2,
+                            "stroke": {
+                              "color": "$dangerStroke",
+                              "thickness": "$regular",
+                              "transparency": 0
+                            }
+                          }
+                        ]
                       },
                       {
                         "type": "TextButton",
@@ -1411,10 +1150,7 @@
                         "order": 4,
                         "fill": "$white",
                         "corner": "$md",
-                        "text": "DISCORD",
-                        "font": "$black",
-                        "textColor": "$white",
-                        "textSize": 14,
+                        "text": "",
                         "gradient": {
                           "colors": [
                             "$discord",
@@ -1426,7 +1162,42 @@
                           "color": "$discordStroke",
                           "thickness": "$regular",
                           "transparency": 0
-                        }
+                        },
+                        "children": [
+                          {
+                            "type": "TextLabel",
+                            "name": "Txt",
+                            "size": [
+                              1,
+                              -8,
+                              1,
+                              0
+                            ],
+                            "position": [
+                              0.5,
+                              0,
+                              0.5,
+                              0
+                            ],
+                            "anchor": [
+                              0.5,
+                              0.5
+                            ],
+                            "fill": "none",
+                            "text": "DISCORD",
+                            "font": "$display",
+                            "textColor": "$white",
+                            "textSize": 16,
+                            "textAlign": "center",
+                            "textVAlign": "center",
+                            "zindex": 2,
+                            "stroke": {
+                              "color": "$discordStroke",
+                              "thickness": "$regular",
+                              "transparency": 0
+                            }
+                          }
+                        ]
                       }
                     ]
                   }
@@ -1442,7 +1213,7 @@
                   186
                 ],
                 "fill": "none",
-                "order": 4,
+                "order": 3,
                 "children": [
                   {
                     "type": "TextLabel",
@@ -1455,11 +1226,16 @@
                     ],
                     "fill": "none",
                     "text": "CARTE DE CRÉATURE (LISERÉ DE RARETÉ)",
-                    "font": "$black",
-                    "textColor": "$goldInk",
-                    "textSize": "$micro",
+                    "font": "$display",
+                    "textColor": "$white",
+                    "textSize": 15,
                     "textAlign": "left",
-                    "textVAlign": "center"
+                    "textVAlign": "center",
+                    "stroke": {
+                      "color": "$surfaceEdge",
+                      "thickness": "$regular",
+                      "transparency": 0
+                    }
                   },
                   {
                     "type": "Frame",
@@ -1848,7 +1624,7 @@
                   70
                 ],
                 "fill": "none",
-                "order": 5,
+                "order": 4,
                 "children": [
                   {
                     "type": "TextLabel",
@@ -1861,11 +1637,16 @@
                     ],
                     "fill": "none",
                     "text": "BADGE DE MONNAIE & PUCES DE RARETÉ",
-                    "font": "$black",
-                    "textColor": "$goldInk",
-                    "textSize": "$micro",
+                    "font": "$display",
+                    "textColor": "$white",
+                    "textSize": 15,
                     "textAlign": "left",
-                    "textVAlign": "center"
+                    "textVAlign": "center",
+                    "stroke": {
+                      "color": "$surfaceEdge",
+                      "thickness": "$regular",
+                      "transparency": 0
+                    }
                   },
                   {
                     "type": "Frame",
@@ -2174,10 +1955,10 @@
                   1,
                   -8,
                   0,
-                  78
+                  54
                 ],
                 "fill": "none",
-                "order": 6,
+                "order": 5,
                 "children": [
                   {
                     "type": "TextLabel",
@@ -2189,12 +1970,17 @@
                       20
                     ],
                     "fill": "none",
-                    "text": "BARRE DE PROGRESSION & TEXTE D'AIDE",
-                    "font": "$black",
-                    "textColor": "$goldInk",
-                    "textSize": "$micro",
+                    "text": "BARRE DE PROGRESSION",
+                    "font": "$display",
+                    "textColor": "$white",
+                    "textSize": 15,
                     "textAlign": "left",
-                    "textVAlign": "center"
+                    "textVAlign": "center",
+                    "stroke": {
+                      "color": "$surfaceEdge",
+                      "thickness": "$regular",
+                      "transparency": 0
+                    }
                   },
                   {
                     "type": "Frame",
@@ -2256,29 +2042,6 @@
                         "textVAlign": "center"
                       }
                     ]
-                  },
-                  {
-                    "type": "TextLabel",
-                    "name": "Hint",
-                    "size": [
-                      1,
-                      0,
-                      0,
-                      16
-                    ],
-                    "position": [
-                      0,
-                      0,
-                      0,
-                      54
-                    ],
-                    "fill": "none",
-                    "text": "Le texte d'aide est en chalkMuted, taille micro, jamais en gras.",
-                    "font": "$medium",
-                    "textColor": "$labelSoft",
-                    "textSize": "$micro",
-                    "textAlign": "left",
-                    "textVAlign": "center"
                   }
                 ]
               }
