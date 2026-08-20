@@ -47,7 +47,7 @@
           470
         ],
         "minSize": [
-          440,
+          300,
           340
         ],
         "position": [
@@ -650,7 +650,7 @@
                             "name": "Rar",
                             "size": [
                               1,
-                              -6,
+                              -8,
                               0,
                               18
                             ],
@@ -940,7 +940,7 @@
                             "name": "Rar",
                             "size": [
                               1,
-                              -6,
+                              -8,
                               0,
                               18
                             ],
@@ -1230,7 +1230,7 @@
                             "name": "Rar",
                             "size": [
                               1,
-                              -6,
+                              -8,
                               0,
                               18
                             ],
@@ -1246,8 +1246,8 @@
                             ],
                             "fill": "none",
                             "text": "PEU COMMUN",
-                            "font": "$bold",
-                            "textColor": "$labelSoft",
+                            "font": "$display",
+                            "textColor": "$white",
                             "textSize": 12,
                             "textScaled": true,
                             "zindex": 3,
@@ -1257,7 +1257,8 @@
                               "color": "$panelEdge",
                               "thickness": "$thin",
                               "transparency": 0
-                            }
+                            },
+                            "_note": " Etiquette courte en MAJUSCULES : Luckiest Guy, blanche, contouree (regle 2 — le Gotham sur ce registre a ete refuse deux fois en review le 19/08)."
                           },
                           {
                             "type": "Frame",
@@ -1520,7 +1521,7 @@
                             "name": "Rar",
                             "size": [
                               1,
-                              -6,
+                              -8,
                               0,
                               18
                             ],
@@ -1840,7 +1841,7 @@
                             "name": "Rar",
                             "size": [
                               1,
-                              -6,
+                              -8,
                               0,
                               18
                             ],
@@ -1856,8 +1857,8 @@
                             ],
                             "fill": "none",
                             "text": "RARE",
-                            "font": "$bold",
-                            "textColor": "$labelSoft",
+                            "font": "$display",
+                            "textColor": "$white",
                             "textSize": 12,
                             "textScaled": true,
                             "zindex": 3,
@@ -1867,7 +1868,8 @@
                               "color": "$panelEdge",
                               "thickness": "$thin",
                               "transparency": 0
-                            }
+                            },
+                            "_note": " Etiquette courte en MAJUSCULES : Luckiest Guy, blanche, contouree (regle 2 — le Gotham sur ce registre a ete refuse deux fois en review le 19/08)."
                           },
                           {
                             "type": "Frame",
@@ -2130,7 +2132,7 @@
                             "name": "Rar",
                             "size": [
                               1,
-                              -6,
+                              -8,
                               0,
                               18
                             ],
@@ -2420,7 +2422,7 @@
                             "name": "Rar",
                             "size": [
                               1,
-                              -6,
+                              -8,
                               0,
                               18
                             ],
@@ -2436,8 +2438,8 @@
                             ],
                             "fill": "none",
                             "text": "ÉPIQUE",
-                            "font": "$bold",
-                            "textColor": "$labelSoft",
+                            "font": "$display",
+                            "textColor": "$white",
                             "textSize": 12,
                             "textScaled": true,
                             "zindex": 3,
@@ -2447,7 +2449,8 @@
                               "color": "$panelEdge",
                               "thickness": "$thin",
                               "transparency": 0
-                            }
+                            },
+                            "_note": " Etiquette courte en MAJUSCULES : Luckiest Guy, blanche, contouree (regle 2 — le Gotham sur ce registre a ete refuse deux fois en review le 19/08)."
                           },
                           {
                             "type": "Frame",
@@ -2710,7 +2713,7 @@
                             "name": "Rar",
                             "size": [
                               1,
-                              -6,
+                              -8,
                               0,
                               18
                             ],
@@ -3013,13 +3016,13 @@
                           1,
                           -8,
                           0,
-                          20
+                          22
                         ],
                         "position": [
                           0.5,
                           0,
                           1,
-                          -28
+                          -27
                         ],
                         "anchor": [
                           0.5,
@@ -3045,7 +3048,7 @@
                         "name": "Rar",
                         "size": [
                           1,
-                          -6,
+                          -8,
                           0,
                           18
                         ],
@@ -3061,8 +3064,8 @@
                         ],
                         "fill": "none",
                         "text": "LÉGENDAIRE + ASTRAL",
-                        "font": "$bold",
-                        "textColor": "$labelSoft",
+                        "font": "$display",
+                        "textColor": "$white",
                         "textSize": 12,
                         "textScaled": true,
                         "zindex": 3,
@@ -3072,7 +3075,8 @@
                           "color": "$panelEdge",
                           "thickness": "$thin",
                           "transparency": 0
-                        }
+                        },
+                        "_note": " Etiquette courte en MAJUSCULES : Luckiest Guy, blanche, contouree (regle 2 — le Gotham sur ce registre a ete refuse deux fois en review le 19/08)."
                       },
                       {
                         "type": "Frame",
@@ -3184,7 +3188,8 @@
             "textVAlign": "center",
             "_note": "INVISIBLE et non supprimé : le contrôleur fait `window:WaitForChild(\"Hint\")` SANS timeout — enlever le nœud le laisse en attente infinie et l'écran ne se câble jamais. Retiré de l'affichage le 19/08. CE QU'ON PERD : c'était aussi l'accusé de réception d'une récompense réclamée (« 2 œufs Épique dans ton sac ! »). Le joueur n'a plus de retour écrit sur ce qu'il vient de recevoir."
           }
-        ]
+        ],
+        "_note": " minSize.X = 300 et jamais 420 : un telephone portrait fait 414 px de large, une contrainte plus large pousse la fenetre HORS de l'ecran et ECRASE la marge du variant `portrait` — la croix nue, centree sur le coin, ressort alors a moitie de l'ecran (constate en capture le 20/08)."
       }
     ]
   }

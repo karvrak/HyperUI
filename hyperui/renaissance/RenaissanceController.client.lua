@@ -48,6 +48,16 @@ local AZUR       = Color3.fromRGB(86, 170, 242)
 local AZUR_FONCE = Color3.fromRGB(36, 108, 190)
 local CREUX      = Color3.fromRGB(116, 44, 82)    -- well (override rose) : fond d'un élément éteint
 local CREUX_BAS  = Color3.fromRGB(96, 34, 66)
+-- REGLE_TEXTE : le contour d'un texte est la teinte FONCÉE de ce qu'il recouvre.
+-- Ces trois-là servent aux chiffres des boutons d'achat de l'AUTEL, qui changent
+-- de couleur avec l'état du talent.
+local VERT_CONTOUR  = Color3.fromRGB(16, 92, 62)   -- incomeStroke
+local OR_CONTOUR    = Color3.fromRGB(140, 88, 24)  -- goldStroke
+local CREUX_CONTOUR = Color3.fromRGB(58, 16, 40)
+-- REGLE_SELECTEUR : l'onglet actif se peint dans la teinte de l'ÉCRAN (rose vif),
+-- plus jamais en or — l'or reste aux CTA et aux états « à réclamer ».
+local SELECTEUR_CLAIR = Color3.fromRGB(255, 150, 206) -- selectorBright (override rose)
+local SELECTEUR_FONCE = Color3.fromRGB(206, 54, 128)  -- selectorDeep (override rose)
 local MUET       = Color3.fromRGB(234, 178, 206)  -- labelMuted (override rose)
 local DOUX       = Color3.fromRGB(252, 224, 238)  -- labelSoft (override rose)
 local INK        = Color3.fromRGB(30, 41, 59)     -- ne sert qu'aux FX hors fenêtre (bannière, badge)
@@ -87,6 +97,9 @@ local badgeJetons = tabAutel:WaitForChild("JetonsBadge"):WaitForChild("Nb")
 local pageRituel = window:WaitForChild("PageRituel")
 local pastille = pageRituel:WaitForChild("StatusPill")
 local libPastille = pastille:WaitForChild("Text")
+-- L'icône Cash de la pastille remplace le glyphe « $ » (difforme en toute police
+-- décorative) : allumée SEULEMENT dans l'état « ENCORE x % — il te manque … ».
+local icoPastille = pastille:WaitForChild("Icon")
 local corps = pageRituel:WaitForChild("Body")
 local compare = corps:WaitForChild("Compare")
 local carteAvant = compare:WaitForChild("CardBefore")
@@ -162,7 +175,7 @@ local function montrer(nom)
 	pageRituel.Visible = nom == "rituel"
 	pageAutel.Visible = nom == "autel"
 	local actif, eteint = (nom == "autel") and tabAutel or tabRituel, (nom == "autel") and tabRituel or tabAutel
-	peindre(actif, OR_CLAIR, OR_PROFOND, SUR_OR)
+	peindre(actif, SELECTEUR_CLAIR, SELECTEUR_FONCE, PAPIER)
 	peindre(eteint, CREUX, CREUX_BAS, MUET)
 end
 
@@ -228,8 +241,10 @@ local function peindreRituel(e)
 		e.ratio, OR_CLAIR, OR)
 
 	if not e.pret then
-		libPastille.Text = ("ENCORE %d %%  —  il te manque %s $")
+		-- Plus de « $ » écrit : l'icône Cash de la pastille porte la devise.
+		libPastille.Text = ("Encore %d %%  —  il te manque %s")
 			:format(math.floor(e.ratio * 100), Config.formater(e.cout - e.argent))
+		icoPastille.Visible = true
 		peindre(pastille, CREUX, CREUX_BAS, DOUX)
 		libRenaitre.Text = "PAS ENCORE"
 		peindre(btnRenaitre, CREUX, CREUX_BAS, MUET)
@@ -237,12 +252,14 @@ local function peindreRituel(e)
 		-- L'argent est là, mais le joueur repartirait sans rien à faire produire : le
 		-- serveur refusera, autant l'écrire sur le bouton plutôt que de le laisser
 		-- cliquer dans le vide.
-		libPastille.Text = "IL TE FAUT UN MONSTRE OU UN ŒUF POUR RENAÎTRE"
+		libPastille.Text = "Il te faut un monstre ou un œuf pour renaître"
+		icoPastille.Visible = false
 		peindre(pastille, ROUGE, ROUGE_FONCE, PAPIER)
 		libRenaitre.Text = "MAINS VIDES"
 		peindre(btnRenaitre, CREUX, CREUX_BAS, MUET)
 	else
-		libPastille.Text = "PRÊT À RENAÎTRE !"
+		libPastille.Text = "Prêt à renaître !"
+		icoPastille.Visible = false
 		peindre(pastille, OR_CLAIR, OR, SUR_OR)
 		libRenaitre.Text = "RENAÎTRE"
 		peindre(btnRenaitre, VERT, VERT_FONCE, PAPIER)
@@ -269,6 +286,12 @@ local function construireTalents()
 		carte:WaitForChild("Line").Text = def.ligne
 		local rangs = carte:WaitForChild("Ranks")
 		local bouton = carte:WaitForChild("BuyBtn")
+		-- Le prix vit dans BuyBtn > Row > Nb + Etoile : un chiffre en Luckiest Guy
+		-- blanc contouré et l'ÉTOILE DU PACK, plus l'emoji ⭐ écrit dans le
+		-- TextButton (illisible en jeu, retour proprio 20/08).
+		local ligne = bouton:WaitForChild("Row")
+		local nb = ligne:WaitForChild("Nb")
+		local etoile = ligne:WaitForChild("Etoile")
 		bouton.MouseButton1Click:Connect(function()
 			local ok, message = action("talent", def.cle)
 			dire(message, ok)
@@ -276,10 +299,21 @@ local function construireTalents()
 		end)
 		carte.Parent = listeTalents
 		cartesTalents[def.cle] = { carte = carte, rangs = rangs, bouton = bouton,
-			accent = carte:FindFirstChild("Accent") }
+			nb = nb, etoile = etoile, accent = carte:FindFirstChild("Accent") }
 	end
 end
 construireTalents()
+
+-- Le prix d'un talent : le chiffre reste BLANC (REGLE_TEXTE) et c'est son CONTOUR
+-- qui prend la teinte foncée de l'état — un chiffre repeint en rose éteint sur un
+-- fond rose éteint ne se lisait pas. L'étoile s'efface à MAX : il n'y a plus rien
+-- à payer.
+local function prixAchat(c, texte, avecEtoile, contour)
+	c.nb.Text = texte
+	c.etoile.Visible = avecEtoile
+	local s = c.nb:FindFirstChildOfClass("UIStroke")
+	if s then s.Color = contour end
+end
 
 local function peindreAutel(e)
 	libAutelJetons.Text = ("⭐ %d jeton(s) disponibles  ·  %d gagné(s) en tout  ·  arbre à %d")
@@ -288,18 +322,18 @@ local function peindreAutel(e)
 	for _, def in ipairs(Config.TALENTS) do
 		local c = cartesTalents[def.cle]
 		local rang = e.talents[def.cle] or 0
-		c.rangs.Text = ("rang %d/%d"):format(rang, def.rangs)
+		c.rangs.Text = ("RANG %d/%d"):format(rang, def.rangs)
 		if rang >= def.rangs then
-			c.bouton.Text = "MAX"
-			peindre(c.bouton, OR_CLAIR, OR, SUR_OR)
+			prixAchat(c, "MAX", false, OR_CONTOUR)
+			peindre(c.bouton, OR_CLAIR, OR, PAPIER)
 			if c.accent then c.accent.BackgroundColor3 = OR end
 		elseif e.jetons >= def.cout then
-			c.bouton.Text = "+  " .. def.cout .. " ⭐"
+			prixAchat(c, tostring(def.cout), true, VERT_CONTOUR)
 			peindre(c.bouton, VERT, VERT_FONCE, PAPIER)
 			if c.accent then c.accent.BackgroundColor3 = VERT end
 		else
-			c.bouton.Text = def.cout .. " ⭐"
-			peindre(c.bouton, CREUX, CREUX_BAS, MUET)
+			prixAchat(c, tostring(def.cout), true, CREUX_CONTOUR)
+			peindre(c.bouton, CREUX, CREUX_BAS, PAPIER)
 			if c.accent then c.accent.BackgroundColor3 = CREUX end
 		end
 	end

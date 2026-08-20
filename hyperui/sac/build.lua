@@ -54,9 +54,9 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[3].Parent = N[1]
 	N[3]:SetAttribute("HResV", "{\"portrait\":{\"size\":[1,-44,0.88,0],\"position\":[0.5,0,0.5,0]}}")
 	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 28) m.Parent = N[3] end
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 3 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[3] end
-	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(124, 180, 100)), ColorSequenceKeypoint.new(1, Color3.fromRGB(54, 102, 52))}) m.Rotation = 45 m.Parent = N[3] end
-	do local m = Instance.new("UISizeConstraint") m.MinSize = Vector2.new(420, 340) m.MaxSize = Vector2.new(1200, 760) m.Parent = N[3] end
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 4 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[3] end
+	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(116, 176, 240)), ColorSequenceKeypoint.new(1, Color3.fromRGB(42, 90, 160))}) m.Rotation = 45 m.Parent = N[3] end
+	do local m = Instance.new("UISizeConstraint") m.MinSize = Vector2.new(300, 340) m.MaxSize = Vector2.new(1200, 760) m.Parent = N[3] end
 	N[4] = Instance.new("ImageLabel")
 	N[4].Name = "Studs"
 	N[4].Size = UDim2.new(1, 0, 1, 0)
@@ -148,14 +148,14 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[11].LayoutOrder = 1
 	N[11].Text = "Monstres"
 	N[11].Font = Enum.Font.GothamBold
-	N[11].TextColor3 = Color3.fromRGB(66, 38, 12)
+	N[11].TextColor3 = Color3.fromRGB(255, 255, 255)
 	N[11].TextSize = 13
 	N[11].TextWrapped = false
 	N[11].TextTruncate = Enum.TextTruncate.AtEnd
 	N[11].Parent = N[10]
 	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 1000) m.Parent = N[11] end
 	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[11] end
-	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 216, 130)), ColorSequenceKeypoint.new(1, Color3.fromRGB(212, 150, 54))}) m.Rotation = 90 m.Parent = N[11] end
+	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(136, 222, 255)), ColorSequenceKeypoint.new(1, Color3.fromRGB(40, 140, 214))}) m.Rotation = 90 m.Parent = N[11] end
 	N[12] = Instance.new("Frame")
 	N[12].Name = "Badge"
 	N[12].Size = UDim2.new(0, 22, 0, 22)
@@ -186,14 +186,14 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[14].LayoutOrder = 2
 	N[14].Text = "Œufs"
 	N[14].Font = Enum.Font.GothamBold
-	N[14].TextColor3 = Color3.fromRGB(176, 200, 170)
+	N[14].TextColor3 = Color3.fromRGB(166, 196, 230)
 	N[14].TextSize = 13
 	N[14].TextWrapped = false
 	N[14].TextTruncate = Enum.TextTruncate.AtEnd
 	N[14].Parent = N[10]
 	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 1000) m.Parent = N[14] end
 	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[14] end
-	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(44, 84, 44)), ColorSequenceKeypoint.new(1, Color3.fromRGB(44, 84, 44))}) m.Rotation = 90 m.Parent = N[14] end
+	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(32, 64, 108)), ColorSequenceKeypoint.new(1, Color3.fromRGB(32, 64, 108))}) m.Rotation = 90 m.Parent = N[14] end
 	N[15] = Instance.new("Frame")
 	N[15].Name = "Badge"
 	N[15].Size = UDim2.new(0, 22, 0, 22)
@@ -224,14 +224,14 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[17].LayoutOrder = 3
 	N[17].Text = "Essences"
 	N[17].Font = Enum.Font.GothamBold
-	N[17].TextColor3 = Color3.fromRGB(176, 200, 170)
+	N[17].TextColor3 = Color3.fromRGB(166, 196, 230)
 	N[17].TextSize = 13
 	N[17].TextWrapped = false
 	N[17].TextTruncate = Enum.TextTruncate.AtEnd
 	N[17].Parent = N[10]
 	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 1000) m.Parent = N[17] end
 	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[17] end
-	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(44, 84, 44)), ColorSequenceKeypoint.new(1, Color3.fromRGB(44, 84, 44))}) m.Rotation = 90 m.Parent = N[17] end
+	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(32, 64, 108)), ColorSequenceKeypoint.new(1, Color3.fromRGB(32, 64, 108))}) m.Rotation = 90 m.Parent = N[17] end
 	N[18] = Instance.new("Frame")
 	N[18].Name = "Badge"
 	N[18].Size = UDim2.new(0, 22, 0, 22)
@@ -262,14 +262,14 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[20].LayoutOrder = 4
 	N[20].Text = "Cristaux"
 	N[20].Font = Enum.Font.GothamBold
-	N[20].TextColor3 = Color3.fromRGB(176, 200, 170)
+	N[20].TextColor3 = Color3.fromRGB(166, 196, 230)
 	N[20].TextSize = 13
 	N[20].TextWrapped = false
 	N[20].TextTruncate = Enum.TextTruncate.AtEnd
 	N[20].Parent = N[10]
 	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 1000) m.Parent = N[20] end
 	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[20] end
-	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(44, 84, 44)), ColorSequenceKeypoint.new(1, Color3.fromRGB(44, 84, 44))}) m.Rotation = 90 m.Parent = N[20] end
+	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(32, 64, 108)), ColorSequenceKeypoint.new(1, Color3.fromRGB(32, 64, 108))}) m.Rotation = 90 m.Parent = N[20] end
 	N[21] = Instance.new("Frame")
 	N[21].Name = "Badge"
 	N[21].Size = UDim2.new(0, 22, 0, 22)
@@ -303,7 +303,7 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[23].ZIndex = 3
 	N[23].Text = "Aucun monstre dans ton équipe.\nPrends-en un sur une dalle de ta base."
 	N[23].Font = Enum.Font.GothamBold
-	N[23].TextColor3 = Color3.fromRGB(226, 240, 220)
+	N[23].TextColor3 = Color3.fromRGB(222, 238, 252)
 	N[23].TextSize = 16
 	N[23].TextWrapped = true
 	N[23].TextYAlignment = Enum.TextYAlignment.Center
@@ -320,7 +320,7 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[24].AutomaticCanvasSize = Enum.AutomaticSize.Y
 	N[24].Parent = N[3]
 	N[24]:SetAttribute("HResV", "{\"portrait\":{\"layout\":{\"cell\":[0,142,0,172],\"gap\":[0,10,0,10]}}}")
-	do local m = Instance.new("UIPadding") m.PaddingTop = UDim.new(0,4) m.PaddingRight = UDim.new(0,4) m.PaddingBottom = UDim.new(0,4) m.PaddingLeft = UDim.new(0,4) m.Parent = N[24] end
+	do local m = Instance.new("UIPadding") m.PaddingTop = UDim.new(0,6) m.PaddingRight = UDim.new(0,6) m.PaddingBottom = UDim.new(0,6) m.PaddingLeft = UDim.new(0,6) m.Parent = N[24] end
 	do local m = Instance.new("UIGridLayout") m.CellSize = UDim2.new(0, 152, 0, 182) m.CellPadding = UDim2.new(0, 12, 0, 12) m.HorizontalAlignment = Enum.HorizontalAlignment.Left m.SortOrder = Enum.SortOrder.LayoutOrder m.FillDirection = Enum.FillDirection.Horizontal m.Parent = N[24] end
 	N[25] = Instance.new("TextButton")
 	N[25].Name = "CardTemplate"
@@ -334,7 +334,7 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[25].Parent = N[24]
 	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 14) m.Parent = N[25] end
 	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(128, 141, 160) m.Thickness = 2 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[25] end
-	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(124, 180, 100)), ColorSequenceKeypoint.new(1, Color3.fromRGB(88, 148, 76))}) m.Rotation = 45 m.Parent = N[25] end
+	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(116, 176, 240)), ColorSequenceKeypoint.new(1, Color3.fromRGB(78, 134, 206))}) m.Rotation = 45 m.Parent = N[25] end
 	N[26] = Instance.new("Frame")
 	N[26].Name = "View"
 	N[26].Size = UDim2.new(1, 0, 1, 0)
@@ -352,7 +352,7 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[27].BorderSizePixel = 0
 	N[27].Text = ""
 	N[27].Font = Enum.Font.GothamBold
-	N[27].TextColor3 = Color3.fromRGB(226, 240, 220)
+	N[27].TextColor3 = Color3.fromRGB(222, 238, 252)
 	N[27].TextSize = 40
 	N[27].TextYAlignment = Enum.TextYAlignment.Center
 	N[27].Parent = N[26]
@@ -436,7 +436,7 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[33].ZIndex = 4
 	N[33].Text = "25K"
 	N[33].Font = Enum.Font.LuckiestGuy
-	N[33].TextColor3 = Color3.fromRGB(52, 190, 130)
+	N[33].TextColor3 = Color3.fromRGB(255, 255, 255)
 	N[33].TextSize = 17
 	N[33].TextWrapped = false
 	N[33].TextTruncate = Enum.TextTruncate.AtEnd
@@ -453,7 +453,7 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[34].Visible = false
 	N[34].ZIndex = 4
 	N[34].Text = "EN MAIN"
-	N[34].Font = Enum.Font.GothamBold
+	N[34].Font = Enum.Font.LuckiestGuy
 	N[34].TextColor3 = Color3.fromRGB(66, 38, 12)
 	N[34].TextSize = 11
 	N[34].TextWrapped = false
@@ -603,18 +603,23 @@ local evChoisirEssence = invRemotes:WaitForChild("ChoisirEssence", 20)
 -- sur chaque carte mangeait l'aperçu et le clic. La tenue se choisit au kiosque
 -- du hub (SkinTravailleurKiosque), qui appelle le même remote SkinTravailleur.
 
--- DA « Verdure & rivière » : les cartes sont vertes (blanc teinté × dégradé du
--- gabarit) et leurs textes CLAIRS, assis sur des voiles sombres. INK et PAPIER
--- restent l'encre et le blanc des capsules de la hotbar, qui n'a pas changé.
+-- Le sac est BLEU (override hyperui/sac/theme-bleu.json, demande proprio 19/08 :
+-- trop d'écrans verts) : MUET / CREUX / SELECTEUR_* recopient les tokens de cet
+-- override — changer l'un sans l'autre désaccorde les états repeints en Lua.
+-- INK et PAPIER restent l'encre et le blanc des capsules de la hotbar.
 local INK = Color3.fromRGB(30, 41, 59)
 local PAPIER = Color3.fromRGB(255, 255, 255)
 local LABEL = Color3.fromRGB(255, 255, 252)   -- label
-local MUET = Color3.fromRGB(176, 200, 170)    -- labelMuted
+local MUET = Color3.fromRGB(166, 196, 230)    -- labelMuted (override bleu)
 local OR = Color3.fromRGB(240, 190, 92)       -- gold
 local OR_CLAIR = Color3.fromRGB(255, 216, 130) -- goldBright
 local OR_FONCE = Color3.fromRGB(212, 150, 54) -- goldDeep
 local SUR_OR = Color3.fromRGB(66, 38, 12)     -- goldInk
-local CREUX = Color3.fromRGB(44, 84, 44)      -- well (onglet éteint)
+local CREUX = Color3.fromRGB(32, 64, 108)     -- well (override bleu) : onglet éteint
+-- REGLE_SELECTEUR : l'onglet actif se peint dans la teinte de l'écran (cyan),
+-- plus jamais en or — l'or reste aux CTA et aux états « à réclamer ».
+local SELECTEUR_CLAIR = Color3.fromRGB(136, 222, 255) -- selectorBright (override bleu)
+local SELECTEUR_FONCE = Color3.fromRGB(40, 140, 214)  -- selectorDeep (override bleu)
 local VERT = Color3.fromRGB(52, 190, 130)     -- income (le vert de l'argent)
 -- Le seul rouge des cartes : l'œuf dont la coquille a cédé (§3.3). Rien d'autre
 -- n'est définitif dans ce sac, rien d'autre ne doit être écrit dans cette teinte.
@@ -1065,13 +1070,14 @@ for _, o in ipairs(ONGLETS) do
 end
 
 -- Chaque onglet garde son fond BLANC (REGLE_DEGRADE : Roblox multiplie le
--- UIGradient par le fond) : c'est le dégradé qu'on repeint — or si actif,
--- le creux (well) sinon — jamais la transparence.
+-- UIGradient par le fond) : c'est le dégradé qu'on repeint — la teinte de
+-- l'écran (REGLE_SELECTEUR) si actif, le creux (well) sinon — jamais la
+-- transparence.
 local function peindreOnglet(b, actif)
-	b.TextColor3 = actif and SUR_OR or MUET
+	b.TextColor3 = actif and PAPIER or MUET
 	local g = b:FindFirstChildOfClass("UIGradient")
 	if g then
-		g.Color = if actif then ColorSequence.new(OR_CLAIR, OR_FONCE) else ColorSequence.new(CREUX, CREUX)
+		g.Color = if actif then ColorSequence.new(SELECTEUR_CLAIR, SELECTEUR_FONCE) else ColorSequence.new(CREUX, CREUX)
 	end
 end
 

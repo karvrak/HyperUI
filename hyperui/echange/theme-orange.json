@@ -12,6 +12,9 @@
     "btnNeutralDeep": [156, 86, 32],
     "labelSoft": [252, 236, 214],
     "labelMuted": [234, 198, 158],
-    "shadow": [60, 30, 8]
+    "shadow": [60, 30, 8],
+    "selectorBright": [255, 196, 92],
+    "selectorDeep": [222, 116, 30],
+    "selectorStroke": [122, 56, 10]
   }
 }

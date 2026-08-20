@@ -16,7 +16,7 @@
         "_note": "Voile invisible : ne teinte rien, porte seulement le tap-to-close que le contrôleur branche." },
 
       { "type": "Frame", "name": "Window", "size": [0.78, 0, 0.9, 0],
-        "maxSize": [960, 600], "minSize": [420, 340],
+        "maxSize": [960, 600], "minSize": [300, 340],
         "position": [0.5, 0, 0.53, 0], "anchor": [0.5, 0.5], "zindex": 2, "active": true,
         "fill": "$white", "corner": "$xl",
         "gradient": { "colors": ["$panelTop", "$panelDeep"], "rotation": 45 },
@@ -71,7 +71,8 @@
                 "textVAlign": "center" },
 
               { "type": "ScrollingFrame", "name": "Players", "size": [1, 0, 1, -56], "position": [0, 0, 0, 56],
-                "fill": "none", "scroll": { "direction": "y", "auto": "y", "barThickness": 0 },
+                "fill": "none", "padding": [6, 4, 6, 4],
+                "scroll": { "direction": "y", "auto": "y", "barThickness": 0 },
                 "layout": { "type": "list", "direction": "vertical", "padding": "$sm", "align": "center", "vAlign": "top" },
                 "_note": "6 joueurs max par serveur = 5 lignes au plus : tout tient sans scroller, la ScrollingFrame n'est qu'un filet de sécurité (petites hauteurs d'écran).",
                 "children": [
@@ -90,7 +91,7 @@
                       { "type": "TextButton", "name": "InviteBtn", "size": [0, 142, 0, 42],
                         "position": [1, -10, 0.5, 0], "anchor": [1, 0.5],
                         "fill": "$white", "corner": "$md", "text": "ÉCHANGER", "font": "$black",
-                        "textColor": "$goldInk", "textSize": 15,
+                        "textColor": "$white", "textStroke": { "color": "$goldStroke", "transparency": 0 }, "textSize": 15,
                         "gradient": { "colors": ["$goldBright", "$goldDeep"], "rotation": 90 },
                         "stroke": { "color": "$goldStroke", "thickness": "$regular", "transparency": 0 },
                         "children": [
@@ -198,7 +199,7 @@
 
               { "type": "TextButton", "name": "ReadyBtn", "size": [0.31, -6, 0, 46], "position": [0.38, 0, 1, 0],
                 "anchor": [0, 1], "fill": "$white", "corner": "$md",
-                "text": "PRÊT", "font": "$black", "textColor": "$goldInk", "textSize": 17,
+                "text": "PRÊT", "font": "$black", "textColor": "$white", "textStroke": { "color": "$goldStroke", "transparency": 0 }, "textSize": 17,
                 "gradient": { "colors": ["$goldBright", "$goldDeep"], "rotation": 90 },
                 "stroke": { "color": "$goldStroke", "thickness": "$regular", "transparency": 0 },
                 "variants": { "portrait": { "size": [0.5, -6, 0, 50], "position": [0, 0, 1, 0] } },
@@ -228,9 +229,10 @@
                 "children": [
                   { "type": "TextButton", "name": "TabCreatures", "size": [0.31, 0, 1, 0], "order": 1,
                     "fill": "$white", "corner": "$pill", "text": "Monstres", "font": "$bold",
-                    "textColor": "$goldInk", "textSize": 13, "textWrapped": false, "textTruncate": true,
-                    "gradient": { "colors": ["$goldBright", "$goldDeep"], "rotation": 90 },
-                    "stroke": { "color": "$panelEdge", "thickness": "$thin", "transparency": 0 } },
+                    "textColor": "$white", "textSize": 13, "textWrapped": false, "textTruncate": true,
+                    "gradient": { "colors": ["$selectorBright", "$selectorDeep"], "rotation": 90 },
+                    "stroke": { "color": "$panelEdge", "thickness": "$thin", "transparency": 0 },
+                    "_note": "REGLE_SELECTEUR : onglet actif = $selector* (orange brûlé, la teinte de l'écran), texte blanc — plus d'or sur un sélecteur." },
                   { "type": "TextButton", "name": "TabEggs", "size": [0.31, 0, 1, 0], "order": 2,
                     "fill": "$white", "corner": "$pill", "text": "Œufs", "font": "$bold",
                     "textColor": "$labelMuted", "textSize": 13, "textWrapped": false, "textTruncate": true,
@@ -245,7 +247,8 @@
 
               { "type": "TextButton", "name": "BackBtn", "size": [0, 130, 0, 40], "position": [1, 0, 0, 0],
                 "anchor": [1, 0], "fill": "$white", "corner": "$pill",
-                "text": "RETOUR", "font": "$black", "textColor": "$label", "textSize": 14,
+                "text": "RETOUR", "font": "$black", "textColor": "$white", "textSize": 14,
+                "textStroke": { "color": "$btnNeutralStroke", "transparency": 0 },
                 "gradient": { "colors": ["$btnNeutral", "$btnNeutralDeep"], "rotation": 90 },
                 "stroke": { "color": "$panelEdge", "thickness": "$regular", "transparency": 0 } },
 
@@ -255,7 +258,8 @@
                 "textVAlign": "center" },
 
               { "type": "ScrollingFrame", "name": "Stock", "size": [1, 0, 1, -52], "position": [0, 0, 0, 52],
-                "fill": "none", "scroll": { "direction": "y", "auto": "y", "barThickness": 0 },
+                "fill": "none", "padding": [6, 6, 6, 6],
+                "scroll": { "direction": "y", "auto": "y", "barThickness": 0 },
                 "layout": { "type": "grid", "cell": [0, 112, 0, 128], "gap": [0, 10, 0, 10], "align": "left", "fillDir": "horizontal" },
                 "children": [
                   { "type": "TextButton", "name": "StockCardTemplate", "size": [0, 112, 0, 128],
@@ -316,7 +320,7 @@
             "fill": "none", "text": "veut échanger avec toi", "font": "$bold", "textColor": "$labelSoft",
             "textSize": 13, "textWrapped": false, "textAlign": "left", "textVAlign": "center" },
           { "type": "TextLabel", "name": "Timer", "size": [0, 56, 0, 26], "position": [1, -14, 0, 16],
-            "anchor": [1, 0], "fill": "none", "text": "20s", "font": "$display", "textColor": "$goldBright",
+            "anchor": [1, 0], "fill": "none", "text": "20s", "font": "$display", "textColor": "$white", "stroke": { "color": "$goldStroke", "thickness": "$thin", "transparency": 0 },
             "textSize": 17, "textAlign": "right", "textVAlign": "center",
             "stroke": { "color": "$panelEdge", "thickness": "$thin", "transparency": 0 } },
           { "type": "TextButton", "name": "AcceptBtn", "size": [0.5, -20, 0, 46], "position": [0, 14, 1, -12],

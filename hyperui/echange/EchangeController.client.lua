@@ -66,6 +66,10 @@ local OR_CLAIR = Color3.fromRGB(255, 216, 130)    -- goldBright
 local OR_FONCE = Color3.fromRGB(212, 150, 54)     -- goldDeep
 local OR = Color3.fromRGB(240, 190, 92)           -- gold
 local SUR_OR = Color3.fromRGB(66, 38, 12)         -- goldInk
+-- REGLE_SELECTEUR : l'onglet actif se peint dans la teinte de l'écran (orange
+-- brûlé), plus jamais en or — l'or reste aux CTA et aux états « à réclamer ».
+local SELECTEUR_CLAIR = Color3.fromRGB(255, 196, 92) -- selectorBright (override orange)
+local SELECTEUR_FONCE = Color3.fromRGB(222, 116, 30) -- selectorDeep (override orange)
 local VERT = Color3.fromRGB(52, 190, 130)         -- income
 local VERT_FONCE = Color3.fromRGB(30, 150, 100)   -- incomeDeep
 local ROUGE = Color3.fromRGB(236, 112, 102)       -- danger
@@ -584,7 +588,7 @@ renderPicker = function()
 	for _, o in ipairs(ONGLETS) do
 		local b = ongletBtns[o.cle]
 		if b then
-			if o.cle == pickTab then peindre(b, OR_CLAIR, OR_FONCE, SUR_OR)
+			if o.cle == pickTab then peindre(b, SELECTEUR_CLAIR, SELECTEUR_FONCE, BLANC)
 			else peindre(b, CREUX, CREUX, MUET) end
 		end
 	end

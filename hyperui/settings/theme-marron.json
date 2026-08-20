@@ -1,0 +1,20 @@
+{
+  "_comment": "Override de theme pour les PARAMETRES UNIQUEMENT : le panneau passe du feuillage vert a un PETIT MARRON bois (demande proprio du 19/08 : trop d'ecrans verts, 'un petit marron serait pas mal'). Ne reteinte que les ROLES du panneau (panel/surface/well/labels neutres) — teal (switch ON), or (CTA) et danger restent ceux du theme commun. A passer a CHAQUE regeneration : node .claude/skills/hyperui/scripts/build.mjs hyperui/settings --theme hyperui/settings/theme-marron.json — sans le flag, l'ecran retombe en vert. well/surfaceEdge/labelMuted sont ALIGNES sur les constantes deja codees dans SettingsController.client.lua (96,62,34 / 112,74,42 / 214,190,160) : changer l'un sans l'autre desaccorde les etats repeints en Lua.",
+  "colors": {
+    "panelTop": [190, 146, 100],
+    "panel": [156, 112, 72],
+    "panelDeep": [114, 78, 46],
+    "surface": [164, 120, 80],
+    "surfaceEdge": [112, 74, 42],
+    "surfaceHi": [202, 156, 110],
+    "well": [96, 62, 34],
+    "btnNeutral": [140, 98, 62],
+    "btnNeutralDeep": [106, 70, 42],
+    "labelSoft": [246, 232, 214],
+    "labelMuted": [214, 190, 160],
+    "shadow": [42, 26, 12],
+    "selectorBright": [236, 190, 128],
+    "selectorDeep": [176, 118, 62],
+    "selectorStroke": [92, 56, 24]
+  }
+}

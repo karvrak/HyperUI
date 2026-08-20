@@ -2045,7 +2045,14 @@
                   }
                 ]
               }
-            ]
+            ],
+            "padding": [
+              4,
+              6,
+              6,
+              6
+            ],
+            "_note": "GOUTTIÈRE DE CONTOUR (règle 11 de components.md) : un ScrollingFrame CLIPPE ses descendants et le contour Luckiest Guy déborde de 2 à 5 px de la boîte de son texte. Sans cette UIPadding de 6 px, chaque titre de section posé à x=0 perd la moitié de sa première lettre, et le dernier bloc de la liste perd le bas de ses glyphes. Tout conteneur qui défile la porte, et sa hauteur vaut 4 + contenu + 6."
           }
         ]
       }

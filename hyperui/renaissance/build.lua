@@ -54,9 +54,9 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[3].Parent = N[1]
 	N[3]:SetAttribute("HResV", "{\"portrait\":{\"size\":[1,-44,0,448],\"position\":[0.5,0,0.5,0]}}")
 	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 28) m.Parent = N[3] end
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 3 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[3] end
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 4 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[3] end
 	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(246, 158, 196)), ColorSequenceKeypoint.new(1, Color3.fromRGB(180, 72, 122))}) m.Rotation = 45 m.Parent = N[3] end
-	do local m = Instance.new("UISizeConstraint") m.MinSize = Vector2.new(420, 360) m.MaxSize = Vector2.new(880, 600) m.Parent = N[3] end
+	do local m = Instance.new("UISizeConstraint") m.MinSize = Vector2.new(300, 360) m.MaxSize = Vector2.new(880, 600) m.Parent = N[3] end
 	N[4] = Instance.new("ImageLabel")
 	N[4].Name = "Studs"
 	N[4].Size = UDim2.new(1, 0, 1, 0)
@@ -121,219 +121,227 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[9].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 	N[9].BorderSizePixel = 0
 	N[9].LayoutOrder = 1
-	N[9].Text = "RITUEL"
-	N[9].Font = Enum.Font.LuckiestGuy
-	N[9].TextColor3 = Color3.fromRGB(66, 38, 12)
-	N[9].TextSize = 16
+	N[9].Text = ""
 	N[9].Parent = N[8]
 	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 1000) m.Parent = N[9] end
 	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[9] end
-	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 216, 130)), ColorSequenceKeypoint.new(1, Color3.fromRGB(212, 150, 54))}) m.Rotation = 90 m.Parent = N[9] end
-	N[10] = Instance.new("TextButton")
-	N[10].Name = "TabAutel"
-	N[10].Size = UDim2.new(0.48, 0, 1, 0)
-	N[10].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 150, 206)), ColorSequenceKeypoint.new(1, Color3.fromRGB(206, 54, 128))}) m.Rotation = 90 m.Parent = N[9] end
+	N[10] = Instance.new("TextLabel")
+	N[10].Name = "Text"
+	N[10].Size = UDim2.new(1, -16, 1, 0)
+	N[10].Position = UDim2.new(0.5, 0, 0.5, 0)
+	N[10].AnchorPoint = Vector2.new(0.5, 0.5)
+	N[10].BackgroundTransparency = 1
 	N[10].BorderSizePixel = 0
-	N[10].LayoutOrder = 2
-	N[10].Text = "AUTEL"
+	N[10].ZIndex = 2
+	N[10].Text = "RITUEL"
 	N[10].Font = Enum.Font.LuckiestGuy
-	N[10].TextColor3 = Color3.fromRGB(234, 178, 206)
+	N[10].TextColor3 = Color3.fromRGB(255, 255, 255)
 	N[10].TextSize = 16
-	N[10].Parent = N[8]
-	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 1000) m.Parent = N[10] end
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[10] end
-	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(116, 44, 82)), ColorSequenceKeypoint.new(1, Color3.fromRGB(116, 44, 82))}) m.Rotation = 90 m.Parent = N[10] end
-	N[11] = Instance.new("Frame")
-	N[11].Name = "JetonsBadge"
-	N[11].Size = UDim2.new(0, 56, 0, 22)
-	N[11].Position = UDim2.new(1, 10, 0, -10)
-	N[11].AnchorPoint = Vector2.new(1, 0)
+	N[10].TextWrapped = false
+	N[10].TextTruncate = Enum.TextTruncate.AtEnd
+	N[10].TextXAlignment = Enum.TextXAlignment.Center
+	N[10].TextYAlignment = Enum.TextYAlignment.Center
+	N[10].Parent = N[9]
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(116, 22, 66) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[10] end
+	N[11] = Instance.new("TextButton")
+	N[11].Name = "TabAutel"
+	N[11].Size = UDim2.new(0.48, 0, 1, 0)
 	N[11].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 	N[11].BorderSizePixel = 0
-	N[11].ZIndex = 5
-	N[11].Parent = N[10]
+	N[11].LayoutOrder = 2
+	N[11].Text = ""
+	N[11].Parent = N[8]
 	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 1000) m.Parent = N[11] end
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(140, 88, 24) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[11] end
-	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 216, 130)), ColorSequenceKeypoint.new(1, Color3.fromRGB(212, 150, 54))}) m.Rotation = 90 m.Parent = N[11] end
-	N[12] = Instance.new("ImageLabel")
-	N[12].Name = "Etoile"
-	N[12].Size = UDim2.new(0, 15, 0, 15)
-	N[12].Position = UDim2.new(0, 6, 0.5, 0)
-	N[12].AnchorPoint = Vector2.new(0, 0.5)
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[11] end
+	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(116, 44, 82)), ColorSequenceKeypoint.new(1, Color3.fromRGB(116, 44, 82))}) m.Rotation = 90 m.Parent = N[11] end
+	N[12] = Instance.new("TextLabel")
+	N[12].Name = "Text"
+	N[12].Size = UDim2.new(1, -16, 1, 0)
+	N[12].Position = UDim2.new(0.5, 0, 0.5, 0)
+	N[12].AnchorPoint = Vector2.new(0.5, 0.5)
 	N[12].BackgroundTransparency = 1
 	N[12].BorderSizePixel = 0
-	N[12].Image = "rbxassetid://17368097932"
-	N[12].ScaleType = Enum.ScaleType.Fit
+	N[12].ZIndex = 2
+	N[12].Text = "AUTEL"
+	N[12].Font = Enum.Font.LuckiestGuy
+	N[12].TextColor3 = Color3.fromRGB(255, 255, 255)
+	N[12].TextSize = 16
+	N[12].TextWrapped = false
+	N[12].TextTruncate = Enum.TextTruncate.AtEnd
+	N[12].TextXAlignment = Enum.TextXAlignment.Center
+	N[12].TextYAlignment = Enum.TextYAlignment.Center
 	N[12].Parent = N[11]
-	N[13] = Instance.new("TextLabel")
-	N[13].Name = "Nb"
-	N[13].Size = UDim2.new(1, -25, 1, 0)
-	N[13].Position = UDim2.new(0, 23, 0, 0)
-	N[13].BackgroundTransparency = 1
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(116, 22, 66) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[12] end
+	N[13] = Instance.new("Frame")
+	N[13].Name = "JetonsBadge"
+	N[13].Size = UDim2.new(0, 56, 0, 22)
+	N[13].Position = UDim2.new(1, 10, 0, -10)
+	N[13].AnchorPoint = Vector2.new(1, 0)
+	N[13].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 	N[13].BorderSizePixel = 0
-	N[13].Text = "0"
-	N[13].Font = Enum.Font.GothamBold
-	N[13].TextColor3 = Color3.fromRGB(66, 38, 12)
-	N[13].TextSize = 13
-	N[13].TextWrapped = false
-	N[13].TextXAlignment = Enum.TextXAlignment.Center
-	N[13].TextYAlignment = Enum.TextYAlignment.Center
+	N[13].ZIndex = 5
 	N[13].Parent = N[11]
-	N[14] = Instance.new("Frame")
-	N[14].Name = "PageRituel"
-	N[14].Size = UDim2.new(1, -48, 1, -62)
-	N[14].Position = UDim2.new(0.5, 0, 0, 46)
-	N[14].AnchorPoint = Vector2.new(0.5, 0)
+	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 1000) m.Parent = N[13] end
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(140, 88, 24) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[13] end
+	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 216, 130)), ColorSequenceKeypoint.new(1, Color3.fromRGB(212, 150, 54))}) m.Rotation = 90 m.Parent = N[13] end
+	N[14] = Instance.new("ImageLabel")
+	N[14].Name = "Etoile"
+	N[14].Size = UDim2.new(0, 15, 0, 15)
+	N[14].Position = UDim2.new(0, 6, 0.5, 0)
+	N[14].AnchorPoint = Vector2.new(0, 0.5)
 	N[14].BackgroundTransparency = 1
 	N[14].BorderSizePixel = 0
-	N[14].Parent = N[3]
-	N[15] = Instance.new("Frame")
-	N[15].Name = "StatusPill"
-	N[15].Size = UDim2.new(1, -316, 0, 40)
-	N[15].Position = UDim2.new(1, 0, 0, 0)
-	N[15].AnchorPoint = Vector2.new(1, 0)
-	N[15].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	N[14].Image = "rbxassetid://17368097932"
+	N[14].ScaleType = Enum.ScaleType.Fit
+	N[14].Parent = N[13]
+	N[15] = Instance.new("TextLabel")
+	N[15].Name = "Nb"
+	N[15].Size = UDim2.new(1, -25, 1, 0)
+	N[15].Position = UDim2.new(0, 23, 0, 0)
+	N[15].BackgroundTransparency = 1
 	N[15].BorderSizePixel = 0
-	N[15].Parent = N[14]
-	N[15]:SetAttribute("HResV", "{\"portrait\":{\"size\":[1,0,0,36],\"position\":[1,0,0,48]}}")
-	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 1000) m.Parent = N[15] end
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(140, 88, 24) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[15] end
-	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 216, 130)), ColorSequenceKeypoint.new(1, Color3.fromRGB(212, 150, 54))}) m.Rotation = 90 m.Parent = N[15] end
-	N[16] = Instance.new("TextLabel")
-	N[16].Name = "Text"
-	N[16].Size = UDim2.new(1, -20, 1, 0)
-	N[16].Position = UDim2.new(0.5, 0, 0.5, 0)
-	N[16].AnchorPoint = Vector2.new(0.5, 0.5)
+	N[15].Text = "0"
+	N[15].Font = Enum.Font.GothamBold
+	N[15].TextColor3 = Color3.fromRGB(66, 38, 12)
+	N[15].TextSize = 13
+	N[15].TextWrapped = false
+	N[15].TextXAlignment = Enum.TextXAlignment.Center
+	N[15].TextYAlignment = Enum.TextYAlignment.Center
+	N[15].Parent = N[13]
+	N[16] = Instance.new("Frame")
+	N[16].Name = "PageRituel"
+	N[16].Size = UDim2.new(1, -48, 1, -62)
+	N[16].Position = UDim2.new(0.5, 0, 0, 46)
+	N[16].AnchorPoint = Vector2.new(0.5, 0)
 	N[16].BackgroundTransparency = 1
 	N[16].BorderSizePixel = 0
-	N[16].Text = "PRÊT À RENAÎTRE !"
-	N[16].Font = Enum.Font.LuckiestGuy
-	N[16].TextColor3 = Color3.fromRGB(66, 38, 12)
-	N[16].TextSize = 16
-	N[16].TextWrapped = false
-	N[16].TextTruncate = Enum.TextTruncate.AtEnd
-	N[16].TextYAlignment = Enum.TextYAlignment.Center
-	N[16].Parent = N[15]
-	N[17] = Instance.new("ScrollingFrame")
-	N[17].Name = "Body"
-	N[17].Size = UDim2.new(1, 0, 1, -118)
-	N[17].Position = UDim2.new(0, 0, 0, 50)
-	N[17].BackgroundTransparency = 1
+	N[16].Parent = N[3]
+	N[17] = Instance.new("Frame")
+	N[17].Name = "StatusPill"
+	N[17].Size = UDim2.new(1, -316, 0, 40)
+	N[17].Position = UDim2.new(1, 0, 0, 0)
+	N[17].AnchorPoint = Vector2.new(1, 0)
+	N[17].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 	N[17].BorderSizePixel = 0
-	N[17].CanvasSize = UDim2.new(0, 0, 0, 0)
-	N[17].ScrollBarThickness = 0
-	N[17].AutomaticCanvasSize = Enum.AutomaticSize.Y
-	N[17].Parent = N[14]
-	N[17]:SetAttribute("HResV", "{\"portrait\":{\"size\":[1,0,1,-162],\"position\":[0,0,0,94],\"layout\":{\"padding\":8}},\"tablet\":{\"size\":[1,0,1,-114],\"position\":[0,0,0,48],\"layout\":{\"padding\":8}}}")
-	do local m = Instance.new("UIListLayout") m.FillDirection = Enum.FillDirection.Vertical m.Padding = UDim.new(0, 14) m.HorizontalAlignment = Enum.HorizontalAlignment.Center m.VerticalAlignment = Enum.VerticalAlignment.Top m.SortOrder = Enum.SortOrder.LayoutOrder m.Parent = N[17] end
-	N[18] = Instance.new("Frame")
-	N[18].Name = "Compare"
-	N[18].Size = UDim2.new(1, -6, 0, 210)
+	N[17].Parent = N[16]
+	N[17]:SetAttribute("HResV", "{\"portrait\":{\"size\":[1,0,0,36],\"position\":[1,0,0,48]}}")
+	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 1000) m.Parent = N[17] end
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(140, 88, 24) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[17] end
+	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 216, 130)), ColorSequenceKeypoint.new(1, Color3.fromRGB(212, 150, 54))}) m.Rotation = 90 m.Parent = N[17] end
+	N[18] = Instance.new("ImageLabel")
+	N[18].Name = "Icon"
+	N[18].Size = UDim2.new(0, 26, 0, 26)
+	N[18].Position = UDim2.new(0, 10, 0.5, 0)
+	N[18].AnchorPoint = Vector2.new(0, 0.5)
 	N[18].BackgroundTransparency = 1
 	N[18].BorderSizePixel = 0
-	N[18].LayoutOrder = 1
+	N[18].Visible = false
+	N[18].ZIndex = 2
+	N[18].Image = "rbxassetid://15402864619"
+	N[18].ScaleType = Enum.ScaleType.Fit
 	N[18].Parent = N[17]
-	N[18]:SetAttribute("HResV", "{\"portrait\":{\"size\":[1,-6,0,0],\"visible\":false},\"tablet\":{\"size\":[1,-6,0,0],\"visible\":false}}")
-	N[19] = Instance.new("Frame")
-	N[19].Name = "CardBefore"
-	N[19].Size = UDim2.new(0.47, 0, 1, 0)
-	N[19].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	N[19] = Instance.new("TextLabel")
+	N[19].Name = "Text"
+	N[19].Size = UDim2.new(1, -20, 1, 0)
+	N[19].Position = UDim2.new(0.5, 0, 0.5, 0)
+	N[19].AnchorPoint = Vector2.new(0.5, 0.5)
+	N[19].BackgroundTransparency = 1
 	N[19].BorderSizePixel = 0
-	N[19].Parent = N[18]
-	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 14) m.Parent = N[19] end
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 2 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[19] end
-	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(246, 158, 196)), ColorSequenceKeypoint.new(1, Color3.fromRGB(230, 120, 168))}) m.Rotation = 45 m.Parent = N[19] end
-	N[20] = Instance.new("TextLabel")
-	N[20].Name = "Cap"
-	N[20].Size = UDim2.new(1, -24, 0, 24)
-	N[20].Position = UDim2.new(0.5, 0, 0, 16)
-	N[20].AnchorPoint = Vector2.new(0.5, 0)
+	N[19].Text = "PRÊT À RENAÎTRE !"
+	N[19].Font = Enum.Font.LuckiestGuy
+	N[19].TextColor3 = Color3.fromRGB(255, 255, 255)
+	N[19].TextSize = 15
+	N[19].TextWrapped = false
+	N[19].TextTruncate = Enum.TextTruncate.AtEnd
+	N[19].TextXAlignment = Enum.TextXAlignment.Center
+	N[19].TextYAlignment = Enum.TextYAlignment.Center
+	N[19].Parent = N[17]
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[19] end
+	N[20] = Instance.new("ScrollingFrame")
+	N[20].Name = "Body"
+	N[20].Size = UDim2.new(1, 0, 1, -118)
+	N[20].Position = UDim2.new(0, 0, 0, 50)
 	N[20].BackgroundTransparency = 1
 	N[20].BorderSizePixel = 0
-	N[20].Text = "RENAISSANCE 0"
-	N[20].Font = Enum.Font.LuckiestGuy
-	N[20].TextColor3 = Color3.fromRGB(255, 255, 255)
-	N[20].TextSize = 17
-	N[20].TextWrapped = false
-	N[20].TextTruncate = Enum.TextTruncate.AtEnd
-	N[20].TextXAlignment = Enum.TextXAlignment.Center
-	N[20].TextYAlignment = Enum.TextYAlignment.Center
-	N[20].Parent = N[19]
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 2 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[20] end
-	N[21] = Instance.new("TextLabel")
-	N[21].Name = "Val"
-	N[21].Size = UDim2.new(1, -24, 0, 76)
-	N[21].Position = UDim2.new(0.5, 0, 0, 40)
-	N[21].AnchorPoint = Vector2.new(0.5, 0)
+	N[20].CanvasSize = UDim2.new(0, 0, 0, 0)
+	N[20].ScrollBarThickness = 0
+	N[20].AutomaticCanvasSize = Enum.AutomaticSize.Y
+	N[20].Parent = N[16]
+	N[20]:SetAttribute("HResV", "{\"portrait\":{\"size\":[1,0,1,-162],\"position\":[0,0,0,94],\"layout\":{\"padding\":8}},\"tablet\":{\"size\":[1,0,1,-114],\"position\":[0,0,0,48],\"layout\":{\"padding\":8}}}")
+	do local m = Instance.new("UIPadding") m.PaddingTop = UDim.new(0,6) m.PaddingRight = UDim.new(0,4) m.PaddingBottom = UDim.new(0,6) m.PaddingLeft = UDim.new(0,4) m.Parent = N[20] end
+	do local m = Instance.new("UIListLayout") m.FillDirection = Enum.FillDirection.Vertical m.Padding = UDim.new(0, 14) m.HorizontalAlignment = Enum.HorizontalAlignment.Center m.VerticalAlignment = Enum.VerticalAlignment.Top m.SortOrder = Enum.SortOrder.LayoutOrder m.Parent = N[20] end
+	N[21] = Instance.new("Frame")
+	N[21].Name = "Compare"
+	N[21].Size = UDim2.new(1, -6, 0, 210)
 	N[21].BackgroundTransparency = 1
 	N[21].BorderSizePixel = 0
-	N[21].Text = "×1"
-	N[21].Font = Enum.Font.LuckiestGuy
-	N[21].TextColor3 = Color3.fromRGB(255, 255, 255)
-	N[21].TextSize = 54
-	N[21].TextWrapped = false
-	N[21].TextXAlignment = Enum.TextXAlignment.Center
-	N[21].TextYAlignment = Enum.TextYAlignment.Center
-	N[21].Parent = N[19]
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 3 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[21] end
+	N[21].LayoutOrder = 1
+	N[21].Parent = N[20]
+	N[21]:SetAttribute("HResV", "{\"portrait\":{\"size\":[1,-6,0,0],\"visible\":false},\"tablet\":{\"size\":[1,-6,0,0],\"visible\":false}}")
 	N[22] = Instance.new("Frame")
-	N[22].Name = "Chips"
-	N[22].Size = UDim2.new(1, -20, 0, 42)
-	N[22].Position = UDim2.new(0.5, 0, 1, -14)
-	N[22].AnchorPoint = Vector2.new(0.5, 1)
-	N[22].BackgroundTransparency = 1
+	N[22].Name = "CardBefore"
+	N[22].Size = UDim2.new(0.47, 0, 1, 0)
+	N[22].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 	N[22].BorderSizePixel = 0
-	N[22].Parent = N[19]
-	N[22]:SetAttribute("HResV", "{\"portrait\":{\"size\":[1,-16,0,60],\"layout\":{\"dir\":\"Vertical\"}}}")
-	do local m = Instance.new("UIListLayout") m.FillDirection = Enum.FillDirection.Horizontal m.Padding = UDim.new(0, 6) m.HorizontalAlignment = Enum.HorizontalAlignment.Center m.VerticalAlignment = Enum.VerticalAlignment.Center m.SortOrder = Enum.SortOrder.LayoutOrder m.Parent = N[22] end
-	N[23] = Instance.new("Frame")
-	N[23].Name = "ChipTokens"
-	N[23].Size = UDim2.new(0.48, -3, 1, 0)
-	N[23].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	N[22].Parent = N[21]
+	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 14) m.Parent = N[22] end
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 2 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[22] end
+	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(246, 158, 196)), ColorSequenceKeypoint.new(1, Color3.fromRGB(230, 120, 168))}) m.Rotation = 45 m.Parent = N[22] end
+	N[23] = Instance.new("TextLabel")
+	N[23].Name = "Cap"
+	N[23].Size = UDim2.new(1, -24, 0, 24)
+	N[23].Position = UDim2.new(0.5, 0, 0, 16)
+	N[23].AnchorPoint = Vector2.new(0.5, 0)
+	N[23].BackgroundTransparency = 1
 	N[23].BorderSizePixel = 0
-	N[23].LayoutOrder = 1
+	N[23].Text = "RENAISSANCE 0"
+	N[23].Font = Enum.Font.LuckiestGuy
+	N[23].TextColor3 = Color3.fromRGB(255, 255, 255)
+	N[23].TextSize = 17
+	N[23].TextWrapped = false
+	N[23].TextTruncate = Enum.TextTruncate.AtEnd
+	N[23].TextXAlignment = Enum.TextXAlignment.Center
+	N[23].TextYAlignment = Enum.TextYAlignment.Center
 	N[23].Parent = N[22]
-	N[23]:SetAttribute("HResV", "{\"portrait\":{\"size\":[1,0,0,28]}}")
-	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 8) m.Parent = N[23] end
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(140, 88, 24) m.Thickness = 1 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[23] end
-	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 216, 130)), ColorSequenceKeypoint.new(1, Color3.fromRGB(212, 150, 54))}) m.Rotation = 90 m.Parent = N[23] end
-	N[24] = Instance.new("ImageLabel")
-	N[24].Name = "Icon"
-	N[24].Size = UDim2.new(0, 30, 0, 30)
-	N[24].Position = UDim2.new(0, 8, 0.5, 0)
-	N[24].AnchorPoint = Vector2.new(0, 0.5)
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 2 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[23] end
+	N[24] = Instance.new("TextLabel")
+	N[24].Name = "Val"
+	N[24].Size = UDim2.new(1, -24, 0, 76)
+	N[24].Position = UDim2.new(0.5, 0, 0, 40)
+	N[24].AnchorPoint = Vector2.new(0.5, 0)
 	N[24].BackgroundTransparency = 1
 	N[24].BorderSizePixel = 0
-	N[24].Image = "rbxassetid://17368097932"
-	N[24].ScaleType = Enum.ScaleType.Fit
-	N[24].Parent = N[23]
-	N[25] = Instance.new("TextLabel")
-	N[25].Name = "Text"
-	N[25].Size = UDim2.new(1, -44, 1, 0)
-	N[25].Position = UDim2.new(0, 40, 0, 0)
+	N[24].Text = "×1"
+	N[24].Font = Enum.Font.LuckiestGuy
+	N[24].TextColor3 = Color3.fromRGB(255, 255, 255)
+	N[24].TextSize = 54
+	N[24].TextWrapped = false
+	N[24].TextXAlignment = Enum.TextXAlignment.Center
+	N[24].TextYAlignment = Enum.TextYAlignment.Center
+	N[24].Parent = N[22]
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 4 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[24] end
+	N[25] = Instance.new("Frame")
+	N[25].Name = "Chips"
+	N[25].Size = UDim2.new(1, -20, 0, 42)
+	N[25].Position = UDim2.new(0.5, 0, 1, -14)
+	N[25].AnchorPoint = Vector2.new(0.5, 1)
 	N[25].BackgroundTransparency = 1
 	N[25].BorderSizePixel = 0
-	N[25].Text = "0"
-	N[25].Font = Enum.Font.LuckiestGuy
-	N[25].TextColor3 = Color3.fromRGB(255, 255, 255)
-	N[25].TextSize = 17
-	N[25].TextWrapped = false
-	N[25].TextTruncate = Enum.TextTruncate.AtEnd
-	N[25].TextXAlignment = Enum.TextXAlignment.Center
-	N[25].TextYAlignment = Enum.TextYAlignment.Center
-	N[25].Parent = N[23]
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[25] end
+	N[25].Parent = N[22]
+	N[25]:SetAttribute("HResV", "{\"portrait\":{\"size\":[1,-16,0,60],\"layout\":{\"dir\":\"Vertical\"}}}")
+	do local m = Instance.new("UIListLayout") m.FillDirection = Enum.FillDirection.Horizontal m.Padding = UDim.new(0, 6) m.HorizontalAlignment = Enum.HorizontalAlignment.Center m.VerticalAlignment = Enum.VerticalAlignment.Center m.SortOrder = Enum.SortOrder.LayoutOrder m.Parent = N[25] end
 	N[26] = Instance.new("Frame")
-	N[26].Name = "ChipFarms"
+	N[26].Name = "ChipTokens"
 	N[26].Size = UDim2.new(0.48, -3, 1, 0)
 	N[26].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 	N[26].BorderSizePixel = 0
-	N[26].LayoutOrder = 3
-	N[26].Parent = N[22]
+	N[26].LayoutOrder = 1
+	N[26].Parent = N[25]
 	N[26]:SetAttribute("HResV", "{\"portrait\":{\"size\":[1,0,0,28]}}")
 	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 8) m.Parent = N[26] end
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[26] end
-	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(52, 190, 130)), ColorSequenceKeypoint.new(1, Color3.fromRGB(30, 150, 100))}) m.Rotation = 90 m.Parent = N[26] end
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(140, 88, 24) m.Thickness = 1 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[26] end
+	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 216, 130)), ColorSequenceKeypoint.new(1, Color3.fromRGB(212, 150, 54))}) m.Rotation = 90 m.Parent = N[26] end
 	N[27] = Instance.new("ImageLabel")
 	N[27].Name = "Icon"
 	N[27].Size = UDim2.new(0, 30, 0, 30)
@@ -341,138 +349,138 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[27].AnchorPoint = Vector2.new(0, 0.5)
 	N[27].BackgroundTransparency = 1
 	N[27].BorderSizePixel = 0
-	N[27].Image = "rbxassetid://17368164592"
+	N[27].Image = "rbxassetid://17368097932"
 	N[27].ScaleType = Enum.ScaleType.Fit
 	N[27].Parent = N[26]
 	N[28] = Instance.new("TextLabel")
 	N[28].Name = "Text"
-	N[28].Size = UDim2.new(1, -38, 1, 0)
-	N[28].Position = UDim2.new(0, 34, 0, 0)
+	N[28].Size = UDim2.new(1, -44, 1, 0)
+	N[28].Position = UDim2.new(0, 40, 0, 0)
 	N[28].BackgroundTransparency = 1
 	N[28].BorderSizePixel = 0
-	N[28].Text = "1/4"
+	N[28].Text = "0"
 	N[28].Font = Enum.Font.LuckiestGuy
 	N[28].TextColor3 = Color3.fromRGB(255, 255, 255)
-	N[28].TextSize = 16
+	N[28].TextSize = 17
 	N[28].TextWrapped = false
 	N[28].TextTruncate = Enum.TextTruncate.AtEnd
 	N[28].TextXAlignment = Enum.TextXAlignment.Center
 	N[28].TextYAlignment = Enum.TextYAlignment.Center
 	N[28].Parent = N[26]
 	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[28] end
-	N[29] = Instance.new("ImageLabel")
-	N[29].Name = "Arrow"
-	N[29].Size = UDim2.new(0, 54, 0, 54)
-	N[29].Position = UDim2.new(0.5, 0, 0.5, 0)
-	N[29].AnchorPoint = Vector2.new(0.5, 0.5)
-	N[29].BackgroundTransparency = 1
+	N[29] = Instance.new("Frame")
+	N[29].Name = "ChipFarms"
+	N[29].Size = UDim2.new(0.48, -3, 1, 0)
+	N[29].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 	N[29].BorderSizePixel = 0
-	N[29].ZIndex = 3
-	N[29].Image = "rbxassetid://15403015683"
-	N[29].ScaleType = Enum.ScaleType.Fit
-	N[29].Parent = N[18]
-	N[30] = Instance.new("Frame")
-	N[30].Name = "CardAfter"
-	N[30].Size = UDim2.new(0.47, 0, 1, 0)
-	N[30].Position = UDim2.new(1, 0, 0, 0)
-	N[30].AnchorPoint = Vector2.new(1, 0)
-	N[30].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	N[29].LayoutOrder = 3
+	N[29].Parent = N[25]
+	N[29]:SetAttribute("HResV", "{\"portrait\":{\"size\":[1,0,0,28]}}")
+	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 8) m.Parent = N[29] end
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[29] end
+	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(52, 190, 130)), ColorSequenceKeypoint.new(1, Color3.fromRGB(30, 150, 100))}) m.Rotation = 90 m.Parent = N[29] end
+	N[30] = Instance.new("ImageLabel")
+	N[30].Name = "Icon"
+	N[30].Size = UDim2.new(0, 30, 0, 30)
+	N[30].Position = UDim2.new(0, 8, 0.5, 0)
+	N[30].AnchorPoint = Vector2.new(0, 0.5)
+	N[30].BackgroundTransparency = 1
 	N[30].BorderSizePixel = 0
-	N[30].Parent = N[18]
-	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 14) m.Parent = N[30] end
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 2 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[30] end
-	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(246, 158, 196)), ColorSequenceKeypoint.new(1, Color3.fromRGB(230, 120, 168))}) m.Rotation = 45 m.Parent = N[30] end
+	N[30].Image = "rbxassetid://17368164592"
+	N[30].ScaleType = Enum.ScaleType.Fit
+	N[30].Parent = N[29]
 	N[31] = Instance.new("TextLabel")
-	N[31].Name = "Cap"
-	N[31].Size = UDim2.new(1, -24, 0, 24)
-	N[31].Position = UDim2.new(0.5, 0, 0, 16)
-	N[31].AnchorPoint = Vector2.new(0.5, 0)
+	N[31].Name = "Text"
+	N[31].Size = UDim2.new(1, -38, 1, 0)
+	N[31].Position = UDim2.new(0, 34, 0, 0)
 	N[31].BackgroundTransparency = 1
 	N[31].BorderSizePixel = 0
-	N[31].Text = "RENAISSANCE 1"
+	N[31].Text = "1/4"
 	N[31].Font = Enum.Font.LuckiestGuy
 	N[31].TextColor3 = Color3.fromRGB(255, 255, 255)
-	N[31].TextSize = 17
+	N[31].TextSize = 16
 	N[31].TextWrapped = false
 	N[31].TextTruncate = Enum.TextTruncate.AtEnd
 	N[31].TextXAlignment = Enum.TextXAlignment.Center
 	N[31].TextYAlignment = Enum.TextYAlignment.Center
-	N[31].Parent = N[30]
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 2 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[31] end
-	N[32] = Instance.new("TextLabel")
-	N[32].Name = "Val"
-	N[32].Size = UDim2.new(1, -24, 0, 76)
-	N[32].Position = UDim2.new(0.5, 0, 0, 40)
-	N[32].AnchorPoint = Vector2.new(0.5, 0)
+	N[31].Parent = N[29]
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[31] end
+	N[32] = Instance.new("ImageLabel")
+	N[32].Name = "Arrow"
+	N[32].Size = UDim2.new(0, 54, 0, 54)
+	N[32].Position = UDim2.new(0.5, 0, 0.5, 0)
+	N[32].AnchorPoint = Vector2.new(0.5, 0.5)
 	N[32].BackgroundTransparency = 1
 	N[32].BorderSizePixel = 0
-	N[32].Text = "×1,5"
-	N[32].Font = Enum.Font.LuckiestGuy
-	N[32].TextColor3 = Color3.fromRGB(255, 255, 255)
-	N[32].TextSize = 54
-	N[32].TextWrapped = false
-	N[32].TextXAlignment = Enum.TextXAlignment.Center
-	N[32].TextYAlignment = Enum.TextYAlignment.Center
-	N[32].Parent = N[30]
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 3 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[32] end
+	N[32].ZIndex = 3
+	N[32].Image = "rbxassetid://15403015683"
+	N[32].ScaleType = Enum.ScaleType.Fit
+	N[32].Parent = N[21]
 	N[33] = Instance.new("Frame")
-	N[33].Name = "Chips"
-	N[33].Size = UDim2.new(1, -20, 0, 42)
-	N[33].Position = UDim2.new(0.5, 0, 1, -14)
-	N[33].AnchorPoint = Vector2.new(0.5, 1)
-	N[33].BackgroundTransparency = 1
+	N[33].Name = "CardAfter"
+	N[33].Size = UDim2.new(0.47, 0, 1, 0)
+	N[33].Position = UDim2.new(1, 0, 0, 0)
+	N[33].AnchorPoint = Vector2.new(1, 0)
+	N[33].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 	N[33].BorderSizePixel = 0
-	N[33].Parent = N[30]
-	N[33]:SetAttribute("HResV", "{\"portrait\":{\"size\":[1,-16,0,60],\"layout\":{\"dir\":\"Vertical\"}}}")
-	do local m = Instance.new("UIListLayout") m.FillDirection = Enum.FillDirection.Horizontal m.Padding = UDim.new(0, 6) m.HorizontalAlignment = Enum.HorizontalAlignment.Center m.VerticalAlignment = Enum.VerticalAlignment.Center m.SortOrder = Enum.SortOrder.LayoutOrder m.Parent = N[33] end
-	N[34] = Instance.new("Frame")
-	N[34].Name = "ChipTokens"
-	N[34].Size = UDim2.new(0.48, -3, 1, 0)
-	N[34].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	N[33].Parent = N[21]
+	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 14) m.Parent = N[33] end
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 2 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[33] end
+	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(246, 158, 196)), ColorSequenceKeypoint.new(1, Color3.fromRGB(230, 120, 168))}) m.Rotation = 45 m.Parent = N[33] end
+	N[34] = Instance.new("TextLabel")
+	N[34].Name = "Cap"
+	N[34].Size = UDim2.new(1, -24, 0, 24)
+	N[34].Position = UDim2.new(0.5, 0, 0, 16)
+	N[34].AnchorPoint = Vector2.new(0.5, 0)
+	N[34].BackgroundTransparency = 1
 	N[34].BorderSizePixel = 0
-	N[34].LayoutOrder = 1
+	N[34].Text = "RENAISSANCE 1"
+	N[34].Font = Enum.Font.LuckiestGuy
+	N[34].TextColor3 = Color3.fromRGB(255, 255, 255)
+	N[34].TextSize = 17
+	N[34].TextWrapped = false
+	N[34].TextTruncate = Enum.TextTruncate.AtEnd
+	N[34].TextXAlignment = Enum.TextXAlignment.Center
+	N[34].TextYAlignment = Enum.TextYAlignment.Center
 	N[34].Parent = N[33]
-	N[34]:SetAttribute("HResV", "{\"portrait\":{\"size\":[1,0,0,28]}}")
-	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 8) m.Parent = N[34] end
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(140, 88, 24) m.Thickness = 1 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[34] end
-	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 216, 130)), ColorSequenceKeypoint.new(1, Color3.fromRGB(212, 150, 54))}) m.Rotation = 90 m.Parent = N[34] end
-	N[35] = Instance.new("ImageLabel")
-	N[35].Name = "Icon"
-	N[35].Size = UDim2.new(0, 30, 0, 30)
-	N[35].Position = UDim2.new(0, 8, 0.5, 0)
-	N[35].AnchorPoint = Vector2.new(0, 0.5)
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 2 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[34] end
+	N[35] = Instance.new("TextLabel")
+	N[35].Name = "Val"
+	N[35].Size = UDim2.new(1, -24, 0, 76)
+	N[35].Position = UDim2.new(0.5, 0, 0, 40)
+	N[35].AnchorPoint = Vector2.new(0.5, 0)
 	N[35].BackgroundTransparency = 1
 	N[35].BorderSizePixel = 0
-	N[35].Image = "rbxassetid://17368097932"
-	N[35].ScaleType = Enum.ScaleType.Fit
-	N[35].Parent = N[34]
-	N[36] = Instance.new("TextLabel")
-	N[36].Name = "Text"
-	N[36].Size = UDim2.new(1, -44, 1, 0)
-	N[36].Position = UDim2.new(0, 40, 0, 0)
+	N[35].Text = "×1,5"
+	N[35].Font = Enum.Font.LuckiestGuy
+	N[35].TextColor3 = Color3.fromRGB(255, 255, 255)
+	N[35].TextSize = 54
+	N[35].TextWrapped = false
+	N[35].TextXAlignment = Enum.TextXAlignment.Center
+	N[35].TextYAlignment = Enum.TextYAlignment.Center
+	N[35].Parent = N[33]
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 4 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[35] end
+	N[36] = Instance.new("Frame")
+	N[36].Name = "Chips"
+	N[36].Size = UDim2.new(1, -20, 0, 42)
+	N[36].Position = UDim2.new(0.5, 0, 1, -14)
+	N[36].AnchorPoint = Vector2.new(0.5, 1)
 	N[36].BackgroundTransparency = 1
 	N[36].BorderSizePixel = 0
-	N[36].Text = "+1"
-	N[36].Font = Enum.Font.LuckiestGuy
-	N[36].TextColor3 = Color3.fromRGB(255, 255, 255)
-	N[36].TextSize = 17
-	N[36].TextWrapped = false
-	N[36].TextTruncate = Enum.TextTruncate.AtEnd
-	N[36].TextXAlignment = Enum.TextXAlignment.Center
-	N[36].TextYAlignment = Enum.TextYAlignment.Center
-	N[36].Parent = N[34]
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[36] end
+	N[36].Parent = N[33]
+	N[36]:SetAttribute("HResV", "{\"portrait\":{\"size\":[1,-16,0,60],\"layout\":{\"dir\":\"Vertical\"}}}")
+	do local m = Instance.new("UIListLayout") m.FillDirection = Enum.FillDirection.Horizontal m.Padding = UDim.new(0, 6) m.HorizontalAlignment = Enum.HorizontalAlignment.Center m.VerticalAlignment = Enum.VerticalAlignment.Center m.SortOrder = Enum.SortOrder.LayoutOrder m.Parent = N[36] end
 	N[37] = Instance.new("Frame")
-	N[37].Name = "ChipFarms"
+	N[37].Name = "ChipTokens"
 	N[37].Size = UDim2.new(0.48, -3, 1, 0)
 	N[37].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 	N[37].BorderSizePixel = 0
-	N[37].LayoutOrder = 3
-	N[37].Parent = N[33]
+	N[37].LayoutOrder = 1
+	N[37].Parent = N[36]
 	N[37]:SetAttribute("HResV", "{\"portrait\":{\"size\":[1,0,0,28]}}")
 	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 8) m.Parent = N[37] end
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[37] end
-	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(52, 190, 130)), ColorSequenceKeypoint.new(1, Color3.fromRGB(30, 150, 100))}) m.Rotation = 90 m.Parent = N[37] end
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(140, 88, 24) m.Thickness = 1 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[37] end
+	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 216, 130)), ColorSequenceKeypoint.new(1, Color3.fromRGB(212, 150, 54))}) m.Rotation = 90 m.Parent = N[37] end
 	N[38] = Instance.new("ImageLabel")
 	N[38].Name = "Icon"
 	N[38].Size = UDim2.new(0, 30, 0, 30)
@@ -480,19 +488,19 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[38].AnchorPoint = Vector2.new(0, 0.5)
 	N[38].BackgroundTransparency = 1
 	N[38].BorderSizePixel = 0
-	N[38].Image = "rbxassetid://17368164592"
+	N[38].Image = "rbxassetid://17368097932"
 	N[38].ScaleType = Enum.ScaleType.Fit
 	N[38].Parent = N[37]
 	N[39] = Instance.new("TextLabel")
 	N[39].Name = "Text"
-	N[39].Size = UDim2.new(1, -38, 1, 0)
-	N[39].Position = UDim2.new(0, 34, 0, 0)
+	N[39].Size = UDim2.new(1, -44, 1, 0)
+	N[39].Position = UDim2.new(0, 40, 0, 0)
 	N[39].BackgroundTransparency = 1
 	N[39].BorderSizePixel = 0
-	N[39].Text = "2/4"
+	N[39].Text = "+1"
 	N[39].Font = Enum.Font.LuckiestGuy
 	N[39].TextColor3 = Color3.fromRGB(255, 255, 255)
-	N[39].TextSize = 16
+	N[39].TextSize = 17
 	N[39].TextWrapped = false
 	N[39].TextTruncate = Enum.TextTruncate.AtEnd
 	N[39].TextXAlignment = Enum.TextXAlignment.Center
@@ -500,523 +508,604 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[39].Parent = N[37]
 	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[39] end
 	N[40] = Instance.new("Frame")
-	N[40].Name = "CompareMini"
-	N[40].Size = UDim2.new(1, -6, 0, 48)
-	N[40].BackgroundTransparency = 1
+	N[40].Name = "ChipFarms"
+	N[40].Size = UDim2.new(0.48, -3, 1, 0)
+	N[40].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 	N[40].BorderSizePixel = 0
-	N[40].Visible = false
-	N[40].LayoutOrder = 2
-	N[40].Parent = N[17]
-	N[40]:SetAttribute("HResV", "{\"portrait\":{\"visible\":true},\"tablet\":{\"visible\":true}}")
-	N[41] = Instance.new("TextLabel")
-	N[41].Name = "MiniAvant"
-	N[41].Size = UDim2.new(0.5, -22, 1, 0)
-	N[41].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	N[40].LayoutOrder = 3
+	N[40].Parent = N[36]
+	N[40]:SetAttribute("HResV", "{\"portrait\":{\"size\":[1,0,0,28]}}")
+	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 8) m.Parent = N[40] end
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[40] end
+	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(52, 190, 130)), ColorSequenceKeypoint.new(1, Color3.fromRGB(30, 150, 100))}) m.Rotation = 90 m.Parent = N[40] end
+	N[41] = Instance.new("ImageLabel")
+	N[41].Name = "Icon"
+	N[41].Size = UDim2.new(0, 30, 0, 30)
+	N[41].Position = UDim2.new(0, 8, 0.5, 0)
+	N[41].AnchorPoint = Vector2.new(0, 0.5)
+	N[41].BackgroundTransparency = 1
 	N[41].BorderSizePixel = 0
-	N[41].Text = "R0  ×1  ⭐0  🏠1/4"
-	N[41].Font = Enum.Font.LuckiestGuy
-	N[41].TextColor3 = Color3.fromRGB(255, 255, 255)
-	N[41].TextSize = 15
-	N[41].TextWrapped = false
-	N[41].TextTruncate = Enum.TextTruncate.AtEnd
-	N[41].TextXAlignment = Enum.TextXAlignment.Center
-	N[41].TextYAlignment = Enum.TextYAlignment.Center
-	N[41].TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
-	N[41].TextStrokeTransparency = 0
+	N[41].Image = "rbxassetid://17368164592"
+	N[41].ScaleType = Enum.ScaleType.Fit
 	N[41].Parent = N[40]
-	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 14) m.Parent = N[41] end
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 2 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[41] end
-	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(246, 158, 196)), ColorSequenceKeypoint.new(1, Color3.fromRGB(230, 120, 168))}) m.Rotation = 45 m.Parent = N[41] end
-	N[42] = Instance.new("ImageLabel")
-	N[42].Name = "Fleche"
-	N[42].Size = UDim2.new(0, 26, 0, 26)
-	N[42].Position = UDim2.new(0.5, 0, 0.5, 0)
-	N[42].AnchorPoint = Vector2.new(0.5, 0.5)
+	N[42] = Instance.new("TextLabel")
+	N[42].Name = "Text"
+	N[42].Size = UDim2.new(1, -38, 1, 0)
+	N[42].Position = UDim2.new(0, 34, 0, 0)
 	N[42].BackgroundTransparency = 1
 	N[42].BorderSizePixel = 0
-	N[42].ZIndex = 3
-	N[42].Image = "rbxassetid://15403015683"
-	N[42].ScaleType = Enum.ScaleType.Fit
+	N[42].Text = "2/4"
+	N[42].Font = Enum.Font.LuckiestGuy
+	N[42].TextColor3 = Color3.fromRGB(255, 255, 255)
+	N[42].TextSize = 16
+	N[42].TextWrapped = false
+	N[42].TextTruncate = Enum.TextTruncate.AtEnd
+	N[42].TextXAlignment = Enum.TextXAlignment.Center
+	N[42].TextYAlignment = Enum.TextYAlignment.Center
 	N[42].Parent = N[40]
-	N[43] = Instance.new("TextLabel")
-	N[43].Name = "MiniApres"
-	N[43].Size = UDim2.new(0.5, -22, 1, 0)
-	N[43].Position = UDim2.new(1, 0, 0, 0)
-	N[43].AnchorPoint = Vector2.new(1, 0)
-	N[43].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[42] end
+	N[43] = Instance.new("Frame")
+	N[43].Name = "CompareMini"
+	N[43].Size = UDim2.new(1, -6, 0, 48)
+	N[43].BackgroundTransparency = 1
 	N[43].BorderSizePixel = 0
-	N[43].Text = "R1  ×1,5  ⭐+1  🏠2/4"
-	N[43].Font = Enum.Font.LuckiestGuy
-	N[43].TextColor3 = Color3.fromRGB(255, 255, 255)
-	N[43].TextSize = 15
-	N[43].TextWrapped = false
-	N[43].TextTruncate = Enum.TextTruncate.AtEnd
-	N[43].TextXAlignment = Enum.TextXAlignment.Center
-	N[43].TextYAlignment = Enum.TextYAlignment.Center
-	N[43].TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
-	N[43].TextStrokeTransparency = 0
-	N[43].Parent = N[40]
-	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 14) m.Parent = N[43] end
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 2 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[43] end
-	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(246, 158, 196)), ColorSequenceKeypoint.new(1, Color3.fromRGB(230, 120, 168))}) m.Rotation = 45 m.Parent = N[43] end
-	N[44] = Instance.new("Frame")
-	N[44].Name = "UnlockBar"
-	N[44].Size = UDim2.new(1, -6, 0, 40)
+	N[43].Visible = false
+	N[43].LayoutOrder = 2
+	N[43].Parent = N[20]
+	N[43]:SetAttribute("HResV", "{\"portrait\":{\"visible\":true},\"tablet\":{\"visible\":true}}")
+	N[44] = Instance.new("TextLabel")
+	N[44].Name = "MiniAvant"
+	N[44].Size = UDim2.new(0.5, -22, 1, 0)
 	N[44].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 	N[44].BorderSizePixel = 0
-	N[44].LayoutOrder = 3
-	N[44].Parent = N[17]
+	N[44].Text = "R0  ×1  ⭐0  🏠1/4"
+	N[44].Font = Enum.Font.LuckiestGuy
+	N[44].TextColor3 = Color3.fromRGB(255, 255, 255)
+	N[44].TextSize = 15
+	N[44].TextWrapped = false
+	N[44].TextTruncate = Enum.TextTruncate.AtEnd
+	N[44].TextXAlignment = Enum.TextXAlignment.Center
+	N[44].TextYAlignment = Enum.TextYAlignment.Center
+	N[44].TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+	N[44].TextStrokeTransparency = 0
+	N[44].Parent = N[43]
 	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 14) m.Parent = N[44] end
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(140, 88, 24) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[44] end
-	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 216, 130)), ColorSequenceKeypoint.new(1, Color3.fromRGB(212, 150, 54))}) m.Rotation = 90 m.Parent = N[44] end
-	N[45] = Instance.new("TextLabel")
-	N[45].Name = "Text"
-	N[45].Size = UDim2.new(1, -24, 1, 0)
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 2 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[44] end
+	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(246, 158, 196)), ColorSequenceKeypoint.new(1, Color3.fromRGB(230, 120, 168))}) m.Rotation = 45 m.Parent = N[44] end
+	N[45] = Instance.new("ImageLabel")
+	N[45].Name = "Fleche"
+	N[45].Size = UDim2.new(0, 26, 0, 26)
 	N[45].Position = UDim2.new(0.5, 0, 0.5, 0)
 	N[45].AnchorPoint = Vector2.new(0.5, 0.5)
 	N[45].BackgroundTransparency = 1
 	N[45].BorderSizePixel = 0
-	N[45].Text = "DÉBLOQUE : LA ZONE DE FARM DU VOLCAN"
-	N[45].Font = Enum.Font.LuckiestGuy
-	N[45].TextColor3 = Color3.fromRGB(66, 38, 12)
-	N[45].TextSize = 16
-	N[45].TextWrapped = false
-	N[45].TextTruncate = Enum.TextTruncate.AtEnd
-	N[45].TextXAlignment = Enum.TextXAlignment.Center
-	N[45].TextYAlignment = Enum.TextYAlignment.Center
-	N[45].Parent = N[44]
-	N[46] = Instance.new("Frame")
-	N[46].Name = "Warn"
-	N[46].Size = UDim2.new(1, -6, 0, 34)
-	N[46].BackgroundTransparency = 1
+	N[45].ZIndex = 3
+	N[45].Image = "rbxassetid://15403015683"
+	N[45].ScaleType = Enum.ScaleType.Fit
+	N[45].Parent = N[43]
+	N[46] = Instance.new("TextLabel")
+	N[46].Name = "MiniApres"
+	N[46].Size = UDim2.new(0.5, -22, 1, 0)
+	N[46].Position = UDim2.new(1, 0, 0, 0)
+	N[46].AnchorPoint = Vector2.new(1, 0)
+	N[46].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 	N[46].BorderSizePixel = 0
-	N[46].LayoutOrder = 4
-	N[46].Parent = N[17]
-	N[47] = Instance.new("ImageLabel")
-	N[47].Name = "IcoG"
-	N[47].Size = UDim2.new(0, 30, 0, 30)
-	N[47].Position = UDim2.new(0.5, -272, 0.5, 0)
-	N[47].AnchorPoint = Vector2.new(1, 0.5)
-	N[47].BackgroundTransparency = 1
+	N[46].Text = "R1  ×1,5  ⭐+1  🏠2/4"
+	N[46].Font = Enum.Font.LuckiestGuy
+	N[46].TextColor3 = Color3.fromRGB(255, 255, 255)
+	N[46].TextSize = 15
+	N[46].TextWrapped = false
+	N[46].TextTruncate = Enum.TextTruncate.AtEnd
+	N[46].TextXAlignment = Enum.TextXAlignment.Center
+	N[46].TextYAlignment = Enum.TextYAlignment.Center
+	N[46].TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
+	N[46].TextStrokeTransparency = 0
+	N[46].Parent = N[43]
+	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 14) m.Parent = N[46] end
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 2 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[46] end
+	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(246, 158, 196)), ColorSequenceKeypoint.new(1, Color3.fromRGB(230, 120, 168))}) m.Rotation = 45 m.Parent = N[46] end
+	N[47] = Instance.new("Frame")
+	N[47].Name = "UnlockBar"
+	N[47].Size = UDim2.new(1, -6, 0, 40)
+	N[47].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 	N[47].BorderSizePixel = 0
-	N[47].Image = "rbxassetid://15402956142"
-	N[47].ScaleType = Enum.ScaleType.Fit
-	N[47].Parent = N[46]
-	N[47]:SetAttribute("HResV", "{\"portrait\":{\"visible\":false}}")
+	N[47].LayoutOrder = 3
+	N[47].Parent = N[20]
+	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 14) m.Parent = N[47] end
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(140, 88, 24) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[47] end
+	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 216, 130)), ColorSequenceKeypoint.new(1, Color3.fromRGB(212, 150, 54))}) m.Rotation = 90 m.Parent = N[47] end
 	N[48] = Instance.new("TextLabel")
 	N[48].Name = "Text"
-	N[48].Size = UDim2.new(0, 520, 1, 0)
+	N[48].Size = UDim2.new(1, -24, 1, 0)
 	N[48].Position = UDim2.new(0.5, 0, 0.5, 0)
 	N[48].AnchorPoint = Vector2.new(0.5, 0.5)
 	N[48].BackgroundTransparency = 1
 	N[48].BorderSizePixel = 0
-	N[48].Text = "Ton argent, tes monstres posés et tes caisses repartent à zéro !"
-	N[48].Font = Enum.Font.GothamBold
+	N[48].Text = "DÉBLOQUE : LA ZONE DE FARM DU VOLCAN"
+	N[48].Font = Enum.Font.LuckiestGuy
 	N[48].TextColor3 = Color3.fromRGB(255, 255, 255)
-	N[48].TextSize = 15
-	N[48].TextWrapped = true
+	N[48].TextSize = 16
+	N[48].TextWrapped = false
+	N[48].TextTruncate = Enum.TextTruncate.AtEnd
 	N[48].TextXAlignment = Enum.TextXAlignment.Center
 	N[48].TextYAlignment = Enum.TextYAlignment.Center
-	N[48].Parent = N[46]
-	N[48]:SetAttribute("HResV", "{\"portrait\":{\"size\":[1,-12,1,0]}}")
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[48] end
-	N[49] = Instance.new("ImageLabel")
-	N[49].Name = "IcoD"
-	N[49].Size = UDim2.new(0, 30, 0, 30)
-	N[49].Position = UDim2.new(0.5, 272, 0.5, 0)
-	N[49].AnchorPoint = Vector2.new(0, 0.5)
+	N[48].Parent = N[47]
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(140, 88, 24) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[48] end
+	N[49] = Instance.new("Frame")
+	N[49].Name = "Warn"
+	N[49].Size = UDim2.new(1, -6, 0, 40)
 	N[49].BackgroundTransparency = 1
 	N[49].BorderSizePixel = 0
-	N[49].Image = "rbxassetid://15402956142"
-	N[49].ScaleType = Enum.ScaleType.Fit
-	N[49].Parent = N[46]
-	N[49]:SetAttribute("HResV", "{\"portrait\":{\"visible\":false}}")
-	N[50] = Instance.new("Frame")
-	N[50].Name = "MoneyGauge"
-	N[50].Size = UDim2.new(1, -6, 0, 48)
+	N[49].LayoutOrder = 4
+	N[49].Parent = N[20]
+	N[50] = Instance.new("ImageLabel")
+	N[50].Name = "IcoG"
+	N[50].Size = UDim2.new(0, 32, 0, 32)
+	N[50].Position = UDim2.new(0.5, -292, 0.5, 0)
+	N[50].AnchorPoint = Vector2.new(1, 0.5)
 	N[50].BackgroundTransparency = 1
 	N[50].BorderSizePixel = 0
-	N[50].LayoutOrder = 5
-	N[50].Parent = N[17]
-	N[51] = Instance.new("ImageLabel")
-	N[51].Name = "Icon"
-	N[51].Size = UDim2.new(0, 48, 0, 48)
-	N[51].Position = UDim2.new(0, 0, 0.5, 0)
-	N[51].AnchorPoint = Vector2.new(0, 0.5)
+	N[50].Image = "rbxassetid://15402956142"
+	N[50].ScaleType = Enum.ScaleType.Fit
+	N[50].Parent = N[49]
+	N[50]:SetAttribute("HResV", "{\"portrait\":{\"visible\":false},\"tablet\":{\"visible\":false}}")
+	N[51] = Instance.new("TextLabel")
+	N[51].Name = "Text"
+	N[51].Size = UDim2.new(0, 560, 1, 0)
+	N[51].Position = UDim2.new(0.5, 0, 0.5, 0)
+	N[51].AnchorPoint = Vector2.new(0.5, 0.5)
 	N[51].BackgroundTransparency = 1
 	N[51].BorderSizePixel = 0
-	N[51].ZIndex = 6
-	N[51].Image = "rbxassetid://15402864619"
-	N[51].ScaleType = Enum.ScaleType.Fit
-	N[51].Parent = N[50]
-	N[52] = Instance.new("Frame")
-	N[52].Name = "Track"
-	N[52].Size = UDim2.new(1, -58, 1, -6)
-	N[52].Position = UDim2.new(0, 58, 0.5, 0)
+	N[51].Text = "Ton argent, tes monstres posés et tes caisses repartent à zéro !"
+	N[51].Font = Enum.Font.GothamBold
+	N[51].TextColor3 = Color3.fromRGB(255, 255, 255)
+	N[51].TextSize = 18
+	N[51].TextWrapped = true
+	N[51].TextXAlignment = Enum.TextXAlignment.Center
+	N[51].TextYAlignment = Enum.TextYAlignment.Center
+	N[51].Parent = N[49]
+	N[51]:SetAttribute("HResV", "{\"portrait\":{\"size\":[1,-12,1,0]},\"tablet\":{\"size\":[1,-12,1,0]}}")
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[51] end
+	N[52] = Instance.new("ImageLabel")
+	N[52].Name = "IcoD"
+	N[52].Size = UDim2.new(0, 32, 0, 32)
+	N[52].Position = UDim2.new(0.5, 292, 0.5, 0)
 	N[52].AnchorPoint = Vector2.new(0, 0.5)
-	N[52].BackgroundColor3 = Color3.fromRGB(116, 44, 82)
+	N[52].BackgroundTransparency = 1
 	N[52].BorderSizePixel = 0
-	N[52].ClipsDescendants = true
-	N[52].Parent = N[50]
-	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 1000) m.Parent = N[52] end
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 2 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[52] end
+	N[52].Image = "rbxassetid://15402956142"
+	N[52].ScaleType = Enum.ScaleType.Fit
+	N[52].Parent = N[49]
+	N[52]:SetAttribute("HResV", "{\"portrait\":{\"visible\":false},\"tablet\":{\"visible\":false}}")
 	N[53] = Instance.new("Frame")
-	N[53].Name = "Fill"
-	N[53].Size = UDim2.new(0.62, 0, 1, 0)
-	N[53].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	N[53].Name = "MoneyGauge"
+	N[53].Size = UDim2.new(1, -6, 0, 48)
+	N[53].BackgroundTransparency = 1
 	N[53].BorderSizePixel = 0
-	N[53].Parent = N[52]
-	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 1000) m.Parent = N[53] end
-	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 216, 130)), ColorSequenceKeypoint.new(1, Color3.fromRGB(212, 150, 54))}) m.Rotation = 0 m.Parent = N[53] end
-	N[54] = Instance.new("TextLabel")
-	N[54].Name = "Text"
-	N[54].Size = UDim2.new(1, -78, 1, 0)
-	N[54].Position = UDim2.new(0, 68, 0.5, 0)
+	N[53].LayoutOrder = 5
+	N[53].Parent = N[20]
+	N[54] = Instance.new("ImageLabel")
+	N[54].Name = "Icon"
+	N[54].Size = UDim2.new(0, 48, 0, 48)
+	N[54].Position = UDim2.new(0, 0, 0.5, 0)
 	N[54].AnchorPoint = Vector2.new(0, 0.5)
 	N[54].BackgroundTransparency = 1
 	N[54].BorderSizePixel = 0
 	N[54].ZIndex = 6
-	N[54].Text = "Argent  620 k / 1 M"
-	N[54].Font = Enum.Font.GothamBold
-	N[54].TextColor3 = Color3.fromRGB(255, 255, 255)
-	N[54].TextSize = 16
-	N[54].TextWrapped = false
-	N[54].TextTruncate = Enum.TextTruncate.AtEnd
-	N[54].TextXAlignment = Enum.TextXAlignment.Center
-	N[54].TextYAlignment = Enum.TextYAlignment.Center
-	N[54].Parent = N[50]
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[54] end
+	N[54].Image = "rbxassetid://15402864619"
+	N[54].ScaleType = Enum.ScaleType.Fit
+	N[54].Parent = N[53]
 	N[55] = Instance.new("Frame")
-	N[55].Name = "Actions"
-	N[55].Size = UDim2.new(1, 0, 0, 56)
-	N[55].Position = UDim2.new(0.5, 0, 1, 0)
-	N[55].AnchorPoint = Vector2.new(0.5, 1)
-	N[55].BackgroundTransparency = 1
+	N[55].Name = "Track"
+	N[55].Size = UDim2.new(1, -58, 1, -6)
+	N[55].Position = UDim2.new(0, 58, 0.5, 0)
+	N[55].AnchorPoint = Vector2.new(0, 0.5)
+	N[55].BackgroundColor3 = Color3.fromRGB(116, 44, 82)
 	N[55].BorderSizePixel = 0
-	N[55].Parent = N[14]
-	N[56] = Instance.new("TextButton")
-	N[56].Name = "RebirthBtn"
-	N[56].Size = UDim2.new(0.62, -6, 1, 0)
+	N[55].ClipsDescendants = true
+	N[55].Parent = N[53]
+	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 1000) m.Parent = N[55] end
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 2 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[55] end
+	N[56] = Instance.new("Frame")
+	N[56].Name = "Fill"
+	N[56].Size = UDim2.new(0.62, 0, 1, 0)
 	N[56].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 	N[56].BorderSizePixel = 0
-	N[56].Text = ""
-	N[56].Font = Enum.Font.LuckiestGuy
-	N[56].TextColor3 = Color3.fromRGB(255, 255, 255)
-	N[56].TextSize = 20
 	N[56].Parent = N[55]
-	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 14) m.Parent = N[56] end
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 2 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[56] end
-	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(52, 190, 130)), ColorSequenceKeypoint.new(1, Color3.fromRGB(30, 150, 100))}) m.Rotation = 90 m.Parent = N[56] end
-	N[57] = Instance.new("Frame")
-	N[57].Name = "Gloss"
-	N[57].Size = UDim2.new(1, 0, 0.5, 0)
-	N[57].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 1000) m.Parent = N[56] end
+	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 216, 130)), ColorSequenceKeypoint.new(1, Color3.fromRGB(212, 150, 54))}) m.Rotation = 0 m.Parent = N[56] end
+	N[57] = Instance.new("TextLabel")
+	N[57].Name = "Text"
+	N[57].Size = UDim2.new(1, -78, 1, 0)
+	N[57].Position = UDim2.new(0, 68, 0.5, 0)
+	N[57].AnchorPoint = Vector2.new(0, 0.5)
+	N[57].BackgroundTransparency = 1
 	N[57].BorderSizePixel = 0
-	N[57].Parent = N[56]
-	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 14) m.Parent = N[57] end
-	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 255, 255))}) m.Rotation = 90 m.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.72), NumberSequenceKeypoint.new(1, 1)}) m.Parent = N[57] end
-	N[58] = Instance.new("TextLabel")
-	N[58].Name = "Text"
-	N[58].Size = UDim2.new(1, -76, 1, 0)
-	N[58].Position = UDim2.new(0, 62, 0, 0)
+	N[57].ZIndex = 6
+	N[57].Text = "Argent  620 k / 1 M"
+	N[57].Font = Enum.Font.LuckiestGuy
+	N[57].TextColor3 = Color3.fromRGB(255, 255, 255)
+	N[57].TextSize = 17
+	N[57].TextWrapped = false
+	N[57].TextTruncate = Enum.TextTruncate.AtEnd
+	N[57].TextXAlignment = Enum.TextXAlignment.Center
+	N[57].TextYAlignment = Enum.TextYAlignment.Center
+	N[57].Parent = N[53]
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[57] end
+	N[58] = Instance.new("Frame")
+	N[58].Name = "Actions"
+	N[58].Size = UDim2.new(1, 0, 0, 56)
+	N[58].Position = UDim2.new(0.5, 0, 1, 0)
+	N[58].AnchorPoint = Vector2.new(0.5, 1)
 	N[58].BackgroundTransparency = 1
 	N[58].BorderSizePixel = 0
-	N[58].ZIndex = 2
-	N[58].Text = "RENAÎTRE"
-	N[58].Font = Enum.Font.LuckiestGuy
-	N[58].TextColor3 = Color3.fromRGB(255, 255, 255)
-	N[58].TextSize = 20
-	N[58].TextWrapped = false
-	N[58].TextTruncate = Enum.TextTruncate.AtEnd
-	N[58].TextXAlignment = Enum.TextXAlignment.Center
-	N[58].TextYAlignment = Enum.TextYAlignment.Center
-	N[58].Parent = N[56]
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 2 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[58] end
-	N[59] = Instance.new("Frame")
-	N[59].Name = "Logo"
-	N[59].Size = UDim2.new(0, 46, 0, 46)
-	N[59].Position = UDim2.new(0, 8, 0.5, 0)
-	N[59].AnchorPoint = Vector2.new(0, 0.5)
+	N[58].Parent = N[16]
+	N[59] = Instance.new("TextButton")
+	N[59].Name = "RebirthBtn"
+	N[59].Size = UDim2.new(0.62, -6, 1, 0)
 	N[59].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 	N[59].BorderSizePixel = 0
-	N[59].ZIndex = 3
-	N[59].Parent = N[56]
-	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 1000) m.Parent = N[59] end
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[59] end
-	N[60] = Instance.new("ImageLabel")
-	N[60].Name = "Glyph"
-	N[60].Size = UDim2.new(1, -8, 1, -8)
-	N[60].Position = UDim2.new(0.5, 0, 0.5, 0)
-	N[60].AnchorPoint = Vector2.new(0.5, 0.5)
-	N[60].BackgroundTransparency = 1
+	N[59].Text = ""
+	N[59].Font = Enum.Font.LuckiestGuy
+	N[59].TextColor3 = Color3.fromRGB(255, 255, 255)
+	N[59].TextSize = 20
+	N[59].Parent = N[58]
+	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 14) m.Parent = N[59] end
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 2 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[59] end
+	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(52, 190, 130)), ColorSequenceKeypoint.new(1, Color3.fromRGB(30, 150, 100))}) m.Rotation = 90 m.Parent = N[59] end
+	N[60] = Instance.new("Frame")
+	N[60].Name = "Gloss"
+	N[60].Size = UDim2.new(1, 0, 0.5, 0)
+	N[60].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 	N[60].BorderSizePixel = 0
-	N[60].Image = "rbxassetid://17368214873"
-	N[60].ScaleType = Enum.ScaleType.Fit
 	N[60].Parent = N[59]
-	N[61] = Instance.new("TextButton")
-	N[61].Name = "SkipBtn"
-	N[61].Size = UDim2.new(0.38, -6, 1, 0)
-	N[61].Position = UDim2.new(1, 0, 0, 0)
-	N[61].AnchorPoint = Vector2.new(1, 0)
-	N[61].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 14) m.Parent = N[60] end
+	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 255, 255))}) m.Rotation = 90 m.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.72), NumberSequenceKeypoint.new(1, 1)}) m.Parent = N[60] end
+	N[61] = Instance.new("TextLabel")
+	N[61].Name = "Text"
+	N[61].Size = UDim2.new(1, -124, 1, 0)
+	N[61].Position = UDim2.new(0.5, 0, 0.5, 0)
+	N[61].AnchorPoint = Vector2.new(0.5, 0.5)
+	N[61].BackgroundTransparency = 1
 	N[61].BorderSizePixel = 0
-	N[61].Text = ""
-	N[61].Parent = N[55]
-	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 14) m.Parent = N[61] end
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 2 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[61] end
-	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(86, 170, 242)), ColorSequenceKeypoint.new(1, Color3.fromRGB(36, 108, 190))}) m.Rotation = 90 m.Parent = N[61] end
+	N[61].ZIndex = 2
+	N[61].Text = "RENAÎTRE"
+	N[61].Font = Enum.Font.LuckiestGuy
+	N[61].TextColor3 = Color3.fromRGB(255, 255, 255)
+	N[61].TextSize = 20
+	N[61].TextWrapped = false
+	N[61].TextTruncate = Enum.TextTruncate.AtEnd
+	N[61].TextXAlignment = Enum.TextXAlignment.Center
+	N[61].TextYAlignment = Enum.TextYAlignment.Center
+	N[61].Parent = N[59]
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 2 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[61] end
+	do local m = Instance.new("UIPadding") m.PaddingTop = UDim.new(0,3) m.PaddingRight = UDim.new(0,0) m.PaddingBottom = UDim.new(0,0) m.PaddingLeft = UDim.new(0,0) m.Parent = N[61] end
 	N[62] = Instance.new("Frame")
-	N[62].Name = "Gloss"
-	N[62].Size = UDim2.new(1, 0, 0.5, 0)
+	N[62].Name = "Logo"
+	N[62].Size = UDim2.new(0, 46, 0, 46)
+	N[62].Position = UDim2.new(0, 8, 0.5, 0)
+	N[62].AnchorPoint = Vector2.new(0, 0.5)
 	N[62].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 	N[62].BorderSizePixel = 0
-	N[62].Parent = N[61]
-	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 14) m.Parent = N[62] end
-	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 255, 255))}) m.Rotation = 90 m.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.72), NumberSequenceKeypoint.new(1, 1)}) m.Parent = N[62] end
-	N[63] = Instance.new("Frame")
-	N[63].Name = "PrixRow"
-	N[63].Size = UDim2.new(1, -12, 1, 0)
+	N[62].ZIndex = 3
+	N[62].Parent = N[59]
+	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 1000) m.Parent = N[62] end
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[62] end
+	N[63] = Instance.new("ImageLabel")
+	N[63].Name = "Glyph"
+	N[63].Size = UDim2.new(1, -8, 1, -8)
 	N[63].Position = UDim2.new(0.5, 0, 0.5, 0)
 	N[63].AnchorPoint = Vector2.new(0.5, 0.5)
 	N[63].BackgroundTransparency = 1
 	N[63].BorderSizePixel = 0
-	N[63].ZIndex = 2
-	N[63].Parent = N[61]
-	do local m = Instance.new("UIListLayout") m.FillDirection = Enum.FillDirection.Horizontal m.Padding = UDim.new(0, 6) m.HorizontalAlignment = Enum.HorizontalAlignment.Center m.VerticalAlignment = Enum.VerticalAlignment.Center m.SortOrder = Enum.SortOrder.LayoutOrder m.Parent = N[63] end
-	N[64] = Instance.new("TextLabel")
-	N[64].Name = "Text"
-	N[64].Size = UDim2.new(0, 76, 1, 0)
-	N[64].BackgroundTransparency = 1
+	N[63].Image = "rbxassetid://17368214873"
+	N[63].ScaleType = Enum.ScaleType.Fit
+	N[63].Parent = N[62]
+	N[64] = Instance.new("TextButton")
+	N[64].Name = "SkipBtn"
+	N[64].Size = UDim2.new(0.38, -6, 1, 0)
+	N[64].Position = UDim2.new(1, 0, 0, 0)
+	N[64].AnchorPoint = Vector2.new(1, 0)
+	N[64].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 	N[64].BorderSizePixel = 0
-	N[64].LayoutOrder = 1
-	N[64].Text = "PASSER"
-	N[64].Font = Enum.Font.LuckiestGuy
-	N[64].TextColor3 = Color3.fromRGB(255, 255, 255)
-	N[64].TextSize = 17
-	N[64].TextWrapped = false
-	N[64].TextXAlignment = Enum.TextXAlignment.Center
-	N[64].TextYAlignment = Enum.TextYAlignment.Center
-	N[64].Parent = N[63]
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[64] end
-	N[65] = Instance.new("ImageLabel")
-	N[65].Name = "RobuxIcon"
-	N[65].Size = UDim2.new(0, 38, 0, 38)
-	N[65].BackgroundTransparency = 1
+	N[64].Text = ""
+	N[64].Parent = N[58]
+	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 14) m.Parent = N[64] end
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 2 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[64] end
+	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(86, 170, 242)), ColorSequenceKeypoint.new(1, Color3.fromRGB(36, 108, 190))}) m.Rotation = 90 m.Parent = N[64] end
+	N[65] = Instance.new("Frame")
+	N[65].Name = "Gloss"
+	N[65].Size = UDim2.new(1, 0, 0.5, 0)
+	N[65].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 	N[65].BorderSizePixel = 0
-	N[65].LayoutOrder = 2
-	N[65].Image = "rbxassetid://17368048685"
-	N[65].ScaleType = Enum.ScaleType.Fit
-	N[65].Parent = N[63]
-	N[66] = Instance.new("TextLabel")
-	N[66].Name = "Prix"
-	N[66].Size = UDim2.new(0, 48, 1, 0)
+	N[65].Parent = N[64]
+	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 14) m.Parent = N[65] end
+	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 255, 255))}) m.Rotation = 90 m.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.72), NumberSequenceKeypoint.new(1, 1)}) m.Parent = N[65] end
+	N[66] = Instance.new("Frame")
+	N[66].Name = "PrixRow"
+	N[66].Size = UDim2.new(1, -12, 1, 0)
+	N[66].Position = UDim2.new(0.5, 0, 0.5, 0)
+	N[66].AnchorPoint = Vector2.new(0.5, 0.5)
 	N[66].BackgroundTransparency = 1
 	N[66].BorderSizePixel = 0
-	N[66].LayoutOrder = 3
-	N[66].Text = "199"
-	N[66].Font = Enum.Font.LuckiestGuy
-	N[66].TextColor3 = Color3.fromRGB(255, 255, 255)
-	N[66].TextSize = 17
-	N[66].TextWrapped = false
-	N[66].TextXAlignment = Enum.TextXAlignment.Left
-	N[66].TextYAlignment = Enum.TextYAlignment.Center
-	N[66].Parent = N[63]
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[66] end
-	N[67] = Instance.new("Frame")
-	N[67].Name = "PageAutel"
-	N[67].Size = UDim2.new(1, -48, 1, -62)
-	N[67].Position = UDim2.new(0.5, 0, 0, 46)
-	N[67].AnchorPoint = Vector2.new(0.5, 0)
+	N[66].ZIndex = 2
+	N[66].Parent = N[64]
+	do local m = Instance.new("UIListLayout") m.FillDirection = Enum.FillDirection.Horizontal m.Padding = UDim.new(0, 6) m.HorizontalAlignment = Enum.HorizontalAlignment.Center m.VerticalAlignment = Enum.VerticalAlignment.Center m.SortOrder = Enum.SortOrder.LayoutOrder m.Parent = N[66] end
+	N[67] = Instance.new("TextLabel")
+	N[67].Name = "Text"
+	N[67].Size = UDim2.new(0, 76, 1, 0)
 	N[67].BackgroundTransparency = 1
 	N[67].BorderSizePixel = 0
-	N[67].Visible = false
-	N[67].Parent = N[3]
-	N[68] = Instance.new("Frame")
-	N[68].Name = "TokenPill"
-	N[68].Size = UDim2.new(1, -316, 0, 40)
-	N[68].Position = UDim2.new(1, 0, 0, 0)
-	N[68].AnchorPoint = Vector2.new(1, 0)
-	N[68].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	N[67].LayoutOrder = 1
+	N[67].Text = "PASSER"
+	N[67].Font = Enum.Font.LuckiestGuy
+	N[67].TextColor3 = Color3.fromRGB(255, 255, 255)
+	N[67].TextSize = 17
+	N[67].TextWrapped = false
+	N[67].TextXAlignment = Enum.TextXAlignment.Center
+	N[67].TextYAlignment = Enum.TextYAlignment.Center
+	N[67].Parent = N[66]
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[67] end
+	do local m = Instance.new("UIPadding") m.PaddingTop = UDim.new(0,3) m.PaddingRight = UDim.new(0,0) m.PaddingBottom = UDim.new(0,0) m.PaddingLeft = UDim.new(0,0) m.Parent = N[67] end
+	N[68] = Instance.new("ImageLabel")
+	N[68].Name = "RobuxIcon"
+	N[68].Size = UDim2.new(0, 38, 0, 38)
+	N[68].BackgroundTransparency = 1
 	N[68].BorderSizePixel = 0
-	N[68].Parent = N[67]
-	N[68]:SetAttribute("HResV", "{\"portrait\":{\"size\":[1,0,0,36],\"position\":[1,0,0,48]}}")
-	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 1000) m.Parent = N[68] end
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[68] end
-	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(86, 170, 242)), ColorSequenceKeypoint.new(1, Color3.fromRGB(36, 108, 190))}) m.Rotation = 90 m.Parent = N[68] end
+	N[68].LayoutOrder = 2
+	N[68].Image = "rbxassetid://17368048685"
+	N[68].ScaleType = Enum.ScaleType.Fit
+	N[68].Parent = N[66]
 	N[69] = Instance.new("TextLabel")
-	N[69].Name = "Text"
-	N[69].Size = UDim2.new(1, -20, 1, 0)
-	N[69].Position = UDim2.new(0.5, 0, 0.5, 0)
-	N[69].AnchorPoint = Vector2.new(0.5, 0.5)
+	N[69].Name = "Prix"
+	N[69].Size = UDim2.new(0, 44, 1, 0)
 	N[69].BackgroundTransparency = 1
 	N[69].BorderSizePixel = 0
-	N[69].Text = "⭐ 6 jetons disponibles  ·  14 gagnés en tout  ·  arbre à 72"
-	N[69].Font = Enum.Font.GothamBold
+	N[69].LayoutOrder = 3
+	N[69].Text = "199"
+	N[69].Font = Enum.Font.LuckiestGuy
 	N[69].TextColor3 = Color3.fromRGB(255, 255, 255)
-	N[69].TextSize = 14
+	N[69].TextSize = 17
 	N[69].TextWrapped = false
-	N[69].TextTruncate = Enum.TextTruncate.AtEnd
+	N[69].TextXAlignment = Enum.TextXAlignment.Center
 	N[69].TextYAlignment = Enum.TextYAlignment.Center
-	N[69].Parent = N[68]
-	N[70] = Instance.new("ScrollingFrame")
-	N[70].Name = "Talents"
-	N[70].Size = UDim2.new(1, 0, 1, -118)
-	N[70].Position = UDim2.new(0, 0, 0, 50)
+	N[69].Parent = N[66]
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[69] end
+	do local m = Instance.new("UIPadding") m.PaddingTop = UDim.new(0,3) m.PaddingRight = UDim.new(0,0) m.PaddingBottom = UDim.new(0,0) m.PaddingLeft = UDim.new(0,0) m.Parent = N[69] end
+	N[70] = Instance.new("Frame")
+	N[70].Name = "PageAutel"
+	N[70].Size = UDim2.new(1, -48, 1, -62)
+	N[70].Position = UDim2.new(0.5, 0, 0, 46)
+	N[70].AnchorPoint = Vector2.new(0.5, 0)
 	N[70].BackgroundTransparency = 1
 	N[70].BorderSizePixel = 0
-	N[70].CanvasSize = UDim2.new(0, 0, 0, 0)
-	N[70].ScrollBarThickness = 0
-	N[70].AutomaticCanvasSize = Enum.AutomaticSize.Y
-	N[70].Parent = N[67]
-	N[70]:SetAttribute("HResV", "{\"portrait\":{\"size\":[1,0,1,-162],\"position\":[0,0,0,94]}}")
-	do local m = Instance.new("UIListLayout") m.FillDirection = Enum.FillDirection.Vertical m.Padding = UDim.new(0, 6) m.HorizontalAlignment = Enum.HorizontalAlignment.Center m.VerticalAlignment = Enum.VerticalAlignment.Top m.SortOrder = Enum.SortOrder.LayoutOrder m.Parent = N[70] end
+	N[70].Visible = false
+	N[70].Parent = N[3]
 	N[71] = Instance.new("Frame")
-	N[71].Name = "TalentTemplate"
-	N[71].Size = UDim2.new(1, -6, 0, 66)
-	N[71].BackgroundColor3 = Color3.fromRGB(234, 130, 176)
+	N[71].Name = "TokenPill"
+	N[71].Size = UDim2.new(1, -316, 0, 40)
+	N[71].Position = UDim2.new(1, 0, 0, 0)
+	N[71].AnchorPoint = Vector2.new(1, 0)
+	N[71].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 	N[71].BorderSizePixel = 0
-	N[71].Visible = false
 	N[71].Parent = N[70]
-	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 14) m.Parent = N[71] end
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(150, 62, 106) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[71] end
-	N[72] = Instance.new("Frame")
-	N[72].Name = "Accent"
-	N[72].Size = UDim2.new(0, 6, 1, -16)
-	N[72].Position = UDim2.new(0, 10, 0.5, 0)
-	N[72].AnchorPoint = Vector2.new(0, 0.5)
-	N[72].BackgroundColor3 = Color3.fromRGB(86, 170, 242)
+	N[71]:SetAttribute("HResV", "{\"portrait\":{\"size\":[1,0,0,36],\"position\":[1,0,0,48]}}")
+	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 1000) m.Parent = N[71] end
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[71] end
+	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(86, 170, 242)), ColorSequenceKeypoint.new(1, Color3.fromRGB(36, 108, 190))}) m.Rotation = 90 m.Parent = N[71] end
+	N[72] = Instance.new("TextLabel")
+	N[72].Name = "Text"
+	N[72].Size = UDim2.new(1, -20, 1, 0)
+	N[72].Position = UDim2.new(0.5, 0, 0.5, 0)
+	N[72].AnchorPoint = Vector2.new(0.5, 0.5)
+	N[72].BackgroundTransparency = 1
 	N[72].BorderSizePixel = 0
+	N[72].Text = "⭐ 6 jetons disponibles  ·  14 gagnés en tout  ·  arbre à 72"
+	N[72].Font = Enum.Font.GothamBold
+	N[72].TextColor3 = Color3.fromRGB(255, 255, 255)
+	N[72].TextSize = 14
+	N[72].TextWrapped = false
+	N[72].TextTruncate = Enum.TextTruncate.AtEnd
+	N[72].TextYAlignment = Enum.TextYAlignment.Center
 	N[72].Parent = N[71]
-	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 1000) m.Parent = N[72] end
-	N[73] = Instance.new("ImageLabel")
-	N[73].Name = "Icone"
-	N[73].Size = UDim2.new(0, 40, 0, 40)
-	N[73].Position = UDim2.new(0, 22, 0.5, 0)
-	N[73].AnchorPoint = Vector2.new(0, 0.5)
-	N[73].BackgroundColor3 = Color3.fromRGB(116, 44, 82)
+	N[73] = Instance.new("ScrollingFrame")
+	N[73].Name = "Talents"
+	N[73].Size = UDim2.new(1, 0, 1, -118)
+	N[73].Position = UDim2.new(0, 0, 0, 50)
+	N[73].BackgroundTransparency = 1
 	N[73].BorderSizePixel = 0
-	N[73].Image = ""
-	N[73].ScaleType = Enum.ScaleType.Fit
-	N[73].Parent = N[71]
-	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 8) m.Parent = N[73] end
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[73] end
-	N[74] = Instance.new("TextLabel")
-	N[74].Name = "Nom"
-	N[74].Size = UDim2.new(0.52, -76, 0, 22)
-	N[74].Position = UDim2.new(0, 72, 0, 10)
-	N[74].BackgroundTransparency = 1
+	N[73].CanvasSize = UDim2.new(0, 0, 0, 0)
+	N[73].ScrollBarThickness = 0
+	N[73].AutomaticCanvasSize = Enum.AutomaticSize.Y
+	N[73].Parent = N[70]
+	N[73]:SetAttribute("HResV", "{\"portrait\":{\"size\":[1,0,1,-162],\"position\":[0,0,0,94]}}")
+	do local m = Instance.new("UIPadding") m.PaddingTop = UDim.new(0,6) m.PaddingRight = UDim.new(0,4) m.PaddingBottom = UDim.new(0,6) m.PaddingLeft = UDim.new(0,4) m.Parent = N[73] end
+	do local m = Instance.new("UIListLayout") m.FillDirection = Enum.FillDirection.Vertical m.Padding = UDim.new(0, 6) m.HorizontalAlignment = Enum.HorizontalAlignment.Center m.VerticalAlignment = Enum.VerticalAlignment.Top m.SortOrder = Enum.SortOrder.LayoutOrder m.Parent = N[73] end
+	N[74] = Instance.new("Frame")
+	N[74].Name = "TalentTemplate"
+	N[74].Size = UDim2.new(1, -6, 0, 74)
+	N[74].BackgroundColor3 = Color3.fromRGB(234, 130, 176)
 	N[74].BorderSizePixel = 0
-	N[74].Text = "Trèfle"
-	N[74].Font = Enum.Font.GothamBold
-	N[74].TextColor3 = Color3.fromRGB(255, 255, 252)
-	N[74].TextSize = 16
-	N[74].TextWrapped = false
-	N[74].TextTruncate = Enum.TextTruncate.AtEnd
-	N[74].TextXAlignment = Enum.TextXAlignment.Left
-	N[74].TextYAlignment = Enum.TextYAlignment.Center
-	N[74].Parent = N[71]
-	N[75] = Instance.new("TextLabel")
-	N[75].Name = "Line"
-	N[75].Size = UDim2.new(0.66, -76, 0, 20)
-	N[75].Position = UDim2.new(0, 72, 0, 34)
-	N[75].BackgroundTransparency = 1
+	N[74].Visible = false
+	N[74].Parent = N[73]
+	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 14) m.Parent = N[74] end
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(150, 62, 106) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[74] end
+	N[75] = Instance.new("Frame")
+	N[75].Name = "Accent"
+	N[75].Size = UDim2.new(0, 6, 1, -16)
+	N[75].Position = UDim2.new(0, 10, 0.5, 0)
+	N[75].AnchorPoint = Vector2.new(0, 0.5)
+	N[75].BackgroundColor3 = Color3.fromRGB(86, 170, 242)
 	N[75].BorderSizePixel = 0
-	N[75].Text = "+3 % de chance de rareté par rang"
-	N[75].Font = Enum.Font.GothamMedium
-	N[75].TextColor3 = Color3.fromRGB(252, 224, 238)
-	N[75].TextSize = 13
-	N[75].TextWrapped = false
-	N[75].TextTruncate = Enum.TextTruncate.AtEnd
-	N[75].TextXAlignment = Enum.TextXAlignment.Left
-	N[75].TextYAlignment = Enum.TextYAlignment.Center
-	N[75].Parent = N[71]
-	N[76] = Instance.new("TextLabel")
-	N[76].Name = "Ranks"
-	N[76].Size = UDim2.new(0, 90, 0, 22)
-	N[76].Position = UDim2.new(1, -140, 0, 10)
-	N[76].AnchorPoint = Vector2.new(1, 0)
-	N[76].BackgroundTransparency = 1
+	N[75].Parent = N[74]
+	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 1000) m.Parent = N[75] end
+	N[76] = Instance.new("ImageLabel")
+	N[76].Name = "Icone"
+	N[76].Size = UDim2.new(0, 44, 0, 44)
+	N[76].Position = UDim2.new(0, 22, 0.5, 0)
+	N[76].AnchorPoint = Vector2.new(0, 0.5)
+	N[76].BackgroundColor3 = Color3.fromRGB(116, 44, 82)
 	N[76].BorderSizePixel = 0
-	N[76].Text = "rang 0/5"
-	N[76].Font = Enum.Font.GothamBold
-	N[76].TextColor3 = Color3.fromRGB(234, 178, 206)
-	N[76].TextSize = 13
-	N[76].TextWrapped = false
-	N[76].TextXAlignment = Enum.TextXAlignment.Right
-	N[76].TextYAlignment = Enum.TextYAlignment.Center
-	N[76].Parent = N[71]
-	N[77] = Instance.new("TextButton")
-	N[77].Name = "BuyBtn"
-	N[77].Size = UDim2.new(0, 120, 0, 40)
-	N[77].Position = UDim2.new(1, -14, 0.5, 0)
-	N[77].AnchorPoint = Vector2.new(1, 0.5)
-	N[77].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	N[76].Image = ""
+	N[76].ScaleType = Enum.ScaleType.Fit
+	N[76].Parent = N[74]
+	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 8) m.Parent = N[76] end
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[76] end
+	N[77] = Instance.new("TextLabel")
+	N[77].Name = "Nom"
+	N[77].Size = UDim2.new(1, -228, 0, 22)
+	N[77].Position = UDim2.new(0, 78, 0, 12)
+	N[77].BackgroundTransparency = 1
 	N[77].BorderSizePixel = 0
-	N[77].Text = "+  2 ⭐"
+	N[77].Text = "Trèfle"
 	N[77].Font = Enum.Font.GothamBold
-	N[77].TextColor3 = Color3.fromRGB(255, 255, 255)
-	N[77].TextSize = 15
-	N[77].Parent = N[71]
-	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 14) m.Parent = N[77] end
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[77] end
-	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(52, 190, 130)), ColorSequenceKeypoint.new(1, Color3.fromRGB(30, 150, 100))}) m.Rotation = 90 m.Parent = N[77] end
-	N[78] = Instance.new("Frame")
-	N[78].Name = "Actions"
-	N[78].Size = UDim2.new(1, 0, 0, 56)
-	N[78].Position = UDim2.new(0.5, 0, 1, 0)
-	N[78].AnchorPoint = Vector2.new(0.5, 1)
+	N[77].TextColor3 = Color3.fromRGB(255, 255, 252)
+	N[77].TextSize = 16
+	N[77].TextWrapped = false
+	N[77].TextTruncate = Enum.TextTruncate.AtEnd
+	N[77].TextXAlignment = Enum.TextXAlignment.Left
+	N[77].TextYAlignment = Enum.TextYAlignment.Center
+	N[77].Parent = N[74]
+	N[78] = Instance.new("TextLabel")
+	N[78].Name = "Line"
+	N[78].Size = UDim2.new(1, -228, 0, 20)
+	N[78].Position = UDim2.new(0, 78, 0, 38)
 	N[78].BackgroundTransparency = 1
 	N[78].BorderSizePixel = 0
-	N[78].Parent = N[67]
-	N[79] = Instance.new("TextButton")
-	N[79].Name = "ResetBtn"
-	N[79].Size = UDim2.new(1, 0, 1, 0)
-	N[79].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	N[78].Text = "+3 % de chance de rareté par rang"
+	N[78].Font = Enum.Font.GothamMedium
+	N[78].TextColor3 = Color3.fromRGB(252, 224, 238)
+	N[78].TextSize = 13
+	N[78].TextWrapped = false
+	N[78].TextTruncate = Enum.TextTruncate.AtEnd
+	N[78].TextXAlignment = Enum.TextXAlignment.Left
+	N[78].TextYAlignment = Enum.TextYAlignment.Center
+	N[78].Parent = N[74]
+	N[79] = Instance.new("TextLabel")
+	N[79].Name = "Ranks"
+	N[79].Size = UDim2.new(0, 128, 0, 25)
+	N[79].Position = UDim2.new(1, -14, 0, 6)
+	N[79].AnchorPoint = Vector2.new(1, 0)
+	N[79].BackgroundTransparency = 1
 	N[79].BorderSizePixel = 0
-	N[79].Text = "RÉINITIALISER L'ARBRE (gratuit)"
+	N[79].Text = "RANG 0/5"
 	N[79].Font = Enum.Font.LuckiestGuy
-	N[79].TextColor3 = Color3.fromRGB(66, 38, 12)
-	N[79].TextSize = 16
-	N[79].Parent = N[78]
-	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 14) m.Parent = N[79] end
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(140, 88, 24) m.Thickness = 2 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[79] end
-	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 216, 130)), ColorSequenceKeypoint.new(1, Color3.fromRGB(212, 150, 54))}) m.Rotation = 90 m.Parent = N[79] end
-	N[80] = Instance.new("Frame")
-	N[80].Name = "Gloss"
-	N[80].Size = UDim2.new(1, 0, 0.5, 0)
+	N[79].TextColor3 = Color3.fromRGB(255, 255, 255)
+	N[79].TextSize = 20
+	N[79].TextWrapped = false
+	N[79].TextXAlignment = Enum.TextXAlignment.Right
+	N[79].TextYAlignment = Enum.TextYAlignment.Center
+	N[79].Parent = N[74]
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(150, 62, 106) m.Thickness = 2 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[79] end
+	N[80] = Instance.new("TextButton")
+	N[80].Name = "BuyBtn"
+	N[80].Size = UDim2.new(0, 120, 0, 38)
+	N[80].Position = UDim2.new(1, -14, 1, -6)
+	N[80].AnchorPoint = Vector2.new(1, 1)
 	N[80].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 	N[80].BorderSizePixel = 0
-	N[80].Parent = N[79]
+	N[80].AutoButtonColor = false
+	N[80].Text = ""
+	N[80].Parent = N[74]
 	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 14) m.Parent = N[80] end
-	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 255, 255))}) m.Rotation = 90 m.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.72), NumberSequenceKeypoint.new(1, 1)}) m.Parent = N[80] end
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[80] end
+	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(52, 190, 130)), ColorSequenceKeypoint.new(1, Color3.fromRGB(30, 150, 100))}) m.Rotation = 90 m.Parent = N[80] end
 	N[81] = Instance.new("Frame")
-	N[81].Name = "Toast"
-	N[81].Size = UDim2.new(0.8, 0, 0, 40)
-	N[81].Position = UDim2.new(0.5, 0, 1, -14)
-	N[81].AnchorPoint = Vector2.new(0.5, 1)
-	N[81].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	N[81].Name = "Row"
+	N[81].Size = UDim2.new(1, -16, 1, 0)
+	N[81].Position = UDim2.new(0.5, 0, 0.5, 0)
+	N[81].AnchorPoint = Vector2.new(0.5, 0.5)
+	N[81].BackgroundTransparency = 1
 	N[81].BorderSizePixel = 0
-	N[81].Visible = false
-	N[81].ZIndex = 20
-	N[81].Parent = N[3]
-	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 1000) m.Parent = N[81] end
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 2 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[81] end
-	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(52, 190, 130)), ColorSequenceKeypoint.new(1, Color3.fromRGB(30, 150, 100))}) m.Rotation = 90 m.Parent = N[81] end
+	N[81].ZIndex = 2
+	N[81].Parent = N[80]
+	do local m = Instance.new("UIListLayout") m.FillDirection = Enum.FillDirection.Horizontal m.Padding = UDim.new(0, 5) m.HorizontalAlignment = Enum.HorizontalAlignment.Center m.VerticalAlignment = Enum.VerticalAlignment.Center m.SortOrder = Enum.SortOrder.LayoutOrder m.Parent = N[81] end
 	N[82] = Instance.new("TextLabel")
-	N[82].Name = "Text"
-	N[82].Size = UDim2.new(1, -20, 1, 0)
-	N[82].Position = UDim2.new(0.5, 0, 0.5, 0)
-	N[82].AnchorPoint = Vector2.new(0.5, 0.5)
+	N[82].Name = "Nb"
+	N[82].Size = UDim2.new(0, 0, 1, 0)
 	N[82].BackgroundTransparency = 1
 	N[82].BorderSizePixel = 0
-	N[82].Text = ""
-	N[82].Font = Enum.Font.GothamBold
+	N[82].AutomaticSize = Enum.AutomaticSize.X
+	N[82].ZIndex = 3
+	N[82].LayoutOrder = 1
+	N[82].Text = "2"
+	N[82].Font = Enum.Font.LuckiestGuy
 	N[82].TextColor3 = Color3.fromRGB(255, 255, 255)
-	N[82].TextSize = 15
-	N[82].TextWrapped = false
-	N[82].TextTruncate = Enum.TextTruncate.AtEnd
+	N[82].TextSize = 19
+	N[82].TextXAlignment = Enum.TextXAlignment.Center
 	N[82].TextYAlignment = Enum.TextYAlignment.Center
 	N[82].Parent = N[81]
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(16, 92, 62) m.Thickness = 2 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[82] end
+	do local m = Instance.new("UIPadding") m.PaddingTop = UDim.new(0,3) m.PaddingRight = UDim.new(0,2) m.PaddingBottom = UDim.new(0,0) m.PaddingLeft = UDim.new(0,2) m.Parent = N[82] end
+	N[83] = Instance.new("ImageLabel")
+	N[83].Name = "Etoile"
+	N[83].Size = UDim2.new(0, 26, 0, 26)
+	N[83].BackgroundTransparency = 1
+	N[83].BorderSizePixel = 0
+	N[83].ZIndex = 3
+	N[83].LayoutOrder = 2
+	N[83].Image = "rbxassetid://17368097932"
+	N[83].ScaleType = Enum.ScaleType.Fit
+	N[83].Parent = N[81]
+	N[84] = Instance.new("Frame")
+	N[84].Name = "Actions"
+	N[84].Size = UDim2.new(1, 0, 0, 56)
+	N[84].Position = UDim2.new(0.5, 0, 1, 0)
+	N[84].AnchorPoint = Vector2.new(0.5, 1)
+	N[84].BackgroundTransparency = 1
+	N[84].BorderSizePixel = 0
+	N[84].Parent = N[70]
+	N[85] = Instance.new("TextButton")
+	N[85].Name = "ResetBtn"
+	N[85].Size = UDim2.new(1, 0, 1, 0)
+	N[85].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	N[85].BorderSizePixel = 0
+	N[85].Text = "RÉINITIALISER L'ARBRE (gratuit)"
+	N[85].Font = Enum.Font.LuckiestGuy
+	N[85].TextColor3 = Color3.fromRGB(255, 255, 255)
+	N[85].TextSize = 16
+	N[85].TextStrokeColor3 = Color3.fromRGB(140, 88, 24)
+	N[85].TextStrokeTransparency = 0
+	N[85].Parent = N[84]
+	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 14) m.Parent = N[85] end
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(140, 88, 24) m.Thickness = 2 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[85] end
+	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 216, 130)), ColorSequenceKeypoint.new(1, Color3.fromRGB(212, 150, 54))}) m.Rotation = 90 m.Parent = N[85] end
+	N[86] = Instance.new("Frame")
+	N[86].Name = "Gloss"
+	N[86].Size = UDim2.new(1, 0, 0.5, 0)
+	N[86].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	N[86].BorderSizePixel = 0
+	N[86].Parent = N[85]
+	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 14) m.Parent = N[86] end
+	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 255, 255))}) m.Rotation = 90 m.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.72), NumberSequenceKeypoint.new(1, 1)}) m.Parent = N[86] end
+	N[87] = Instance.new("Frame")
+	N[87].Name = "Toast"
+	N[87].Size = UDim2.new(0.8, 0, 0, 40)
+	N[87].Position = UDim2.new(0.5, 0, 1, -14)
+	N[87].AnchorPoint = Vector2.new(0.5, 1)
+	N[87].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	N[87].BorderSizePixel = 0
+	N[87].Visible = false
+	N[87].ZIndex = 20
+	N[87].Parent = N[3]
+	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 1000) m.Parent = N[87] end
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 2 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[87] end
+	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(52, 190, 130)), ColorSequenceKeypoint.new(1, Color3.fromRGB(30, 150, 100))}) m.Rotation = 90 m.Parent = N[87] end
+	N[88] = Instance.new("TextLabel")
+	N[88].Name = "Text"
+	N[88].Size = UDim2.new(1, -20, 1, 0)
+	N[88].Position = UDim2.new(0.5, 0, 0.5, 0)
+	N[88].AnchorPoint = Vector2.new(0.5, 0.5)
+	N[88].BackgroundTransparency = 1
+	N[88].BorderSizePixel = 0
+	N[88].Text = ""
+	N[88].Font = Enum.Font.GothamBold
+	N[88].TextColor3 = Color3.fromRGB(255, 255, 255)
+	N[88].TextSize = 15
+	N[88].TextWrapped = false
+	N[88].TextTruncate = Enum.TextTruncate.AtEnd
+	N[88].TextYAlignment = Enum.TextYAlignment.Center
+	N[88].Parent = N[87]
 
 local resp = Instance.new("LocalScript")
 resp.Name = "HResController"
@@ -1141,6 +1230,16 @@ local AZUR       = Color3.fromRGB(86, 170, 242)
 local AZUR_FONCE = Color3.fromRGB(36, 108, 190)
 local CREUX      = Color3.fromRGB(116, 44, 82)    -- well (override rose) : fond d'un élément éteint
 local CREUX_BAS  = Color3.fromRGB(96, 34, 66)
+-- REGLE_TEXTE : le contour d'un texte est la teinte FONCÉE de ce qu'il recouvre.
+-- Ces trois-là servent aux chiffres des boutons d'achat de l'AUTEL, qui changent
+-- de couleur avec l'état du talent.
+local VERT_CONTOUR  = Color3.fromRGB(16, 92, 62)   -- incomeStroke
+local OR_CONTOUR    = Color3.fromRGB(140, 88, 24)  -- goldStroke
+local CREUX_CONTOUR = Color3.fromRGB(58, 16, 40)
+-- REGLE_SELECTEUR : l'onglet actif se peint dans la teinte de l'ÉCRAN (rose vif),
+-- plus jamais en or — l'or reste aux CTA et aux états « à réclamer ».
+local SELECTEUR_CLAIR = Color3.fromRGB(255, 150, 206) -- selectorBright (override rose)
+local SELECTEUR_FONCE = Color3.fromRGB(206, 54, 128)  -- selectorDeep (override rose)
 local MUET       = Color3.fromRGB(234, 178, 206)  -- labelMuted (override rose)
 local DOUX       = Color3.fromRGB(252, 224, 238)  -- labelSoft (override rose)
 local INK        = Color3.fromRGB(30, 41, 59)     -- ne sert qu'aux FX hors fenêtre (bannière, badge)
@@ -1180,6 +1279,9 @@ local badgeJetons = tabAutel:WaitForChild("JetonsBadge"):WaitForChild("Nb")
 local pageRituel = window:WaitForChild("PageRituel")
 local pastille = pageRituel:WaitForChild("StatusPill")
 local libPastille = pastille:WaitForChild("Text")
+-- L'icône Cash de la pastille remplace le glyphe « $ » (difforme en toute police
+-- décorative) : allumée SEULEMENT dans l'état « ENCORE x % — il te manque … ».
+local icoPastille = pastille:WaitForChild("Icon")
 local corps = pageRituel:WaitForChild("Body")
 local compare = corps:WaitForChild("Compare")
 local carteAvant = compare:WaitForChild("CardBefore")
@@ -1255,7 +1357,7 @@ local function montrer(nom)
 	pageRituel.Visible = nom == "rituel"
 	pageAutel.Visible = nom == "autel"
 	local actif, eteint = (nom == "autel") and tabAutel or tabRituel, (nom == "autel") and tabRituel or tabAutel
-	peindre(actif, OR_CLAIR, OR_PROFOND, SUR_OR)
+	peindre(actif, SELECTEUR_CLAIR, SELECTEUR_FONCE, PAPIER)
 	peindre(eteint, CREUX, CREUX_BAS, MUET)
 end
 
@@ -1321,8 +1423,10 @@ local function peindreRituel(e)
 		e.ratio, OR_CLAIR, OR)
 
 	if not e.pret then
-		libPastille.Text = ("ENCORE %d %%  —  il te manque %s $")
+		-- Plus de « $ » écrit : l'icône Cash de la pastille porte la devise.
+		libPastille.Text = ("Encore %d %%  —  il te manque %s")
 			:format(math.floor(e.ratio * 100), Config.formater(e.cout - e.argent))
+		icoPastille.Visible = true
 		peindre(pastille, CREUX, CREUX_BAS, DOUX)
 		libRenaitre.Text = "PAS ENCORE"
 		peindre(btnRenaitre, CREUX, CREUX_BAS, MUET)
@@ -1330,12 +1434,14 @@ local function peindreRituel(e)
 		-- L'argent est là, mais le joueur repartirait sans rien à faire produire : le
 		-- serveur refusera, autant l'écrire sur le bouton plutôt que de le laisser
 		-- cliquer dans le vide.
-		libPastille.Text = "IL TE FAUT UN MONSTRE OU UN ŒUF POUR RENAÎTRE"
+		libPastille.Text = "Il te faut un monstre ou un œuf pour renaître"
+		icoPastille.Visible = false
 		peindre(pastille, ROUGE, ROUGE_FONCE, PAPIER)
 		libRenaitre.Text = "MAINS VIDES"
 		peindre(btnRenaitre, CREUX, CREUX_BAS, MUET)
 	else
-		libPastille.Text = "PRÊT À RENAÎTRE !"
+		libPastille.Text = "Prêt à renaître !"
+		icoPastille.Visible = false
 		peindre(pastille, OR_CLAIR, OR, SUR_OR)
 		libRenaitre.Text = "RENAÎTRE"
 		peindre(btnRenaitre, VERT, VERT_FONCE, PAPIER)
@@ -1362,6 +1468,12 @@ local function construireTalents()
 		carte:WaitForChild("Line").Text = def.ligne
 		local rangs = carte:WaitForChild("Ranks")
 		local bouton = carte:WaitForChild("BuyBtn")
+		-- Le prix vit dans BuyBtn > Row > Nb + Etoile : un chiffre en Luckiest Guy
+		-- blanc contouré et l'ÉTOILE DU PACK, plus l'emoji ⭐ écrit dans le
+		-- TextButton (illisible en jeu, retour proprio 20/08).
+		local ligne = bouton:WaitForChild("Row")
+		local nb = ligne:WaitForChild("Nb")
+		local etoile = ligne:WaitForChild("Etoile")
 		bouton.MouseButton1Click:Connect(function()
 			local ok, message = action("talent", def.cle)
 			dire(message, ok)
@@ -1369,10 +1481,21 @@ local function construireTalents()
 		end)
 		carte.Parent = listeTalents
 		cartesTalents[def.cle] = { carte = carte, rangs = rangs, bouton = bouton,
-			accent = carte:FindFirstChild("Accent") }
+			nb = nb, etoile = etoile, accent = carte:FindFirstChild("Accent") }
 	end
 end
 construireTalents()
+
+-- Le prix d'un talent : le chiffre reste BLANC (REGLE_TEXTE) et c'est son CONTOUR
+-- qui prend la teinte foncée de l'état — un chiffre repeint en rose éteint sur un
+-- fond rose éteint ne se lisait pas. L'étoile s'efface à MAX : il n'y a plus rien
+-- à payer.
+local function prixAchat(c, texte, avecEtoile, contour)
+	c.nb.Text = texte
+	c.etoile.Visible = avecEtoile
+	local s = c.nb:FindFirstChildOfClass("UIStroke")
+	if s then s.Color = contour end
+end
 
 local function peindreAutel(e)
 	libAutelJetons.Text = ("⭐ %d jeton(s) disponibles  ·  %d gagné(s) en tout  ·  arbre à %d")
@@ -1381,18 +1504,18 @@ local function peindreAutel(e)
 	for _, def in ipairs(Config.TALENTS) do
 		local c = cartesTalents[def.cle]
 		local rang = e.talents[def.cle] or 0
-		c.rangs.Text = ("rang %d/%d"):format(rang, def.rangs)
+		c.rangs.Text = ("RANG %d/%d"):format(rang, def.rangs)
 		if rang >= def.rangs then
-			c.bouton.Text = "MAX"
-			peindre(c.bouton, OR_CLAIR, OR, SUR_OR)
+			prixAchat(c, "MAX", false, OR_CONTOUR)
+			peindre(c.bouton, OR_CLAIR, OR, PAPIER)
 			if c.accent then c.accent.BackgroundColor3 = OR end
 		elseif e.jetons >= def.cout then
-			c.bouton.Text = "+  " .. def.cout .. " ⭐"
+			prixAchat(c, tostring(def.cout), true, VERT_CONTOUR)
 			peindre(c.bouton, VERT, VERT_FONCE, PAPIER)
 			if c.accent then c.accent.BackgroundColor3 = VERT end
 		else
-			c.bouton.Text = def.cout .. " ⭐"
-			peindre(c.bouton, CREUX, CREUX_BAS, MUET)
+			prixAchat(c, tostring(def.cout), true, CREUX_CONTOUR)
+			peindre(c.bouton, CREUX, CREUX_BAS, PAPIER)
 			if c.accent then c.accent.BackgroundColor3 = CREUX end
 		end
 	end
@@ -1819,4 +1942,4 @@ print("[Renaissance] panneau prêt — 2 pages, RENAÎTRE en un appui, badge % d
 ctrl.Parent = gui
 
 gui.Parent = CONFIG.PARENT
-print(("[HyperUI] %s construit : %d instances GUI"):format(GUI_NAME, 82))
+print(("[HyperUI] %s construit : %d instances GUI"):format(GUI_NAME, 88))

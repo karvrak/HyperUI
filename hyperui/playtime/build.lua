@@ -54,9 +54,9 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[3].Parent = N[1]
 	N[3]:SetAttribute("HResV", "{\"portrait\":{\"size\":[1,-44,0.88,0],\"position\":[0.5,0,0.5,0]}}")
 	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 28) m.Parent = N[3] end
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 3 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[3] end
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 4 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[3] end
 	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(124, 180, 100)), ColorSequenceKeypoint.new(1, Color3.fromRGB(54, 102, 52))}) m.Rotation = 45 m.Parent = N[3] end
-	do local m = Instance.new("UISizeConstraint") m.MinSize = Vector2.new(440, 340) m.MaxSize = Vector2.new(920, 470) m.Parent = N[3] end
+	do local m = Instance.new("UISizeConstraint") m.MinSize = Vector2.new(300, 340) m.MaxSize = Vector2.new(920, 470) m.Parent = N[3] end
 	N[4] = Instance.new("ImageLabel")
 	N[4].Name = "Studs"
 	N[4].Size = UDim2.new(1, 0, 1, 0)
@@ -273,7 +273,7 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[23] end
 	N[24] = Instance.new("TextLabel")
 	N[24].Name = "Rar"
-	N[24].Size = UDim2.new(1, -6, 0, 18)
+	N[24].Size = UDim2.new(1, -8, 0, 18)
 	N[24].Position = UDim2.new(0.5, 0, 1, -6)
 	N[24].AnchorPoint = Vector2.new(0.5, 1)
 	N[24].BackgroundTransparency = 1
@@ -405,7 +405,7 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[34] end
 	N[35] = Instance.new("TextLabel")
 	N[35].Name = "Rar"
-	N[35].Size = UDim2.new(1, -6, 0, 18)
+	N[35].Size = UDim2.new(1, -8, 0, 18)
 	N[35].Position = UDim2.new(0.5, 0, 1, -6)
 	N[35].AnchorPoint = Vector2.new(0.5, 1)
 	N[35].BackgroundTransparency = 1
@@ -537,15 +537,15 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[45] end
 	N[46] = Instance.new("TextLabel")
 	N[46].Name = "Rar"
-	N[46].Size = UDim2.new(1, -6, 0, 18)
+	N[46].Size = UDim2.new(1, -8, 0, 18)
 	N[46].Position = UDim2.new(0.5, 0, 1, -6)
 	N[46].AnchorPoint = Vector2.new(0.5, 1)
 	N[46].BackgroundTransparency = 1
 	N[46].BorderSizePixel = 0
 	N[46].ZIndex = 3
 	N[46].Text = "PEU COMMUN"
-	N[46].Font = Enum.Font.GothamBold
-	N[46].TextColor3 = Color3.fromRGB(226, 240, 220)
+	N[46].Font = Enum.Font.LuckiestGuy
+	N[46].TextColor3 = Color3.fromRGB(255, 255, 255)
 	N[46].TextScaled = true
 	N[46].TextXAlignment = Enum.TextXAlignment.Center
 	N[46].TextYAlignment = Enum.TextYAlignment.Center
@@ -669,7 +669,7 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[56] end
 	N[57] = Instance.new("TextLabel")
 	N[57].Name = "Rar"
-	N[57].Size = UDim2.new(1, -6, 0, 18)
+	N[57].Size = UDim2.new(1, -8, 0, 18)
 	N[57].Position = UDim2.new(0.5, 0, 1, -6)
 	N[57].AnchorPoint = Vector2.new(0.5, 1)
 	N[57].BackgroundTransparency = 1
@@ -810,15 +810,15 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[68] end
 	N[69] = Instance.new("TextLabel")
 	N[69].Name = "Rar"
-	N[69].Size = UDim2.new(1, -6, 0, 18)
+	N[69].Size = UDim2.new(1, -8, 0, 18)
 	N[69].Position = UDim2.new(0.5, 0, 1, -6)
 	N[69].AnchorPoint = Vector2.new(0.5, 1)
 	N[69].BackgroundTransparency = 1
 	N[69].BorderSizePixel = 0
 	N[69].ZIndex = 3
 	N[69].Text = "RARE"
-	N[69].Font = Enum.Font.GothamBold
-	N[69].TextColor3 = Color3.fromRGB(226, 240, 220)
+	N[69].Font = Enum.Font.LuckiestGuy
+	N[69].TextColor3 = Color3.fromRGB(255, 255, 255)
 	N[69].TextScaled = true
 	N[69].TextXAlignment = Enum.TextXAlignment.Center
 	N[69].TextYAlignment = Enum.TextYAlignment.Center
@@ -942,7 +942,7 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[79] end
 	N[80] = Instance.new("TextLabel")
 	N[80].Name = "Rar"
-	N[80].Size = UDim2.new(1, -6, 0, 18)
+	N[80].Size = UDim2.new(1, -8, 0, 18)
 	N[80].Position = UDim2.new(0.5, 0, 1, -6)
 	N[80].AnchorPoint = Vector2.new(0.5, 1)
 	N[80].BackgroundTransparency = 1
@@ -1074,15 +1074,15 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[90] end
 	N[91] = Instance.new("TextLabel")
 	N[91].Name = "Rar"
-	N[91].Size = UDim2.new(1, -6, 0, 18)
+	N[91].Size = UDim2.new(1, -8, 0, 18)
 	N[91].Position = UDim2.new(0.5, 0, 1, -6)
 	N[91].AnchorPoint = Vector2.new(0.5, 1)
 	N[91].BackgroundTransparency = 1
 	N[91].BorderSizePixel = 0
 	N[91].ZIndex = 3
 	N[91].Text = "ÉPIQUE"
-	N[91].Font = Enum.Font.GothamBold
-	N[91].TextColor3 = Color3.fromRGB(226, 240, 220)
+	N[91].Font = Enum.Font.LuckiestGuy
+	N[91].TextColor3 = Color3.fromRGB(255, 255, 255)
 	N[91].TextScaled = true
 	N[91].TextXAlignment = Enum.TextXAlignment.Center
 	N[91].TextYAlignment = Enum.TextYAlignment.Center
@@ -1206,7 +1206,7 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[101] end
 	N[102] = Instance.new("TextLabel")
 	N[102].Name = "Rar"
-	N[102].Size = UDim2.new(1, -6, 0, 18)
+	N[102].Size = UDim2.new(1, -8, 0, 18)
 	N[102].Position = UDim2.new(0.5, 0, 1, -6)
 	N[102].AnchorPoint = Vector2.new(0.5, 1)
 	N[102].BackgroundTransparency = 1
@@ -1330,8 +1330,8 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[112].Parent = N[111]
 	N[113] = Instance.new("TextLabel")
 	N[113].Name = "Time"
-	N[113].Size = UDim2.new(1, -8, 0, 20)
-	N[113].Position = UDim2.new(0.5, 0, 1, -28)
+	N[113].Size = UDim2.new(1, -8, 0, 22)
+	N[113].Position = UDim2.new(0.5, 0, 1, -27)
 	N[113].AnchorPoint = Vector2.new(0.5, 1)
 	N[113].BackgroundTransparency = 1
 	N[113].BorderSizePixel = 0
@@ -1346,15 +1346,15 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Contextual m.Parent = N[113] end
 	N[114] = Instance.new("TextLabel")
 	N[114].Name = "Rar"
-	N[114].Size = UDim2.new(1, -6, 0, 18)
+	N[114].Size = UDim2.new(1, -8, 0, 18)
 	N[114].Position = UDim2.new(0.5, 0, 1, -6)
 	N[114].AnchorPoint = Vector2.new(0.5, 1)
 	N[114].BackgroundTransparency = 1
 	N[114].BorderSizePixel = 0
 	N[114].ZIndex = 3
 	N[114].Text = "LÉGENDAIRE + ASTRAL"
-	N[114].Font = Enum.Font.GothamBold
-	N[114].TextColor3 = Color3.fromRGB(226, 240, 220)
+	N[114].Font = Enum.Font.LuckiestGuy
+	N[114].TextColor3 = Color3.fromRGB(255, 255, 255)
 	N[114].TextScaled = true
 	N[114].TextXAlignment = Enum.TextXAlignment.Center
 	N[114].TextYAlignment = Enum.TextYAlignment.Center

@@ -1,8 +1,8 @@
 {
-  "_comment": "DA 'VERDURE & RIVIERE' — base commune de TOUTES les interfaces. Panneau en degrade de FEUILLAGE (panelTop -> panelDeep, diagonale) cercle d'un contour NOIR (panelEdge), texture de studs par-dessus, titre blanc a gros contour qui DEBORDE du cadre, accents froids et chauds sur fond vert : AZUR (musique, eau), BRAISE (effets), TEAL (echange), OR (boutons primaires, onglet actif, etat a reclamer). Texte : BLANC partout, contoure selon REGLE_TEXTE (goldInk ne sert plus qu'aux ecrans pas encore migres). Cartes : surface + surfaceEdge — les rangees a cadre sont abandonnees (19/08), un reglage se pose a nu sur le panneau ; creux (piste de curseur, fond de scroll, champ de saisie) : well. Referencer dans ui.json avec '$nom'. LES NOMS SONT DES ROLES, PAS DES COULEURS (panel, surface, well, label) : c'est ce qui a permis de passer du marbre blanc au bois puis au vert sans retoucher un seul ui.json.",
-  "_migration": "Le bloc LEGACY plus bas est l'ancienne DA 'temple nautique' (marbre blanc). Les ecrans pas encore migres s'en servent encore : NE PAS supprimer ces tokens avant que les 17 ecrans soient passes en Bois & riviere. Un ecran migre n'utilise plus paper/paperSoft/paperEdge/marbleTop/marbleBot/ink/inkSoft/inkMuted/glass. Les noms du panneau sont des ROLES et pas des couleurs (panel, surface, well, label) : reteinter la DA une troisieme fois ne demandera pas de retoucher un seul ui.json.",
+  "_comment": "DA 'VERDURE & RIVIERE' — base commune de TOUTES les interfaces. Panneau en degrade de FEUILLAGE (panelTop -> panelDeep, diagonale) cercle d'un contour NOIR (panelEdge), texture de studs par-dessus, titre blanc a gros contour qui DEBORDE du cadre, accents froids et chauds sur fond vert : AZUR (musique, eau), BRAISE (effets), TEAL (echange), OR (boutons primaires, etat a reclamer — PLUS les onglets : voir REGLE_SELECTEUR). Texte : BLANC partout, contoure selon REGLE_TEXTE (goldInk ne sert plus qu'aux ecrans pas encore migres). Cartes : surface + surfaceEdge — les rangees a cadre sont abandonnees (19/08), un reglage se pose a nu sur le panneau ; creux (piste de curseur, fond de scroll, champ de saisie) : well. Referencer dans ui.json avec '$nom'. LES NOMS SONT DES ROLES, PAS DES COULEURS (panel, surface, well, label) : c'est ce qui a permis de passer du marbre blanc au bois puis au vert sans retoucher un seul ui.json.",
+  "_migration": "Le bloc LEGACY plus bas est l'ancienne DA 'temple nautique' (marbre blanc). MIGRATION TERMINEE le 20/08 : les 18 ecrans de hyperui/ (plus la planche _base) sont passes en Verdure & riviere et PLUS AUCUN ui.json ne reference paper/paperSoft/paperEdge/marbleTop/marbleBot/ink/inkSoft/inkMuted/glass. Les tokens restent la volontairement, comme filet : un ecran qui en reclamerait un se verrait tout de suite au vert qui manque, la ou un token inconnu ferait echouer le build sans dire pourquoi. Un ecran migre n'utilise plus paper/paperSoft/paperEdge/marbleTop/marbleBot/ink/inkSoft/inkMuted/glass. Les noms du panneau sont des ROLES et pas des couleurs (panel, surface, well, label) : reteinter la DA une troisieme fois ne demandera pas de retoucher un seul ui.json.",
   "_recettes": {
-    "panneau": "fill $white + gradient [$panelTop,$panelDeep] rotation 45 (diagonale haut-gauche -> bas-droite ; voir REGLE_DEGRADE pour le fond blanc) + corner $xl + stroke $panelEdge/$heavy. DEUX arrets et pas trois : sur un panneau plus large que haut, trois arrets concentraient tout le passage clair->fonce dans la moitie gauche et le reste restait uniforme. Ni ombre ni lisere interieur 'Rim' : le contour noir suffit.",
+    "panneau": "fill $white + gradient [$panelTop,$panelDeep] rotation 45 (diagonale haut-gauche -> bas-droite ; voir REGLE_DEGRADE pour le fond blanc) + corner $xl + stroke $panelEdge/$heavy. DEUX arrets et pas trois : sur un panneau plus large que haut, trois arrets concentraient tout le passage clair->fonce dans la moitie gauche et le reste restait uniforme. Ni ombre ni lisere interieur 'Rim' : le contour noir suffit. $heavy est passe de 3 a 4 le 19/08 : a 3 px, le bord HAUT du panneau (la ou le titre debordant le chevauche et ou le decor 3D est souvent sombre) lisait comme 'coupe, sans bordure' — verifie au pixel sur capture, la bordure etait bien dessinee mais illisible.",
     "titreDebordant": "LE style maison d'un titre de fenetre : TextLabel enfant de Window, anchor [0,1], position [0,24,0,14] — il depasse au-dessus du bord haut. font $display, textColor $white, textScaled true (jamais de taille fixe : le mot mord sur la croix en telephone portrait), stroke $panelEdge/$chunky, zindex 6. Window ne doit JAMAIS avoir clip:true.",
     "croixNue": "ImageButton 54x54 SANS fond (fill none, pas de corner ni stroke), enfant du Header transparent, anchor [0.5,0.5], position [1,-12,0,6] — le pictogramme Deny seul, centre a 12 px dans le coin haut-droit. Le bouton garde 54x54 : c'est la zone tactile, pas le dessin. C'est ce qu'imposent les trois ecrans de reference (settings, quotidien, playtime) ; l'ancien carre rouge 'croixDebordante' est abandonne.",
     "REGLE_TEXTE": "TOUT texte est BLANC avec un contour (UIStroke Contextual) de la TEINTE FONCEE de ce qu'il recouvre : $panelEdge (noir) pour les titres qui portent l'ecran (titre de fenetre, MUSIQUE, label de ligne), $surfaceEdge (vert fonce) pour les valeurs et titres de section poses sur le panneau, $goldStroke sur or, $btnNeutralStroke sur vert neutre, $dangerStroke sur rouge, $discordStroke sur bleu. Plus JAMAIS d'encre sombre ($goldInk) ni de texte nu sans contour : Gotham fin en sombre sur le degrade etait illisible (constate 19/08 sur l'onglet actif et les boutons). Attention mecanique : sur un noeud REMPLI (bouton), `stroke` devient un Border — le contour du texte passe donc par un TextLabel enfant `Txt` en fill:none.",
@@ -14,7 +14,10 @@
     "interrupteurOn": "pose en bout de ligneReglage, sans rangee : fill $white + gradient [$tealBright,$tealDeep] + stroke $tealStroke/$thin (sa teinte foncee), Knob blanc a droite ; OFF : fill $well (sans gradient) + stroke $surfaceEdge, Knob $labelMuted a gauche.",
     "enTete": "Bandeau OR interne — VARIANTE, plus le defaut : Frame fill $gold + gradient [$goldBright,$goldDeep] rotation 90 + stroke $goldStroke/$regular + corner $lg, titre font $display textColor $white stroke $goldStroke/$regular (REGLE_TEXTE). A garder seulement quand le titre doit rester DANS le cadre (ecran charge en onglets ou en compteurs) ; sinon utiliser titreDebordant.",
     "REGLE_DEGRADE": "Un noeud qui porte un `gradient` doit avoir `fill: \"$white\"`. ROBLOX MULTIPLIE le UIGradient par le BackgroundColor3 (rendu = fond x arret / 255), il ne le remplace pas. Un panneau `fill $panel` (170,122,78) sous un gradient tan (198,150,102) sortait a (132,72,31) en jeu — brun-orange sature, degrade ecrase — alors que la maquette montrait le tan authentique. Avec un fond blanc, les arrets rendent exactement ce qui est ecrit. La preview reproduit desormais la multiplication, elle ne peut plus mentir sur ce point.",
-    "REGLE_OMBRE": "PAS d'ombre douce. Le `shadow` du schema pose un ImageLabel 9-slice : sur un fond 3D clair il ne lit pas comme une ombre mais comme un bloc gris autour du cadre, et sur un petit element (Knob de curseur, 28 px) comme une tache. Ce qui detache un element ici, c'est le CONTOUR NOIR ($panelEdge) et le degrade — pas une ombre. Constate en jeu le 19/08, retire des deux ecrans migres."
+    "REGLE_OMBRE": "PAS d'ombre douce. Le `shadow` du schema pose un ImageLabel 9-slice : sur un fond 3D clair il ne lit pas comme une ombre mais comme un bloc gris autour du cadre, et sur un petit element (Knob de curseur, 28 px) comme une tache. Ce qui detache un element ici, c'est le CONTOUR NOIR ($panelEdge) et le degrade — pas une ombre. Constate en jeu le 19/08, retire des deux ecrans migres.",
+    "REGLE_SELECTEUR": "Un onglet/filtre ACTIF (RITUEL/AUTEL, Monstres/Œufs…) se peint avec les tokens $selectorBright/$selectorDeep + texte BLANC — la TEINTE DE L'ECRAN, JAMAIS l'or (retour proprio 19/08 : l'or actif faisait bizarre sur le rose comme sur le vert). Chaque override de theme redefinit selectorBright/selectorDeep/selectorStroke dans sa famille de couleur (rose -> fuchsia vif, bleu -> cyan, orange -> orange brule). L'or reste reserve aux CTA primaires et aux etats 'a reclamer' — plus aux selecteurs. L'onglet eteint reste $well + $labelMuted. Les controleurs qui repeignent les onglets en Lua recopient ces valeurs en constantes SELECTEUR_CLAIR/SELECTEUR_FONCE : les suivre a chaque changement d'override.",
+    "REGLE_POLICE_CHIFFREE": "Luckiest Guy ($display/$black) n'a NI minuscules NI glyphes corrects pour %, $ et les petits chiffres (constate 19/08 sur la pastille de renaissance : '0' minuscule, '%' et '$' difformes). Une chaine qui MELANGE mots et valeurs chiffrees (pastille d'etat, compteur, phrase avec montant) passe en $bold (GothamBold). Luckiest Guy reste pour les titres, onglets, gros chiffres seuls (x2, 1/4) et bandeaux en majuscules. Un montant d'argent ne s'ecrit plus '100 k $' : le glyphe $ est remplace par l'icone Cash du pack posee a cote du texte.",
+    "REGLE_SCROLL_PADDING": "Un ScrollingFrame CLIPPE TOUJOURS son contenu, et un UIStroke Border se dessine A L'EXTERIEUR des bords de l'element : le PREMIER element d'une liste scrollee a son contour du haut rase net par le bord du scroll (3e retour proprio le 19/08, cartes du comparatif de renaissance). TOUT ScrollingFrame dont les enfants portent un stroke recoit un padding >= stroke+2 en haut et en bas ([6,0,6,0] pour $regular), et sur les quatre cotes pour une grille dont les cellules touchent les bords ([6,6,6,6]). Detail et exemple : components.md, regle 7."
   },
   "colors": {
     "scrim": [
@@ -122,6 +125,21 @@
       76,
       18
     ],
+    "selectorBright": [
+      172,
+      226,
+      120
+    ],
+    "selectorDeep": [
+      88,
+      158,
+      64
+    ],
+    "selectorStroke": [
+      38,
+      80,
+      34
+    ],
     "ember": [
       246,
       146,
@@ -136,6 +154,11 @@
       206,
       96,
       24
+    ],
+    "emberStroke": [
+      138,
+      54,
+      10
     ],
     "teal": [
       72,
@@ -181,6 +204,11 @@
       30,
       150,
       100
+    ],
+    "incomeStroke": [
+      16,
+      92,
+      62
     ],
     "danger": [
       236,
@@ -419,7 +447,7 @@
     "hair": 1,
     "thin": 1.5,
     "regular": 2,
-    "heavy": 3,
+    "heavy": 4,
     "chunky": 5
   },
   "text": {

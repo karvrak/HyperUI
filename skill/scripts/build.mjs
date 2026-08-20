@@ -241,6 +241,108 @@ const resolvedRoot = ui.root ? resolveNode(ui.root, "", false) : null;
 
 if (errors.length) { console.error("✗ ui.json invalide :\n  - " + errors.join("\n  - ")); process.exit(1); }
 
+/* ------------------------------------------- GOUTTIERE DE CONTOUR (controle)
+ * « Le T de TON SAC est coupe, le D de DPS TOTAL est coupe » — retour proprio du
+ * 20/08, sur trois ecrans a la fois. C'est LA faute la plus repetee de la DA,
+ * parce que le contour est INVISIBLE dans le JSON : un contour de glyphes
+ * (UIStroke Contextual) deborde de `thickness` px TOUT AUTOUR de la boite du
+ * texte. Trois controles, du plus grave au plus sournois :
+ *
+ *  1. LA BOITE EST PLUS COURTE QUE SON TEXTE + SON CONTOUR. Roblox ne clippe pas
+ *     — le contour deborde donc sur les voisins, et la premiere valeur un peu
+ *     plus longue ecrite par le controleur sort de la boite.
+ *  2. UN CONTENEUR QUI DEFILE (ScrollingFrame, CanvasGroup) SANS GOUTTIERE. Lui
+ *     clippe pour de vrai, et rase le contour du premier et du dernier element.
+ *     Le remede est un `padding` — c'est REGLE_SCROLL_PADDING.
+ *  3. UN TEXTE CONTOURE COLLE AU BORD D'UNE CARTE `clip: true`. Ici le padding
+ *     serait le MAUVAIS remede (la vignette 3D doit remplir la carte, regle 13) :
+ *     c'est le TEXTE qu'on rentre de `contour + 2` px.
+ *
+ * A NE PAS CONFONDRE avec ce que la maquette faisait jusqu'au 20/08 : elle
+ * clippait le texte sur sa propre boite (`textTruncate` -> overflow hidden), ce
+ * que Roblox ne fait JAMAIS — TextTruncate raccourcit la chaine. Corrige dans
+ * viewer.html ; ne pas le reintroduire en croyant bien faire.
+ */
+function controlerGouttieres(racine) {
+  const estTexte = (n) => n.text != null || n.placeholder != null;
+  // contour de GLYPHES seulement : sur un noeud rempli, `stroke` est un Border.
+  const contourDe = (n) => {
+    if (!estTexte(n)) return 0;
+    if (n.stroke && !n.fill && !n.gradient) return n.stroke.thickness;
+    if (n.textStroke) return 1.5;
+    return 0;
+  };
+  const defile = (n) => !!(n.scroll || n.type === "CanvasGroup");
+  const clippe = (n) => !!(n.clip || defile(n));
+
+  // Distance connue entre un bord du noeud et le meme bord du parent, en px.
+  // `null` = indeterminee (le bord depend d'une part en scale) : on ne dit rien
+  // plutot que de crier au loup.
+  function distances(n) {
+    const p = n.position || [0, 0, 0, 0], t = n.size || [0, 0, 0, 0];
+    const a = n.anchor || [0, 0];
+    const d = { gauche: null, droite: null, haut: null, bas: null };
+    // horizontal
+    if (p[0] === 0 && a[0] === 0 && t[0] === 0) d.gauche = p[1];
+    if (p[0] === 1 && a[0] === 1 && t[0] === 0) d.droite = -p[1];
+    if (p[0] === 0 && a[0] === 0 && t[0] === 1) { d.gauche = p[1]; d.droite = -(p[1] + t[1]); }
+    if (p[0] === 0.5 && a[0] === 0.5 && t[0] === 1) { d.gauche = -t[1] / 2 + p[1]; d.droite = -t[1] / 2 - p[1]; }
+    // vertical
+    if (p[2] === 0 && a[1] === 0 && t[2] === 0) d.haut = p[3];
+    if (p[2] === 1 && a[1] === 1 && t[2] === 0) d.bas = -p[3];
+    if (p[2] === 0 && a[1] === 0 && t[2] === 1) { d.haut = p[3]; d.bas = -(p[3] + t[3]); }
+    return d;
+  }
+
+  (function marcher(n, parent) {
+    const t = contourDe(n);
+
+    // 1. la boite est-elle assez haute pour le texte ET son contour ?
+    if (t > 0 && n.size && n.size[2] === 0) {
+      const h = n.size[3], corps = n.textSize || 18;
+      const mini = Math.ceil(corps + 2 * t + 1);
+      if (h > 0 && h < mini) warnings.push(
+        `${n.name} : boite de ${h} px pour un texte de ${corps} px contoure a ${t} px — `
+        + `il en faut ${mini}. Le contour deborde sur les voisins, et le premier libelle `
+        + `plus long sortira de la boite.`);
+    }
+
+    // 3. texte colle au bord d'un conteneur qui clippe
+    if (t > 0 && parent && clippe(parent)) {
+      const g = Math.ceil(t) + 2, pad = parent.padding || [0, 0, 0, 0];
+      const d = distances(n);
+      const serres = [];
+      if (d.gauche != null && d.gauche + pad[3] < g) serres.push(`gauche ${d.gauche + pad[3]} px`);
+      if (d.droite != null && d.droite + pad[1] < g) serres.push(`droite ${d.droite + pad[1]} px`);
+      if (d.haut != null && d.haut + pad[0] < g) serres.push(`haut ${d.haut + pad[0]} px`);
+      if (d.bas != null && d.bas + pad[2] < g) serres.push(`bas ${d.bas + pad[2]} px`);
+      if (serres.length) warnings.push(
+        `${parent.name} > ${n.name} : texte contoure a ${t} px colle au bord d'un conteneur `
+        + `qui CLIPPE (${serres.join(", ")}) — il faut ${g} px. Le contour sera rase net.`);
+    }
+
+    // 2. conteneur qui defile sans gouttiere (le padding EST le remede)
+    if (defile(n)) {
+      let max = 0;
+      (function scan(x, prof) {
+        if (x !== n) max = Math.max(max, contourDe(x) || (estTexte(x) ? 0 : (x.stroke ? x.stroke.thickness : 0)));
+        if (prof < 2) (x.children || []).forEach(c => scan(c, prof + 1));
+      })(n, 0);
+      if (max > 0) {
+        const g = Math.ceil(max) + 2, pad = n.padding || [0, 0, 0, 0];
+        const cotes = [["haut", pad[0]], ["droite", pad[1]], ["bas", pad[2]], ["gauche", pad[3]]]
+          .filter(([, v]) => v < g).map(([c, v]) => `${c} ${v}`);
+        if (cotes.length) warnings.push(
+          `${n.name} : ${n.scroll ? "ScrollingFrame" : "CanvasGroup"} sans gouttiere (${cotes.join(", ")}) `
+          + `pour un contour de ${max} px — poser \`padding: [${g}, ${g}, ${g}, ${g}]\` (REGLE_SCROLL_PADDING).`);
+      }
+    }
+
+    (n.children || []).forEach(c => marcher(c, n));
+  })(racine, null);
+}
+if (resolvedRoot) controlerGouttieres(resolvedRoot);
+
 const resolved = {
   name: ui.name,
   ignoreGuiInset: !!ui.ignoreGuiInset,

@@ -202,6 +202,8 @@ function styleNode(node, el, parentLayout) {
           ring.push(`${(Math.cos(a)*rad).toFixed(1)}px ${(Math.sin(a)*rad).toFixed(1)}px 0 ${col}`); }
       }
       el.style.textShadow = ring.join(",");
+      el._ring = R; // rayon du contour de glyphes : le bloc texte s'en sert pour
+                    // dimensionner sa GOUTTIERE (voir plus bas, textTruncate).
     } else {
       bs.push(`0 0 0 ${s.thickness}px ${rgba(s.color, s.transparency)}`);
     }
@@ -286,9 +288,22 @@ function styleNode(node, el, parentLayout) {
       span.textContent = node.placeholder; span.style.opacity = .5;
     } else { span.textContent = node.text || ""; }
     if (node.textTruncate) {
-      el.style.overflow = "hidden";
+      //--- GOUTTIERE DE CONTOUR (20/08) -------------------------------------
+      // Roblox ne clippe PAS le texte d'un TextLabel : `TextTruncate.AtEnd`
+      // RACCOURCIT la chaine et pose une ellipse, le contour des glyphes n'est
+      // jamais rase. L'ancienne version posait `overflow:hidden` sur le NOEUD :
+      // le contour (dessine en text-shadow, donc DEHORS de la boite des glyphes)
+      // se faisait trancher a plat sur les quatre bords des que la boite serrait
+      // le texte — « le T de TON SAC est coupe », « le D de DPS TOTAL est coupe »
+      // (retour proprio du 20/08, sur trois ecrans a la fois).
+      // On clippe donc sur le SPAN, et on l'ecarte de la gouttiere : padding
+      // pour repousser le bord de clip, marge negative pour que le texte ne
+      // bouge pas d'un pixel.
+      const g = Math.ceil(el._ring || 0) + 1;
       span.style.whiteSpace = "nowrap"; span.style.overflow = "hidden";
-      span.style.textOverflow = "ellipsis"; span.style.maxWidth = "100%"; span.style.display = "block";
+      span.style.textOverflow = "ellipsis"; span.style.display = "block";
+      span.style.padding = g + "px"; span.style.margin = "-" + g + "px";
+      span.style.maxWidth = "calc(100% + " + (2 * g) + "px)";
     }
     el.appendChild(span);
     el._fit = node.textScaled ? span : null;
@@ -305,11 +320,27 @@ function styleNode(node, el, parentLayout) {
     // TEXTURE (tuile de studs, motif de fond) sans passer par Studio. Le chemin est
     // relatif au preview.html, et `tileSize` donne la cote de la tuile en px.
     if (node.previewImage) {
-      ph.style.backgroundImage = `url("${node.previewImage}")`;
       const ts = node.tileSize;
-      ph.style.backgroundSize = (node.scaleType === "tile" && ts) ? `${ts[1]}px ${ts[3]}px`
+      const taille = (node.scaleType === "tile" && ts) ? `${ts[1]}px ${ts[3]}px`
         : (node.scaleType === "fit" ? "contain" : "cover");
-      ph.style.backgroundRepeat = node.scaleType === "tile" ? "repeat" : "no-repeat";
+      const repet = node.scaleType === "tile" ? "repeat" : "no-repeat";
+      // ImageColor3 sur une doublure locale : Roblox MULTIPLIE la texture par la
+      // teinte. Une doublure en niveaux de gris (halo Burst, silhouette) se
+      // reproduit fidelement par un masque CSS peint a plat — sans ca, un halo
+      // teinte par le controleur sortait blanc dans la maquette et l'ecran
+      // paraissait monochrome (constate sur l'index, 20/08).
+      if (node.imageColor) {
+        ph.style.backgroundColor = rgba(node.imageColor, 0);
+        ph.style.webkitMaskImage = `url("${node.previewImage}")`;
+        ph.style.maskImage = `url("${node.previewImage}")`;
+        ph.style.webkitMaskSize = taille; ph.style.maskSize = taille;
+        ph.style.webkitMaskRepeat = repet; ph.style.maskRepeat = repet;
+        ph.style.webkitMaskPosition = "center"; ph.style.maskPosition = "center";
+      } else {
+        ph.style.backgroundImage = `url("${node.previewImage}")`;
+        ph.style.backgroundSize = taille;
+        ph.style.backgroundRepeat = repet;
+      }
       ph.style.opacity = String(1 - (node.imageTransparency ?? 0));
       ph.style.overflow = "hidden";
     } else if (hasBg) {

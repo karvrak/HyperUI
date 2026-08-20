@@ -44,11 +44,11 @@ construit** (mapping UDim2/AnchorPoint/UICorner… -> CSS quasi 1:1).
 - `references/components.md` — bibliotheque de **templates reutilisables**
   (panneau, croix nue, carte de recompense, piste audio, boutons, onglets,
   barre de progression…) et les regles du style : point de depart de toute UI.
-- **Ecrans de reference** (le niveau attendu, a imiter) : `hyperui/settings`
-  (parametres, le plus simple), `hyperui/quotidien` (grille de recompenses +
-  carte vedette), `hyperui/playtime` (grille + barre de progression +
-  responsive portrait). Leurs `_note` documentent les contrats controleur et
-  les pieges rencontres.
+- `examples/README.md` — **LA PLANCHE DES 18 ECRANS**, en desktop et en
+  telephone portrait, avec l'index de ce dont chacun est la reference. A ouvrir
+  AVANT d'en dessiner un de plus : on part du plus proche, on ne repart pas de
+  zero. Leurs `_note` documentent les contrats controleur et les pieges
+  rencontres.
 
 ## Workflow
 
@@ -74,8 +74,9 @@ mockup, ou un ScreenGui existant a reproduire/moderniser).
 Partir des composants (`components.md`, et la planche vivante
 `hyperui/_base/ui.json` qui les montre tous assembles) : copier les blocs
 pertinents dans `hyperui/<slug>/ui.json`, renommer, referencer les tokens
-(`$panel`, `$md`…). Respecter les cinq regles du style (components.md § regles) :
-un seul panneau, texte blanc contourne sans fond, pas de boites imbriquees.
+(`$panel`, `$md`…). Respecter les regles du style (components.md § regles) :
+un seul panneau, texte blanc contourne sans fond, pas de boites imbriquees,
+padding sur tout ScrollingFrame dont les enfants ont un contour.
 Un ecran = un dossier = une ScreenGui. Puis generer :
 
 ```powershell
@@ -85,6 +86,13 @@ node .claude/skills/hyperui/scripts/build.mjs hyperui/<slug>
 Pour une variante de theme (ex. event sombre) : `--theme chemin/override.json`.
 Corriger toute erreur de validation et traiter les avertissements.
 
+**Les avertissements de GOUTTIERE ne se commentent pas, ils se corrigent.** Le
+generateur mesure ce que l'oeil ne voit pas dans le JSON : la hauteur d'une boite
+face au corps du texte ET a son contour, la marge d'un texte contoure dans une
+carte qui clippe, la gouttiere d'un conteneur qui defile. Chacun de ces trois
+avertissements veut dire « un bord de lettre va etre rase » (`components.md`
+regle 11). L'etat a maintenir : ZERO avertissement sur les 18 ecrans.
+
 ### 3. Auto-verifier avant de montrer
 
 Screenshot headless de la preview sur **desktop, Phone portrait ET Phone
@@ -93,9 +101,19 @@ design-system § responsive), a comparer avec la source. Commande et parametres
 d'URL (`?device=…&inset=1`) dans `design-system.md` § screenshot. Lire le
 screenshot et s'auto-critiquer : hierarchie visuelle, alignements, contrastes,
 **croix/boutons hors ecran sur mobile**, debordements, **contours de texte
-tranches par un clip**, **vide inutile en bas de fenetre**, **info vitale sous
-le pli en paysage**. Ajuster le JSON et regenerer — 2 a 3 passes avant de
-montrer.
+tranches par un clip**, **bordure du PREMIER element de chaque zone scrollee
+rasee par le clip du ScrollingFrame** (REGLE_SCROLL_PADDING, components.md
+regle 7 — zoomer dessus, c'est arrive trois fois), **vide inutile en bas de
+fenetre**, **info vitale sous le pli en paysage**. Ajuster le JSON et
+regenerer — 2 a 3 passes avant de montrer.
+
+Apres une salve qui touche a la BASE COMMUNE (theme.json, viewer.html, une regle
+de style), refaire les captures des dix-huit ecrans et les relire d'un coup :
+
+```powershell
+node hyperui/_outils/planche.mjs desktop
+Start-Process hyperui\_planche-desktop.html
+```
 
 Les gabarits `visible: false` (cartes, lignes de liste) rendent la preview nue :
 pour juger, poser des **contenus de demo `previewOnly: true`** directement dans

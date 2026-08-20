@@ -54,7 +54,7 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[3].Parent = N[1]
 	N[3]:SetAttribute("HResV", "{\"portrait\":{\"size\":[1,-44,0.94,0]}}")
 	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 28) m.Parent = N[3] end
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 3 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[3] end
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 4 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[3] end
 	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(124, 180, 100)), ColorSequenceKeypoint.new(1, Color3.fromRGB(54, 102, 52))}) m.Rotation = 45 m.Parent = N[3] end
 	do local m = Instance.new("UISizeConstraint") m.MaxSize = Vector2.new(880, 620) m.Parent = N[3] end
 	N[4] = Instance.new("ImageLabel")
@@ -180,6 +180,7 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[13].ScrollBarThickness = 6
 	N[13].AutomaticCanvasSize = Enum.AutomaticSize.Y
 	N[13].Parent = N[3]
+	do local m = Instance.new("UIPadding") m.PaddingTop = UDim.new(0,4) m.PaddingRight = UDim.new(0,6) m.PaddingBottom = UDim.new(0,6) m.PaddingLeft = UDim.new(0,6) m.Parent = N[13] end
 	do local m = Instance.new("UIListLayout") m.FillDirection = Enum.FillDirection.Vertical m.Padding = UDim.new(0, 10) m.HorizontalAlignment = Enum.HorizontalAlignment.Center m.VerticalAlignment = Enum.VerticalAlignment.Top m.SortOrder = Enum.SortOrder.LayoutOrder m.Parent = N[13] end
 	N[14] = Instance.new("Frame")
 	N[14].Name = "SecPisteAudio"

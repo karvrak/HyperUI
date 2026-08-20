@@ -29,7 +29,15 @@ ui.json.
    y compris ceux que le CONTROLEUR ecrit au runtime. Toute etiquette courte
    (legende de carte, chiffre de pastille « +1 » / « 2/4 », onglet, bandeau)
    est en Luckiest Guy : Gotham sur un de ces elements a ete refuse deux fois
-   en review (19/08). L'alerte non plus ne passe pas par la couleur : un texte
+   en review (19/08). **REGLE_POLICE_CHIFFREE** (2e salve du 19/08) : Luckiest
+   Guy n'a ni minuscules ni glyphes corrects pour `%`, `$` et les petits
+   chiffres — une chaine qui MELANGE mots et valeurs chiffrees (pastille
+   d'etat « Encore 0 % — il te manque 100 k », phrase avec montant) passe en
+   `$bold` (GothamBold), et le glyphe `$` est remplace par l'icone Cash du
+   pack posee a cote du texte. Les gros chiffres seuls (x2, 1/4, prix) restent
+   en Luckiest Guy — avec un `padding` haut de 3 px quand ils cohabitent avec
+   une icone sur la meme rangee (les glyphes s'assoient trop haut, constate
+   sur PASSER + Robux + prix). L'alerte non plus ne passe pas par la couleur : un texte
    rouge nu est interdit — blanc + contour, et une icone ALERTE du pack
    (`Misc/Exclaim`) de chaque cote du texte si l'avertissement doit peser.
    Les teintes de rarete/mutation posees en texte sur une carte s'ECLAIRCISSENT
@@ -49,6 +57,20 @@ ui.json.
    `rbxassetid://6927295847` (matiere du panneau) et halo « UIKitBurst »
    `rbxassetid://125970712929671` (rayons derriere une recompense). Chacune a
    une doublure locale passee par `previewImage` pour que la maquette la montre.
+7. **REGLE_SCROLL_PADDING — un ScrollingFrame CLIPPE TOUJOURS, et le stroke
+   d'un enfant se dessine A L'EXTERIEUR de ses bords (ApplyStrokeMode Border).**
+   Le premier element d'une liste scrollee a donc son contour du HAUT rase net
+   par le bord du scroll — « il n'y a pas la bordure noire en haut, il y a un
+   truc qui passe par dessus » (retour proprio, 3e fois le 19/08 : cartes du
+   comparatif de renaissance). Regle mecanique : TOUT `ScrollingFrame` dont les
+   enfants portent un `stroke` recoit un `padding` d'au moins
+   `stroke + 2` px en HAUT et en BAS (`[6, 0, 6, 0]` pour un stroke $regular),
+   et sur les QUATRE cotes pour une grille dont les cellules touchent les bords
+   (`[6, 6, 6, 6]`). Les marges laterales d'une liste (`size [1, -8]` centre)
+   comptent deja pour les cotes. Meme piege avec `clip: true` sur une carte :
+   il tranche aussi le contour des glyphes qui deborde (deja constate). La
+   preview reproduit fidelement ce clip (overflow CSS) : zoomer sur le PREMIER
+   element de chaque zone scrollee avant de montrer.
 7. **Un libelle compose reste sur UNE ligne** (« PASSER  [robux]  199 ») : un
    list horizontal centre dans le bouton, jamais un empilement — l'empile a ete
    refuse en review.
@@ -65,11 +87,88 @@ ui.json.
    bouton fait AU MOINS 30 px (24 px illisible en jeu, refuse en review) ; le
    logo Robux d'un bouton d'achat ~38 px. L'icone d'une JAUGE se pose HORS de
    la barre (a gauche, ~48 px) et la barre commence apres elle.
-11. **La vignette 3D remplit sa carte.** Pas de bulle ronde cerclee autour d'un
+11. **GOUTTIERE DE CONTOUR — rien ne touche un bord qui clippe.** Le contour
+   Luckiest Guy deborde de **2 a 5 px** de la boite de son texte, et TOUT
+   conteneur qui clippe (`ScrollingFrame` — il clippe toujours —, `CanvasGroup`,
+   `clip: true`) tranche ce debord net. La regle, systematique :
+   - tout conteneur qui defile porte une `padding` de **6 px** sur les quatre
+     bords, et sa hauteur vaut `4 + contenu + 6` (pas `= contenu`) ;
+   - un titre de section se pose a **x = 0** et c'est la gouttiere du parent qui
+     lui donne l'air — a `x = 2` dans un scroll, son « P » sort ampute ;
+   - une legende en bas de carte garde **4 px de carte sous elle** (`position
+     [0.5,0,0,82]` + `size [.,.,0,14]` dans une carte de 100), et la gouttiere du
+     rail lui en donne 6 de plus ;
+   - un `Hint` en dernier enfant d'un scroll a besoin de la gouttiere basse,
+     sinon il perd sa derniere ligne.
+   Refuse en review le 19/08 sur **tous** les bords du labo a la fois (titres de
+   section, « 10 MIN », le Hint, la premiere carte d'un rail) : c'est la faute la
+   plus repetee de la DA, parce que le contour est invisible dans le JSON.
+
+   **LA BOITE D'UN TEXTE N'EST JAMAIS AUX MESURES DU TEXTE** (2e retour proprio,
+   20/08 : « le T de TON SAC est coupe, le D de DPS TOTAL est coupe, le L de TOTAL
+   est coupe »). Un contour de glyphes deborde de `thickness` px TOUT AUTOUR :
+   une boite de 18 px pour un texte de 14 px contoure a 1,5 px laisse le contour
+   sortir des deux cotes. La regle chiffree, que `build.mjs` VERIFIE maintenant
+   tout seul et refuse de laisser passer en silence :
+
+   - hauteur d'un label contoure >= **`textSize + 2 x contour + 1`** ;
+   - texte contoure dans une carte `clip: true` : **`contour + 2` px** entre le
+     texte et chaque bord de la carte — ici le remede n'est PAS un padding sur la
+     carte (sa vignette 3D doit la remplir, regle 13), c'est le TEXTE qu'on rentre ;
+   - conteneur qui DEFILE (`ScrollingFrame`, `CanvasGroup`) : `padding` de
+     **`contour + 2`** sur les quatre bords — la, le padding est le bon remede.
+
+   Les trois sont controles a chaque `build.mjs` : un avertissement nomme le
+   noeud, donne la mesure trouvee et celle qu'il faut. Zero avertissement sur les
+   18 ecrans au 20/08 — c'est l'etat a maintenir.
+
+   **CE QUI N'EST PAS UN DEFAUT** : un TextLabel ne clippe JAMAIS son propre texte
+   en jeu. `TextTruncate.AtEnd` RACCOURCIT la chaine et pose une ellipse ; le
+   contour n'est pas rase. La maquette, elle, le rasait jusqu'au 20/08 (elle
+   posait `overflow: hidden` sur le noeud) et montrait donc un defaut qui
+   n'existait pas en jeu. Corrige dans `templates/viewer.html` — ne pas le
+   reintroduire en croyant bien faire.
+12. **Le titre debordant a besoin de son CIEL.** Il vit ~30 px AU-DESSUS du bord
+   haut de la fenetre : la fenetre doit laisser **34 px libres au-dessus d'elle**,
+   barre Roblox comprise. L'ecran utile d'un 1280x720 tombe a **684** avec la
+   barre (`ignoreGuiInset: false`) : une fenetre de 700 px de haut mange son
+   propre titre. Poser la hauteur en OFFSET calcule depuis la somme des sections,
+   descendre la fenetre de ~20 px (`position [0.5,0,0.5,20]`), et **verifier avec
+   `?inset=1`** — c'est la configuration reelle du joueur, pas l'exception.
+13. **La vignette 3D remplit sa carte.** Pas de bulle ronde cerclee autour d'un
    modele (« boite vide », refuse en review) : le cadre `Bubble`/`View` est
    invisible et PLEINE CARTE, le modele se pose sur le degrade de la carte, et
    un voile sombre en fondu (noir, transparence 1 → 0.45) assoit les textes du
-   bas. References : `hyperui/sac`, `hyperui/echange`.
+   bas. References : `hyperui/sac`, `hyperui/echange`, `hyperui/brocante`.
+   DEUX PIEGES CONSTATES EN JEU (brocante, 19/08) :
+   - `VignetteCreature` pose son ViewportFrame a l'**echelle 1**, et le cadrage
+     inscrit la boite englobante ENTIERE (coins compris) : vu de trois quarts, un
+     modele ne remplit alors que les deux tiers du cadre — « un monstre au milieu
+     de violet ». L'ecran l'agrandit lui-meme (**1,22 a 1,25**, centre remonte a
+     ~0,44 quand un voile mange le bas), la carte en `clip: true` coupant le vide
+     des coins. Se brancher sur `View.ChildAdded` (nom `Vue3D`) et non sur la
+     valeur de retour : la pose DIFFEREE — modeles pas encore repliques —
+     echapperait au reglage et resterait petite pour toute la session.
+   - **Un ViewportFrame ne rend rien sur la premiere frame.** Une capture prise
+     juste apres l'ouverture montre des cartes vides alors que les instances sont
+     correctes (`Vue3D` present, camera parentee, modele opaque). Attendre ~2 s
+     avant de juger — meme reflexe que pour les polices et les images.
+14. **CE QUI TOURNE LE DIT AVEC UN SABLIER, ET DONNE L'HEURE.** Un contenu en
+   rotation (vitrine hebdo des cosmetiques, et demain tout rayon paye en monnaie
+   de jeu) porte sur CHAQUE carte concernee un bandeau haut : l'icone sablier du
+   pack (`Stats/Playtime`, 30 px) + le TEMPS RESTANT. Deux refus en review le
+   20/08 : un libelle « ROTATION HEBDO » ne dit pas quand ca change, et une carte
+   sans bandeau ne laisse pas deviner qu'elle va disparaitre. Derniere semaine :
+   meme bandeau, en rouge, « DERNIERE CHANCE ». Ce qui ne tourne pas (contenu
+   hors vente, definitif) n'a PAS de bandeau — c'est ce qui les distingue.
+   Une pastille d'etat posee au meme coin descend SOUS le bandeau.
+15. **UN SEUL CONTOUR POUR TOUTES LES CARTES D'UNE GRILLE.** Teinter le lisere de
+   chaque carte a la couleur de son contenu (huit auras, huit teintes) n'est plus
+   une information, c'est du bruit — refuse en review le 20/08. Le trait reste
+   `$panelEdge` partout ; la couleur du contenu vit dans son VISUEL, dans le halo
+   teinte derriere lui et dans le fond blanc legerement lerpe. Exception : un
+   ETAT (selectionne, a reclamer) a le droit de repeindre le trait, parce qu'il
+   ne concerne qu'une carte a la fois et qu'il change au clic.
 
 ---
 
@@ -312,19 +411,27 @@ Meme mecanique que les boutons : texte blanc contoure dans un `Txt` enfant,
 contour de l'onglet dans sa teinte ; l'inactif se distingue par son fond en
 creux (`$well`), pas par un texte grise.
 
+**REGLE_SELECTEUR (2e salve du 19/08)** : l'onglet ACTIF se peint avec les
+tokens `$selectorBright`/`$selectorDeep` + texte blanc — la **teinte de
+l'ecran**, JAMAIS l'or (l'or actif « faisait bizarre » sur le rose comme sur
+le vert ; il reste reserve aux CTA et aux etats « a reclamer »). Chaque
+override de theme redefinit `selector*` dans sa famille (rose → fuchsia,
+bleu → cyan, orange → orange brule) ; les controleurs qui repeignent les
+onglets recopient ces valeurs en constantes `SELECTEUR_CLAIR`/`SELECTEUR_FONCE`.
+
 ```json
 { "type": "Frame", "name": "Tabs", "size": [1,-32,0,40], "fill": "none",
   "layout": { "type": "list", "direction": "horizontal", "padding": "$xs", "align": "left", "vAlign": "center" },
   "children": [
     { "type": "TextButton", "name": "TabOn", "size": [0,150,1,0], "order": 1,
       "fill": "$white", "corner": "$pill", "text": "",
-      "gradient": { "colors": ["$goldBright", "$goldDeep"], "rotation": 90 },
-      "stroke": { "color": "$goldStroke", "thickness": "$thin", "transparency": 0 },
+      "gradient": { "colors": ["$selectorBright", "$selectorDeep"], "rotation": 90 },
+      "stroke": { "color": "$panelEdge", "thickness": "$thin", "transparency": 0 },
       "children": [
         { "type": "TextLabel", "name": "Txt", "size": [1,-8,1,0], "position": [0.5,0,0.5,0],
           "anchor": [0.5,0.5], "fill": "none", "text": "ONGLET ACTIF", "font": "$display",
           "textColor": "$white", "textSize": 15, "textAlign": "center", "textVAlign": "center",
-          "zindex": 2, "stroke": { "color": "$goldStroke", "thickness": "$thin", "transparency": 0 } }
+          "zindex": 2, "stroke": { "color": "$selectorStroke", "thickness": "$thin", "transparency": 0 } }
       ] },
     { "type": "TextButton", "name": "TabOff", "size": [0,150,1,0], "order": 2,
       "fill": "$well", "corner": "$pill", "text": "",
@@ -385,13 +492,24 @@ Un Hint que le controleur attend (`WaitForChild`) se met en `visible: false`,
 - **Popup modale** = Scrim invisible + Panneau (studs + titre debordant + croix
   nue) + contenu direct + Hint en bas.
 - **Parametres** = Panneau + pistes audio sans cadre + lignes de reglage sans
-  cadre pour le reste. (Reference : `hyperui/settings`, encore sur l'ancienne
-  version a rangees — la base `hyperui/_base` fait foi.)
+  cadre pour le reste. (Reference : `hyperui/settings`, migre — teinte MARRON par
+  `theme-marron.json`. La base `hyperui/_base` reste la planche de reference.)
 - **Recompenses en grille** (quotidien, temps de jeu, passe) = Panneau + Board
   (2 rangees de cartes + carte vedette) + barre de progression si palier
   temporel + Hint. (References : `hyperui/quotidien`, `hyperui/playtime`.)
 - **Boutique** = Panneau + Onglets + ScrollingFrame(grid) de cartes + badge de
   monnaie.
+- **Ecran de rayons** (boutique) = Panneau + un BANDEAU de titre par rayon +
+  ses cartes posees a nu dessous, jamais de boite autour du rayon (regle 1). La
+  couleur du rayon vit dans son bandeau, dans le degrade de ses cartes et dans le
+  halo derriere chaque pictogramme — pas dans le lisere (regle 15). Reference :
+  `hyperui/store`.
+- **Ecran a deux colonnes** (composer une equipe) = Panneau + deux zones NUES
+  cote a cote, chacune annoncee par un titre de section, qui se PILENT en
+  portrait. Reference : `hyperui/equipe-prep`.
+- **Ecran a deux etats** (avant / pendant) = un meme panneau ou un pane remplace
+  tout le bas quand l'activite tourne, le controleur eteignant les blocs de
+  l'autre etat. Reference : `hyperui/farm` (grille d'etages ↔ RunPane).
 - **HUD** = root plein ecran `fill "none"`, boutons ancres aux coins — jamais de
   panneau opaque plein ecran ; chaque element HUD porte quand meme contour noir
   + degrade sur fond blanc (coherence avec les fenetres).

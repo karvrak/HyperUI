@@ -54,9 +54,9 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[3].Parent = N[1]
 	N[3]:SetAttribute("HResV", "{\"portrait\":{\"size\":[1,-44,0.88,0],\"position\":[0.5,0,0.5,0]}}")
 	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 28) m.Parent = N[3] end
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 3 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[3] end
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 4 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[3] end
 	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(246, 178, 98)), ColorSequenceKeypoint.new(1, Color3.fromRGB(176, 96, 36))}) m.Rotation = 45 m.Parent = N[3] end
-	do local m = Instance.new("UISizeConstraint") m.MinSize = Vector2.new(420, 340) m.MaxSize = Vector2.new(960, 600) m.Parent = N[3] end
+	do local m = Instance.new("UISizeConstraint") m.MinSize = Vector2.new(300, 340) m.MaxSize = Vector2.new(960, 600) m.Parent = N[3] end
 	N[4] = Instance.new("ImageLabel")
 	N[4].Name = "Studs"
 	N[4].Size = UDim2.new(1, 0, 1, 0)
@@ -171,6 +171,7 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[13].ScrollBarThickness = 0
 	N[13].AutomaticCanvasSize = Enum.AutomaticSize.Y
 	N[13].Parent = N[8]
+	do local m = Instance.new("UIPadding") m.PaddingTop = UDim.new(0,6) m.PaddingRight = UDim.new(0,4) m.PaddingBottom = UDim.new(0,6) m.PaddingLeft = UDim.new(0,4) m.Parent = N[13] end
 	do local m = Instance.new("UIListLayout") m.FillDirection = Enum.FillDirection.Vertical m.Padding = UDim.new(0, 10) m.HorizontalAlignment = Enum.HorizontalAlignment.Center m.VerticalAlignment = Enum.VerticalAlignment.Top m.SortOrder = Enum.SortOrder.LayoutOrder m.Parent = N[13] end
 	N[14] = Instance.new("TextButton")
 	N[14].Name = "PlayerTemplate"
@@ -219,8 +220,10 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[17].BorderSizePixel = 0
 	N[17].Text = "ÉCHANGER"
 	N[17].Font = Enum.Font.LuckiestGuy
-	N[17].TextColor3 = Color3.fromRGB(66, 38, 12)
+	N[17].TextColor3 = Color3.fromRGB(255, 255, 255)
 	N[17].TextSize = 15
+	N[17].TextStrokeColor3 = Color3.fromRGB(140, 88, 24)
+	N[17].TextStrokeTransparency = 0
 	N[17].Parent = N[14]
 	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 14) m.Parent = N[17] end
 	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(140, 88, 24) m.Thickness = 2 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[17] end
@@ -482,8 +485,10 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[38].BorderSizePixel = 0
 	N[38].Text = "PRÊT"
 	N[38].Font = Enum.Font.LuckiestGuy
-	N[38].TextColor3 = Color3.fromRGB(66, 38, 12)
+	N[38].TextColor3 = Color3.fromRGB(255, 255, 255)
 	N[38].TextSize = 17
+	N[38].TextStrokeColor3 = Color3.fromRGB(140, 88, 24)
+	N[38].TextStrokeTransparency = 0
 	N[38].Parent = N[19]
 	N[38]:SetAttribute("HResV", "{\"portrait\":{\"size\":[0.5,-6,0,50],\"position\":[0,0,1,0]}}")
 	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 14) m.Parent = N[38] end
@@ -545,14 +550,14 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[44].LayoutOrder = 1
 	N[44].Text = "Monstres"
 	N[44].Font = Enum.Font.GothamBold
-	N[44].TextColor3 = Color3.fromRGB(66, 38, 12)
+	N[44].TextColor3 = Color3.fromRGB(255, 255, 255)
 	N[44].TextSize = 13
 	N[44].TextWrapped = false
 	N[44].TextTruncate = Enum.TextTruncate.AtEnd
 	N[44].Parent = N[43]
 	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 1000) m.Parent = N[44] end
 	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 1.5 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[44] end
-	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 216, 130)), ColorSequenceKeypoint.new(1, Color3.fromRGB(212, 150, 54))}) m.Rotation = 90 m.Parent = N[44] end
+	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 196, 92)), ColorSequenceKeypoint.new(1, Color3.fromRGB(222, 116, 30))}) m.Rotation = 90 m.Parent = N[44] end
 	N[45] = Instance.new("TextButton")
 	N[45].Name = "TabEggs"
 	N[45].Size = UDim2.new(0.31, 0, 1, 0)
@@ -594,8 +599,10 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[47].BorderSizePixel = 0
 	N[47].Text = "RETOUR"
 	N[47].Font = Enum.Font.LuckiestGuy
-	N[47].TextColor3 = Color3.fromRGB(255, 255, 252)
+	N[47].TextColor3 = Color3.fromRGB(255, 255, 255)
 	N[47].TextSize = 14
+	N[47].TextStrokeColor3 = Color3.fromRGB(28, 58, 30)
+	N[47].TextStrokeTransparency = 0
 	N[47].Parent = N[42]
 	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 1000) m.Parent = N[47] end
 	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 2 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[47] end
@@ -624,6 +631,7 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[49].ScrollBarThickness = 0
 	N[49].AutomaticCanvasSize = Enum.AutomaticSize.Y
 	N[49].Parent = N[42]
+	do local m = Instance.new("UIPadding") m.PaddingTop = UDim.new(0,6) m.PaddingRight = UDim.new(0,6) m.PaddingBottom = UDim.new(0,6) m.PaddingLeft = UDim.new(0,6) m.Parent = N[49] end
 	do local m = Instance.new("UIGridLayout") m.CellSize = UDim2.new(0, 112, 0, 128) m.CellPadding = UDim2.new(0, 10, 0, 10) m.HorizontalAlignment = Enum.HorizontalAlignment.Left m.SortOrder = Enum.SortOrder.LayoutOrder m.FillDirection = Enum.FillDirection.Horizontal m.Parent = N[49] end
 	N[50] = Instance.new("TextButton")
 	N[50].Name = "StockCardTemplate"
@@ -751,7 +759,7 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[59].Parent = N[1]
 	N[59]:SetAttribute("HResV", "{\"portrait\":{\"size\":[1,-24,0,150]}}")
 	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 20) m.Parent = N[59] end
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 3 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[59] end
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 4 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[59] end
 	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(246, 178, 98)), ColorSequenceKeypoint.new(1, Color3.fromRGB(176, 96, 36))}) m.Rotation = 45 m.Parent = N[59] end
 	N[60] = Instance.new("ImageLabel")
 	N[60].Name = "Avatar"
@@ -803,7 +811,7 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[63].BorderSizePixel = 0
 	N[63].Text = "20s"
 	N[63].Font = Enum.Font.LuckiestGuy
-	N[63].TextColor3 = Color3.fromRGB(255, 216, 130)
+	N[63].TextColor3 = Color3.fromRGB(255, 255, 255)
 	N[63].TextSize = 17
 	N[63].TextXAlignment = Enum.TextXAlignment.Right
 	N[63].TextYAlignment = Enum.TextYAlignment.Center
@@ -1009,6 +1017,10 @@ local OR_CLAIR = Color3.fromRGB(255, 216, 130)    -- goldBright
 local OR_FONCE = Color3.fromRGB(212, 150, 54)     -- goldDeep
 local OR = Color3.fromRGB(240, 190, 92)           -- gold
 local SUR_OR = Color3.fromRGB(66, 38, 12)         -- goldInk
+-- REGLE_SELECTEUR : l'onglet actif se peint dans la teinte de l'écran (orange
+-- brûlé), plus jamais en or — l'or reste aux CTA et aux états « à réclamer ».
+local SELECTEUR_CLAIR = Color3.fromRGB(255, 196, 92) -- selectorBright (override orange)
+local SELECTEUR_FONCE = Color3.fromRGB(222, 116, 30) -- selectorDeep (override orange)
 local VERT = Color3.fromRGB(52, 190, 130)         -- income
 local VERT_FONCE = Color3.fromRGB(30, 150, 100)   -- incomeDeep
 local ROUGE = Color3.fromRGB(236, 112, 102)       -- danger
@@ -1527,7 +1539,7 @@ renderPicker = function()
 	for _, o in ipairs(ONGLETS) do
 		local b = ongletBtns[o.cle]
 		if b then
-			if o.cle == pickTab then peindre(b, OR_CLAIR, OR_FONCE, SUR_OR)
+			if o.cle == pickTab then peindre(b, SELECTEUR_CLAIR, SELECTEUR_FONCE, BLANC)
 			else peindre(b, CREUX, CREUX, MUET) end
 		end
 	end

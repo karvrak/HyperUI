@@ -16,7 +16,7 @@
         "_note": "Voile invisible : ne teinte rien, porte seulement le tap-to-close que le contrôleur branche." },
 
       { "type": "Frame", "name": "Window", "size": [0.9, 0, 0.86, 0],
-        "maxSize": [1200, 760], "minSize": [420, 340],
+        "maxSize": [1200, 760], "minSize": [300, 340],
         "position": [0.5, 0, 0.53, 0], "anchor": [0.5, 0.5], "zindex": 2, "active": true,
         "fill": "$white", "corner": "$xl",
         "gradient": { "colors": ["$panelTop", "$panelDeep"], "rotation": 45 },
@@ -58,12 +58,12 @@
           { "type": "Frame", "name": "Tabs", "size": [1, -48, 0, 40], "position": [0.5, 0, 0, 46], "anchor": [0.5, 0],
             "fill": "none",
             "layout": { "type": "list", "direction": "horizontal", "padding": "$xs", "align": "left", "vAlign": "center" },
-            "_note": "Pas de boîte autour des onglets (deux niveaux de fond max) : quatre pilules posées sur le panneau. Le contrôleur repeint le UIGradient (or = actif, well = éteint) et le TextColor3 — chaque onglet garde son fond BLANC (REGLE_DEGRADE).",
+            "_note": "Pas de boîte autour des onglets (deux niveaux de fond max) : quatre pilules posées sur le panneau. Le contrôleur repeint le UIGradient (REGLE_SELECTEUR : $selector* = actif — la teinte de l'écran, jamais l'or — well = éteint) et le TextColor3 (blanc = actif) — chaque onglet garde son fond BLANC (REGLE_DEGRADE).",
             "children": [
               { "type": "TextButton", "name": "TabMonstres", "size": [0.25, -5, 1, 0], "order": 1,
                 "fill": "$white", "corner": "$pill", "text": "Monstres", "font": "$bold",
-                "textColor": "$goldInk", "textSize": 13, "textWrapped": false, "textTruncate": true,
-                "gradient": { "colors": ["$goldBright", "$goldDeep"], "rotation": 90 },
+                "textColor": "$white", "textSize": 13, "textWrapped": false, "textTruncate": true,
+                "gradient": { "colors": ["$selectorBright", "$selectorDeep"], "rotation": 90 },
                 "stroke": { "color": "$panelEdge", "thickness": "$thin", "transparency": 0 },
                 "children": [
                   { "type": "Frame", "name": "Badge", "size": [0, 22, 0, 22], "position": [1, -2, 0, -4], "anchor": [1, 0],
@@ -121,7 +121,7 @@
             "_note": "Invisible par défaut (le contrôleur l'allume quand l'onglet est vide) : sinon il se superpose aux cartes de démo de la maquette." },
 
           { "type": "ScrollingFrame", "name": "Grid", "size": [1, -48, 1, -158], "position": [0.5, 0, 0, 96], "anchor": [0.5, 0],
-            "fill": "none", "padding": [4, 4, 4, 4], "scroll": { "direction": "y", "auto": "y", "barThickness": 6 },
+            "fill": "none", "padding": [6, 6, 6, 6], "scroll": { "direction": "y", "auto": "y", "barThickness": 6 },
             "layout": { "type": "grid", "cell": [0, 152, 0, 182], "gap": [0, 12, 0, 12], "align": "left", "fillDir": "horizontal" },
             "variants": {
               "portrait": { "layout": { "cell": [0, 142, 0, 172], "gap": [0, 10, 0, 10] } }
@@ -160,11 +160,11 @@
                     "textWrapped": false, "textTruncate": true, "textAlign": "right", "textVAlign": "center" },
                   { "type": "TextLabel", "name": "Inc", "size": [1, -28, 0, 22], "position": [1, -9, 1, -8], "anchor": [1, 1],
                     "fill": "none", "zindex": 4,
-                    "text": "25K", "font": "$black", "textColor": "$income", "textSize": 17,
+                    "text": "25K", "font": "$black", "textColor": "$white", "textSize": 17,
                     "textWrapped": false, "textTruncate": true, "textAlign": "right", "textVAlign": "center" },
                   { "type": "TextLabel", "name": "Etat", "size": [0, 70, 0, 20], "position": [0, 8, 1, -8], "anchor": [0, 1],
                     "fill": "$gold", "corner": "$pill", "visible": false, "zindex": 4,
-                    "text": "EN MAIN", "font": "$bold", "textColor": "$textOnGold", "textSize": 11,
+                    "text": "EN MAIN", "font": "$display", "textColor": "$textOnGold", "textSize": 11,
                     "textWrapped": false, "textVAlign": "center" },
                   { "type": "Frame", "name": "Lisere", "size": [1, 0, 1, 0], "fill": "none", "zindex": 10,
                     "corner": "$md", "stroke": { "color": "$rarCommon", "thickness": "$regular", "transparency": 0 } }
@@ -195,10 +195,10 @@
                     "fill": "none", "zindex": 4, "text": "Doré ×2", "font": "$bold", "textColor": [242, 196, 98], "textSize": 12,
                     "textWrapped": false, "textTruncate": true, "textAlign": "right", "textVAlign": "center" },
                   { "type": "TextLabel", "name": "Inc", "size": [1, -28, 0, 22], "position": [1, -9, 1, -8], "anchor": [1, 1],
-                    "fill": "none", "zindex": 4, "text": "25K", "font": "$black", "textColor": "$income", "textSize": 17,
+                    "fill": "none", "zindex": 4, "text": "25K", "font": "$black", "textColor": "$white", "textSize": 17,
                     "textWrapped": false, "textTruncate": true, "textAlign": "right", "textVAlign": "center" },
                   { "type": "TextLabel", "name": "Etat", "size": [0, 70, 0, 20], "position": [0, 8, 1, -8], "anchor": [0, 1],
-                    "fill": "$gold", "corner": "$pill", "zindex": 4, "text": "EN MAIN", "font": "$bold",
+                    "fill": "$gold", "corner": "$pill", "zindex": 4, "text": "EN MAIN", "font": "$display",
                     "textColor": "$textOnGold", "textSize": 11, "textWrapped": false, "textVAlign": "center" },
                   { "type": "Frame", "name": "Lisere", "size": [1, 0, 1, 0], "fill": "none", "zindex": 10,
                     "corner": "$md", "stroke": { "color": "$gold", "thickness": "$regular", "transparency": 0 } }
@@ -227,7 +227,7 @@
                     "textColor": "$label", "textSize": 14,
                     "textWrapped": true, "textTruncate": true, "textAlign": "right", "textVAlign": "bottom" },
                   { "type": "TextLabel", "name": "Inc", "size": [1, -28, 0, 22], "position": [1, -9, 1, -8], "anchor": [1, 1],
-                    "fill": "none", "zindex": 4, "text": "1.2M", "font": "$black", "textColor": "$income", "textSize": 17,
+                    "fill": "none", "zindex": 4, "text": "1.2M", "font": "$black", "textColor": "$white", "textSize": 17,
                     "textWrapped": false, "textTruncate": true, "textAlign": "right", "textVAlign": "center" },
                   { "type": "Frame", "name": "Lisere", "size": [1, 0, 1, 0], "fill": "none", "zindex": 10,
                     "corner": "$md", "stroke": { "color": "$rarLegendary", "thickness": "$regular", "transparency": 0 } }
@@ -255,7 +255,7 @@
                     "fill": "none", "zindex": 4, "text": "Plasma ×3", "font": "$bold", "textColor": [240, 172, 231], "textSize": 12,
                     "textWrapped": false, "textTruncate": true, "textAlign": "right", "textVAlign": "center" },
                   { "type": "TextLabel", "name": "Inc", "size": [1, -28, 0, 22], "position": [1, -9, 1, -8], "anchor": [1, 1],
-                    "fill": "none", "zindex": 4, "text": "Gelé 4 min", "font": "$black", "textColor": "$label", "textSize": 17,
+                    "fill": "none", "zindex": 4, "text": "Gelé 4 min", "font": "$black", "textColor": "$white", "textSize": 17,
                     "textWrapped": false, "textTruncate": true, "textAlign": "right", "textVAlign": "center" },
                   { "type": "Frame", "name": "Lisere", "size": [1, 0, 1, 0], "fill": "none", "zindex": 10,
                     "corner": "$md", "stroke": { "color": "$rarEpic", "thickness": "$regular", "transparency": 0 } }

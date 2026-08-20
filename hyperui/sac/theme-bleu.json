@@ -1,0 +1,20 @@
+{
+  "_comment": "Override de theme pour le SAC UNIQUEMENT : le panneau passe du feuillage vert au BLEU, pour que l'inventaire se reconnaisse d'un coup d'oeil (demande proprio du 19/08 : trop d'ecrans verts). Ne reteinte que les ROLES du panneau (panel/surface/well/labels neutres) + les tokens selecteur — l'or (CTA), le vert income et le rouge danger restent ceux du theme commun. A passer a CHAQUE regeneration : node .claude/skills/hyperui/scripts/build.mjs hyperui/sac --theme hyperui/sac/theme-bleu.json — sans le flag, l'ecran retombe en vert. Les memes valeurs sont recopiees en constantes dans SacController.client.lua (CREUX, MUET, SELECTEUR_*) : changer l'une sans l'autre desaccorde les etats repeints en Lua.",
+  "colors": {
+    "panelTop": [116, 176, 240],
+    "panel": [78, 134, 206],
+    "panelDeep": [42, 90, 160],
+    "surface": [92, 146, 214],
+    "surfaceEdge": [44, 88, 148],
+    "surfaceHi": [126, 182, 244],
+    "well": [32, 64, 108],
+    "btnNeutral": [68, 118, 188],
+    "btnNeutralDeep": [44, 84, 146],
+    "labelSoft": [222, 238, 252],
+    "labelMuted": [166, 196, 230],
+    "shadow": [10, 26, 52],
+    "selectorBright": [136, 222, 255],
+    "selectorDeep": [40, 140, 214],
+    "selectorStroke": [14, 74, 118]
+  }
+}

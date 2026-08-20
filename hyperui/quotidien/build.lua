@@ -54,9 +54,9 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[3].Parent = N[1]
 	N[3]:SetAttribute("HResV", "{\"portrait\":{\"size\":[1,-44,0.86,0],\"position\":[0.5,0,0.5,0]}}")
 	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 28) m.Parent = N[3] end
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 3 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[3] end
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 4 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[3] end
 	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(124, 180, 100)), ColorSequenceKeypoint.new(1, Color3.fromRGB(54, 102, 52))}) m.Rotation = 45 m.Parent = N[3] end
-	do local m = Instance.new("UISizeConstraint") m.MinSize = Vector2.new(420, 320) m.MaxSize = Vector2.new(880, 460) m.Parent = N[3] end
+	do local m = Instance.new("UISizeConstraint") m.MinSize = Vector2.new(300, 320) m.MaxSize = Vector2.new(880, 460) m.Parent = N[3] end
 	N[4] = Instance.new("ImageLabel")
 	N[4].Name = "Studs"
 	N[4].Size = UDim2.new(1, 0, 1, 0)
@@ -246,8 +246,8 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[20].BorderSizePixel = 0
 	N[20].ZIndex = 3
 	N[20].Text = "COMMUN"
-	N[20].Font = Enum.Font.GothamBold
-	N[20].TextColor3 = Color3.fromRGB(226, 240, 220)
+	N[20].Font = Enum.Font.LuckiestGuy
+	N[20].TextColor3 = Color3.fromRGB(255, 255, 255)
 	N[20].TextScaled = true
 	N[20].TextXAlignment = Enum.TextXAlignment.Center
 	N[20].TextYAlignment = Enum.TextYAlignment.Center
@@ -915,8 +915,8 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 255, 255))}) m.Rotation = 90 m.Transparency = NumberSequence.new({NumberSequenceKeypoint.new(0, 0.86), NumberSequenceKeypoint.new(1, 1)}) m.Parent = N[78] end
 	N[79] = Instance.new("TextLabel")
 	N[79].Name = "DayLabel"
-	N[79].Size = UDim2.new(1, -12, 0, 18)
-	N[79].Position = UDim2.new(0.5, 0, 0, 10)
+	N[79].Size = UDim2.new(1, -12, 0, 20)
+	N[79].Position = UDim2.new(0.5, 0, 0, 9)
 	N[79].AnchorPoint = Vector2.new(0.5, 0)
 	N[79].BackgroundTransparency = 1
 	N[79].BorderSizePixel = 0

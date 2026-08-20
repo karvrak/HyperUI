@@ -54,8 +54,8 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[3].Parent = N[1]
 	N[3]:SetAttribute("HResV", "{\"portrait\":{\"size\":[1,-44,0,334],\"position\":[0.5,0,0.5,0]}}")
 	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 28) m.Parent = N[3] end
-	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 3 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[3] end
-	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(124, 180, 100)), ColorSequenceKeypoint.new(1, Color3.fromRGB(54, 102, 52))}) m.Rotation = 45 m.Parent = N[3] end
+	do local m = Instance.new("UIStroke") m.Color = Color3.fromRGB(0, 0, 0) m.Thickness = 4 m.Transparency = 0 m.ApplyStrokeMode = Enum.ApplyStrokeMode.Border m.Parent = N[3] end
+	do local m = Instance.new("UIGradient") m.Color = ColorSequence.new({ColorSequenceKeypoint.new(0, Color3.fromRGB(190, 146, 100)), ColorSequenceKeypoint.new(1, Color3.fromRGB(114, 78, 46))}) m.Rotation = 45 m.Parent = N[3] end
 	do local m = Instance.new("UISizeConstraint") m.MinSize = Vector2.new(300, 334) m.MaxSize = Vector2.new(520, 334) m.Parent = N[3] end
 	N[4] = Instance.new("ImageLabel")
 	N[4].Name = "Studs"
@@ -199,7 +199,7 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[16].Size = UDim2.new(1, -66, 0, 18)
 	N[16].Position = UDim2.new(0, 66, 0, 60)
 	N[16].AnchorPoint = Vector2.new(0, 0.5)
-	N[16].BackgroundColor3 = Color3.fromRGB(44, 84, 44)
+	N[16].BackgroundColor3 = Color3.fromRGB(96, 62, 34)
 	N[16].BorderSizePixel = 0
 	N[16].Parent = N[9]
 	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 1000) m.Parent = N[16] end
@@ -308,7 +308,7 @@ local N = {}  -- une table d'instances plutot que 200+ locals (plafond Luau)
 	N[26].Size = UDim2.new(1, -66, 0, 18)
 	N[26].Position = UDim2.new(0, 66, 0, 60)
 	N[26].AnchorPoint = Vector2.new(0, 0.5)
-	N[26].BackgroundColor3 = Color3.fromRGB(44, 84, 44)
+	N[26].BackgroundColor3 = Color3.fromRGB(96, 62, 34)
 	N[26].BorderSizePixel = 0
 	N[26].Parent = N[19]
 	do local m = Instance.new("UICorner") m.CornerRadius = UDim.new(0, 1000) m.Parent = N[26] end

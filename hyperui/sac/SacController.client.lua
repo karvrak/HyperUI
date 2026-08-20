@@ -58,18 +58,23 @@ local evChoisirEssence = invRemotes:WaitForChild("ChoisirEssence", 20)
 -- sur chaque carte mangeait l'aperçu et le clic. La tenue se choisit au kiosque
 -- du hub (SkinTravailleurKiosque), qui appelle le même remote SkinTravailleur.
 
--- DA « Verdure & rivière » : les cartes sont vertes (blanc teinté × dégradé du
--- gabarit) et leurs textes CLAIRS, assis sur des voiles sombres. INK et PAPIER
--- restent l'encre et le blanc des capsules de la hotbar, qui n'a pas changé.
+-- Le sac est BLEU (override hyperui/sac/theme-bleu.json, demande proprio 19/08 :
+-- trop d'écrans verts) : MUET / CREUX / SELECTEUR_* recopient les tokens de cet
+-- override — changer l'un sans l'autre désaccorde les états repeints en Lua.
+-- INK et PAPIER restent l'encre et le blanc des capsules de la hotbar.
 local INK = Color3.fromRGB(30, 41, 59)
 local PAPIER = Color3.fromRGB(255, 255, 255)
 local LABEL = Color3.fromRGB(255, 255, 252)   -- label
-local MUET = Color3.fromRGB(176, 200, 170)    -- labelMuted
+local MUET = Color3.fromRGB(166, 196, 230)    -- labelMuted (override bleu)
 local OR = Color3.fromRGB(240, 190, 92)       -- gold
 local OR_CLAIR = Color3.fromRGB(255, 216, 130) -- goldBright
 local OR_FONCE = Color3.fromRGB(212, 150, 54) -- goldDeep
 local SUR_OR = Color3.fromRGB(66, 38, 12)     -- goldInk
-local CREUX = Color3.fromRGB(44, 84, 44)      -- well (onglet éteint)
+local CREUX = Color3.fromRGB(32, 64, 108)     -- well (override bleu) : onglet éteint
+-- REGLE_SELECTEUR : l'onglet actif se peint dans la teinte de l'écran (cyan),
+-- plus jamais en or — l'or reste aux CTA et aux états « à réclamer ».
+local SELECTEUR_CLAIR = Color3.fromRGB(136, 222, 255) -- selectorBright (override bleu)
+local SELECTEUR_FONCE = Color3.fromRGB(40, 140, 214)  -- selectorDeep (override bleu)
 local VERT = Color3.fromRGB(52, 190, 130)     -- income (le vert de l'argent)
 -- Le seul rouge des cartes : l'œuf dont la coquille a cédé (§3.3). Rien d'autre
 -- n'est définitif dans ce sac, rien d'autre ne doit être écrit dans cette teinte.
@@ -520,13 +525,14 @@ for _, o in ipairs(ONGLETS) do
 end
 
 -- Chaque onglet garde son fond BLANC (REGLE_DEGRADE : Roblox multiplie le
--- UIGradient par le fond) : c'est le dégradé qu'on repeint — or si actif,
--- le creux (well) sinon — jamais la transparence.
+-- UIGradient par le fond) : c'est le dégradé qu'on repeint — la teinte de
+-- l'écran (REGLE_SELECTEUR) si actif, le creux (well) sinon — jamais la
+-- transparence.
 local function peindreOnglet(b, actif)
-	b.TextColor3 = actif and SUR_OR or MUET
+	b.TextColor3 = actif and PAPIER or MUET
 	local g = b:FindFirstChildOfClass("UIGradient")
 	if g then
-		g.Color = if actif then ColorSequence.new(OR_CLAIR, OR_FONCE) else ColorSequence.new(CREUX, CREUX)
+		g.Color = if actif then ColorSequence.new(SELECTEUR_CLAIR, SELECTEUR_FONCE) else ColorSequence.new(CREUX, CREUX)
 	end
 end
 
